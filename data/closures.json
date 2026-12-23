@@ -1,0 +1,142 @@
+{
+ "INC-01": {
+  "classification": "BenignPositive",
+  "reason": "SuspiciousButExpected"
+ },
+ "INC-02": {
+  "classification": "BenignPositive",
+  "reason": "SuspiciousButExpected"
+ },
+ "INC-03": {
+  "classification": "BenignPositive",
+  "reason": "SuspiciousButExpected"
+ },
+ "INC-04": {
+  "classification": "BenignPositive",
+  "reason": "SuspiciousButExpected"
+ },
+ "INC-05": {
+  "classification": "BenignPositive",
+  "reason": "SuspiciousButExpected"
+ },
+ "INC-06": {
+  "classification": "BenignPositive",
+  "reason": "SuspiciousButExpected"
+ },
+ "INC-07": {
+  "classification": "BenignPositive",
+  "reason": "SuspiciousButExpected"
+ },
+ "INC-08": {
+  "classification": "BenignPositive",
+  "reason": "SuspiciousButExpected"
+ },
+ "INC-09": {
+  "classification": "BenignPositive",
+  "reason": "SuspiciousButExpected"
+ },
+ "INC-10": {
+  "classification": "BenignPositive",
+  "reason": "SuspiciousButExpected"
+ },
+ "INC-11": {
+  "classification": "BenignPositive",
+  "reason": "SuspiciousButExpected"
+ },
+ "INC-12": {
+  "classification": "BenignPositive",
+  "reason": "SuspiciousButExpected"
+ },
+ "INC-13": {
+  "classification": "FalsePositive",
+  "reason": "IncorrectAlertLogic"
+ },
+ "INC-14": {
+  "classification": "BenignPositive",
+  "reason": "SuspiciousButExpected"
+ },
+ "INC-15": {
+  "classification": "BenignPositive",
+  "reason": "SuspiciousButExpected"
+ },
+ "INC-16": {
+  "classification": "BenignPositive",
+  "reason": "SuspiciousButExpected"
+ },
+ "INC-17": {
+  "classification": "BenignPositive",
+  "reason": "SuspiciousButExpected"
+ },
+ "INC-18": {
+  "classification": "BenignPositive",
+  "reason": "SuspiciousButExpected"
+ },
+ "INC-19": {
+  "classification": "BenignPositive",
+  "reason": "SuspiciousButExpected"
+ },
+ "INC-20": {
+  "classification": "BenignPositive",
+  "reason": "SuspiciousButExpected"
+ },
+ "INC-21": {
+  "classification": "BenignPositive",
+  "reason": "SuspiciousButExpected"
+ },
+ "INC-22": {
+  "classification": "BenignPositive",
+  "reason": "SuspiciousButExpected"
+ },
+ "INC-23": {
+  "classification": "BenignPositive",
+  "reason": "SuspiciousButExpected"
+ },
+ "INC-24": {
+  "classification": "BenignPositive",
+  "reason": "SuspiciousButExpected"
+ },
+ "INC-25": {
+  "classification": "BenignPositive",
+  "reason": "SuspiciousButExpected"
+ },
+ "INC-26": {
+  "classification": "BenignPositive",
+  "reason": "SuspiciousButExpected"
+ },
+ "INC-27": {
+  "classification": "BenignPositive",
+  "reason": "SuspiciousButExpected"
+ },
+ "INC-28": {
+  "classification": "BenignPositive",
+  "reason": "SuspiciousButExpected"
+ },
+ "INC-29": {
+  "classification": "BenignPositive",
+  "reason": "SuspiciousButExpected"
+ },
+ "INC-30": {
+  "classification": "BenignPositive",
+  "reason": "SuspiciousButExpected"
+ },
+ "INC-31": {
+  "classification": "BenignPositive",
+  "reason": "SuspiciousButExpected"
+ },
+ "INC-32": {
+  "classification": "BenignPositive",
+  "reason": "SuspiciousButExpected"
+ },
+ "INC-33": {
+  "classification": "BenignPositive",
+  "reason": "SuspiciousButExpected"
+ },
+ "INC-34": {
+  "classification": "BenignPositive",
+  "reason": "SuspiciousButExpected"
+ },
+ "INC-35": {
+  "classification": "BenignPositive",
+  "reason": "SuspiciousButExpected"
+ }
+}

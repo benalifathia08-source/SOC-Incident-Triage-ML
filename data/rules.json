@@ -1,0 +1,154 @@
+{
+ "D01": {
+  "title": "Owner-level role granted on the subscription or a resource group",
+  "severity": "High",
+  "description": "Someone received Owner, User Access Administrator or Role Based Access Control Administrator on the subscription or on a resource group. The role is only in the 'Start' event and the result only in the 'Success' event, so the rule joins the two.",
+  "techniques": [
+   "T1098"
+  ],
+  "precise_technique": "T1098.003",
+  "response": [
+   "Confirm with the person in 'Caller', by phone or chat, that this was planned.",
+   "Not planned: remove the role and block both accounts.",
+   "Check in AzureActivity what the new owner did since the grant.",
+   "Look for other alerts from the same caller in the last 24 hours."
+  ]
+ },
+ "D02": {
+  "title": "Security logging turned off or reduced",
+  "severity": "High",
+  "description": "A log export (diagnostic setting), the log workspace, Sentinel or a Sentinel rule was deleted, or an export was edited so that it records less or sends the logs elsewhere. Attackers do this first to work unseen. Not visible: a Sentinel rule that is only switched off, because Azure does not log what changed in it.",
+  "techniques": [
+   "T1562"
+  ],
+  "precise_technique": "T1562.008",
+  "response": [
+   "Turn the log export back on first: you are blind until then.",
+   "Check that new records really arrive in the table.",
+   "Ask the caller whether this was planned maintenance.",
+   "Review what the caller did just before and after. For storage, also check the metrics and soft-deleted files: they do not depend on the log."
+  ]
+ },
+ "D03": {
+  "title": "SSH or RDP opened to the internet",
+  "severity": "High",
+  "description": "A firewall (NSG) rule now lets any internet address, or a very large public range, reach port 22 or 3389. Handles single ports, lists, ranges and '*'.",
+  "techniques": [
+   "T1562"
+  ],
+  "precise_technique": "T1562.007",
+  "response": [
+   "Remove the firewall rule, or limit it to one known IP address.",
+   "Check whether a VM behind it has a public IP address.",
+   "If yes, look for logins on that VM since the change.",
+   "Ask the caller why the port was opened."
+  ]
+ },
+ "D04": {
+  "title": "Command run on a VM through Azure",
+  "severity": "Medium",
+  "description": "Azure Run Command executes code as root on a VM without touching the network firewall. It alerts on the attempt.",
+  "techniques": [
+   "T1651"
+  ],
+  "precise_technique": "T1651",
+  "response": [
+   "Ask the caller whether they ran this command.",
+   "Not them: isolate the VM and keep its disk as evidence.",
+   "Check on the VM for new users, scheduled jobs and SSH keys.",
+   "Check what the VM's identity is allowed to do in Azure."
+  ]
+ },
+ "D05": {
+  "title": "Storage account protection weakened",
+  "severity": "High",
+  "description": "Anonymous access, account keys, an open firewall or an old TLS version was switched on for a storage account.",
+  "techniques": [
+   "T1562",
+   "T1530"
+  ],
+  "precise_technique": "T1530",
+  "response": [
+   "Switch the protection back on (see 'Weakness' in the alert).",
+   "Check StorageBlobLogs for reads from unknown IP addresses since the change.",
+   "If keys were allowed, renew both account keys.",
+   "Ask the caller why it was changed."
+  ]
+ },
+ "D06": {
+  "title": "Many Key Vault secrets read in a short time",
+  "severity": "High",
+  "description": "One identity read secrets 10 times or more within 15 minutes, the pattern of a tool emptying the vault. The 15 minutes are counted from the newest read that just arrived, so late logs still count. Alerts once per burst.",
+  "techniques": [
+   "T1555"
+  ],
+  "precise_technique": "T1555.006",
+  "response": [
+   "Identify the caller: a person, or an app that normally reads secrets?",
+   "Check the IP address against the usual ones.",
+   "Suspicious: block the identity and list every secret it read.",
+   "Change each secret that was read."
+  ]
+ },
+ "D07": {
+  "title": "Identity gave itself access to a Key Vault",
+  "severity": "High",
+  "description": "The caller and the receiver of a role on a Key Vault are the same identity, also when the Key Vault role is given on a higher level. An admin who needs secrets should be approved by someone else.",
+  "techniques": [
+   "T1098"
+  ],
+  "precise_technique": "T1098.003",
+  "response": [
+   "Check for an approved request for this access.",
+   "None: remove the role.",
+   "Check AZKVAuditLogs for secrets read since the grant.",
+   "Change each secret that was read without approval."
+  ]
+ },
+ "D08": {
+  "title": "New credential added to an app",
+  "severity": "High",
+  "description": "A password, certificate or federated credential was added to an app or service principal: a back door that survives a user password reset. Removing a credential does not alert.",
+  "techniques": [
+   "T1098"
+  ],
+  "precise_technique": "T1098.001",
+  "response": [
+   "Ask the app owner whether they added the credential.",
+   "Not them: delete the new credential now.",
+   "Check what the app is allowed to do (roles and Graph permissions).",
+   "Review the caller's other changes in AuditLogs."
+  ]
+ },
+ "D09": {
+  "title": "User added to a privileged Entra role",
+  "severity": "High",
+  "description": "Someone became an administrator of the tenant through one of the roles that can take it over.",
+  "techniques": [
+   "T1098"
+  ],
+  "precise_technique": "T1098.003",
+  "response": [
+   "Check for an approved request for this role.",
+   "None: remove the user from the role and block the account.",
+   "Check AuditLogs for what the new member changed.",
+   "Look for new users, apps or credentials made since then."
+  ]
+ },
+ "D10": {
+  "title": "High-risk permission granted to an app",
+  "severity": "High",
+  "description": "An app received a Microsoft Graph permission strong enough to read all mail or files, or to take over the tenant.",
+  "techniques": [
+   "T1528",
+   "T1098"
+  ],
+  "precise_technique": "T1528",
+  "response": [
+   "Find the app owner and the reason for the permission.",
+   "No good reason: remove the permission.",
+   "Check when the app was created and by whom.",
+   "Review the app's credentials and remove unknown ones."
+  ]
+ }
+}

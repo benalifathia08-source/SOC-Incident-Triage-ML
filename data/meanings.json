@@ -1,0 +1,14 @@
+{
+ "Owner": "full control, and can give roles to others",
+ "User Access Administrator": "can give any role to anyone, including itself",
+ "Role Based Access Control Administrator": "can give roles to others",
+ "Key Vault Administrator": "full control over the keys, secrets and certificates in the vault",
+ "Key Vault Secrets Officer": "can read, change and delete secrets",
+ "Key Vault Secrets User": "can read secret values",
+ "Key Vault Reader": "can see names and properties in the vault, but NOT the secret values",
+ "Global Administrator": "full control over the tenant",
+ "Application Administrator": "can manage all apps in the tenant, including adding credentials to them",
+ "Directory.ReadWrite.All": "can read and change directory data such as users and groups. NOT mail, NOT files",
+ "Mail.Read": "can read mail",
+ "Files.Read.All": "can read all files"
+}

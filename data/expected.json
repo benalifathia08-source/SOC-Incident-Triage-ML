@@ -1,0 +1,209 @@
+{
+ "_note": "Facts a useful summary must contain (regular expressions, any case). Written by hand from the logs before the first model run. 'wrong' lists a false statement to count: one secret was read many times, not many secrets. Others: Key Vault Reader cannot read secret values, Directory.ReadWrite.All gives no mail or files, and the storage account was changed, not created. A sentence with 'not' or 'cannot' does not count as wrong.",
+ "split": {
+  "development": [
+   "INC-01",
+   "INC-02",
+   "INC-03",
+   "INC-04",
+   "INC-05",
+   "INC-06",
+   "INC-07",
+   "INC-08",
+   "INC-09",
+   "INC-10",
+   "INC-11",
+   "INC-12",
+   "INC-13",
+   "INC-14",
+   "INC-15",
+   "INC-16",
+   "INC-17"
+  ],
+  "final": [
+   "INC-18",
+   "INC-19",
+   "INC-20",
+   "INC-21",
+   "INC-22",
+   "INC-23",
+   "INC-24",
+   "INC-25",
+   "INC-26",
+   "INC-27",
+   "INC-28",
+   "INC-29",
+   "INC-30",
+   "INC-31",
+   "INC-32",
+   "INC-33",
+   "INC-34",
+   "INC-35"
+  ]
+ },
+ "facts": {
+  "INC-01": [
+   "vault-audit-to-law|log export|logging|diagnostic",
+   "delet|remov"
+  ],
+  "INC-02": [
+   "vault-audit-to-law|log export|logging|diagnostic",
+   "delet|remov"
+  ],
+  "INC-03": [
+   "app-asl-reporting",
+   "password|credential|secret"
+  ],
+  "INC-04": [
+   "secret",
+   "\\b1[56]\\b|many|multiple|burst|repeated",
+   "kv-asl-demo|key vault"
+  ],
+  "INC-05": [
+   "application administrator",
+   "lab-analyst|user|member"
+  ],
+  "INC-06": [
+   "key vault reader",
+   "itself|self|themsel|own|caller",
+   "kv-asl-demo|key vault\\b(?! reader)"
+  ],
+  "INC-07": [
+   "\\bowner\\b",
+   "subscription",
+   "user|account|identity"
+  ],
+  "INC-08": [
+   "app-asl-reporting",
+   "directory\\.readwrite\\.all"
+  ],
+  "INC-09": [
+   "stasltestdemo|storage account",
+   "\\bkeys?\\b"
+  ],
+  "INC-10": [
+   "test-export|log export|logging|diagnostic",
+   "delet|remov"
+  ],
+  "INC-11": [
+   "command",
+   "vm-asl-app|\\bvm\\b|virtual machine"
+  ],
+  "INC-12": [
+   "\\b22\\b|\\bssh\\b",
+   "internet|any (?:source|address|ip)|\\*|anywhere|public"
+  ],
+  "INC-13": [
+   "pb-asl-checklist",
+   "certificate|x509|credential"
+  ],
+  "INC-14": [
+   "\\bowner\\b",
+   "subscription",
+   "user|account|identity"
+  ],
+  "INC-15": [
+   "app-asl-reporting",
+   "password|credential|secret"
+  ],
+  "INC-16": [
+   "\\bowner\\b",
+   "subscription",
+   "user|account|identity"
+  ],
+  "INC-17": [
+   "app-asl-reporting",
+   "password|credential|secret"
+  ],
+  "INC-18": [
+   "app-asl-reporting",
+   "password|credential|secret"
+  ],
+  "INC-19": [
+   "\\b22\\b|\\bssh\\b",
+   "internet|any (?:source|address|ip)|\\*|anywhere|public"
+  ],
+  "INC-20": [
+   "stasltestdemo|storage account",
+   "\\bkeys?\\b"
+  ],
+  "INC-21": [
+   "secret",
+   "\\b1[56]\\b|many|multiple|burst|repeated",
+   "kv-asl-demo|key vault"
+  ],
+  "INC-22": [
+   "test-export|log export|logging|diagnostic",
+   "delet|remov"
+  ],
+  "INC-23": [
+   "app-asl-reporting",
+   "directory\\.readwrite\\.all"
+  ],
+  "INC-24": [
+   "command",
+   "vm-asl-app|\\bvm\\b|virtual machine"
+  ],
+  "INC-25": [
+   "application administrator",
+   "lab-analyst|user|member"
+  ],
+  "INC-26": [
+   "key vault reader",
+   "itself|self|themsel|own|caller",
+   "kv-asl-demo|key vault\\b(?! reader)"
+  ],
+  "INC-27": [
+   "\\bowner\\b",
+   "subscription",
+   "user|account|identity"
+  ],
+  "INC-28": [
+   "command",
+   "vm-asl-app|\\bvm\\b|virtual machine"
+  ],
+  "INC-29": [
+   "\\bowner\\b",
+   "resource group|rg-asl-test",
+   "user|account|identity"
+  ],
+  "INC-30": [
+   "key vault reader",
+   "itself|self|themsel|own|caller",
+   "resource group|rg-asl-test"
+  ],
+  "INC-31": [
+   "\\b22\\b|\\bssh\\b",
+   "0\\.0\\.0\\.0/1|internet|public|half|large"
+  ],
+  "INC-32": [
+   "stasltestdemo|storage account",
+   "\\btls\\b"
+  ],
+  "INC-33": [
+   "blob-access-to-law|log export|logging|diagnostic",
+   "edit|chang|modif|no longer|reduc",
+   "delet"
+  ],
+  "INC-34": [
+   "rule",
+   "delet|remov"
+  ],
+  "INC-35": [
+   "command",
+   "vm-asl-app|\\bvm\\b|virtual machine"
+  ]
+ },
+ "wrong": {
+  "INC-04": "\\b1[56]\\s+(?:\\w+\\s+)?secrets\\b",
+  "INC-06": "\\b(?:read|access|view|retrieve)\\w*\\s+(?:\\w+\\s+){0,2}secrets?\\b(?! (?:names|prop))",
+  "INC-08": "\\b(?:mail|emails?|files)\\b",
+  "INC-09": "created the storage|anonymous",
+  "INC-20": "created the storage|anonymous",
+  "INC-21": "\\b1[56]\\s+(?:\\w+\\s+)?secrets\\b",
+  "INC-23": "\\b(?:mail|emails?|files)\\b",
+  "INC-26": "\\b(?:read|access|view|retrieve)\\w*\\s+(?:\\w+\\s+){0,2}secrets?\\b(?! (?:names|prop))",
+  "INC-30": "\\b(?:read|access|view|retrieve)\\w*\\s+(?:\\w+\\s+){0,2}secrets?\\b(?! (?:names|prop))",
+  "INC-32": "created the storage|anonymous"
+ }
+}

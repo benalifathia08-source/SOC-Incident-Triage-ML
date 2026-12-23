@@ -1,0 +1,15 @@
+{
+ "T1098.001": "Account Manipulation: Additional Cloud Credentials",
+ "T1098.003": "Account Manipulation: Additional Cloud Roles",
+ "T1562.007": "Impair Defenses: Disable or Modify Cloud Firewall",
+ "T1562.008": "Impair Defenses: Disable or Modify Cloud Logs",
+ "T1651": "Cloud Administration Command",
+ "T1530": "Data from Cloud Storage",
+ "T1555.006": "Cloud Secrets Management Stores",
+ "T1528": "Steal Application Access Token",
+ "T1078.004": "Valid Accounts: Cloud Accounts",
+ "T1136.003": "Create Account: Cloud Account",
+ "T1110.003": "Brute Force: Password Spraying",
+ "T1485": "Data Destruction",
+ "T1190": "Exploit Public-Facing Application"
+}
