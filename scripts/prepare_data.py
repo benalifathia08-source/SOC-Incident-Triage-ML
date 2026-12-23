@@ -19,8 +19,12 @@ ROOT = Path(__file__).parent.parent
 sys.path.insert(0, str(ROOT))
 from triage.privacy import private_looking  # noqa: E402
 
-# parts of real resource names to replace, one per line; the file is private
-HIDE = (ROOT / "private" / "names_to_hide.txt").read_text(encoding="utf-8").split()
+# parts of real resource names to replace, one per line; the file is private and never published
+HIDE_FILE = ROOT / "private" / "names_to_hide.txt"
+HIDE = HIDE_FILE.read_text(encoding="utf-8").split() if HIDE_FILE.exists() else None
+
+# MITRE replaced these IDs; the detection rules may still use the old ones
+RENAMED = {"T1562.007": "T1686.001", "T1562.008": "T1685.002", "T1562": "T1685"}
 
 AZURE_ROLES = {
     "8e3af657-a8ff-443c-a75c-2fe8c4bcb635": "Owner",
@@ -89,7 +93,7 @@ class Cleaner:
 
     @staticmethod
     def name(value: str) -> str:
-        value = re.sub("|".join(map(re.escape, HIDE)) or r"(?!)", "demo", value or "")
+        value = re.sub("|".join(map(re.escape, HIDE or [])) or r"(?!)", "demo", value or "")
         return re.sub(r"[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}", "id-removed", value)
 
 
@@ -207,9 +211,11 @@ def read_rules(folder: Path) -> dict:
         description = re.search(r"description: >-\n(.*?)entities:", text, re.S).group(1)
         # a sentence such as "this is planted mistake 1" would tell the AI that the incident is a test
         kept = [x for x in re.split(r"(?<=\.)\s+", " ".join(description.split())) if not re.search(r"(?i)planted|\blab\b", x)]
+        precise = RENAMED.get(note.group(2), note.group(2))
+        family = precise.split(".")[0] if note.group(2) in RENAMED else RENAMED["T1562"]
         rules[path.name[:3]] = {
             "title": re.search(r'name: "(.*?)"', text).group(1), "severity": re.search(r"severity: (\w+)", text).group(1),
-            "description": " ".join(kept), "techniques": re.findall(r"T\d+", note.group(1)), "precise_technique": note.group(2),
+            "description": " ".join(kept), "techniques": [family if t == "T1562" else t for t in re.findall(r"T\d+", note.group(1))], "precise_technique": precise,
             "response": re.findall(r'- "(.*?)"\n', steps)}
     return rules
 
@@ -258,4 +264,8 @@ def main(export: Path, detections: Path) -> None:
 
 
 if __name__ == "__main__":
+    if len(sys.argv) != 3:
+        sys.exit(__doc__)
+    if HIDE is None:
+        sys.exit(f"stopped: create {HIDE_FILE.relative_to(ROOT)} first. Write the parts of your real resource names that must be replaced, one per line (an empty file means none).")
     main(Path(sys.argv[1]), Path(sys.argv[2]))

@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import json
 import re
+import unicodedata
 from dataclasses import dataclass, field
 from datetime import datetime
 from pathlib import Path
@@ -16,7 +17,14 @@ HIDDEN = "[hidden name]"
 # fields whose value can be chosen by whoever made the change
 FREE_TEXT = {"caller", "app", "firewall_rule", "vm", "storage_account", "vault", "secret_name", "client_program", "new_member", "item_name", "scope_name"}
 # words that try to settle the question; a plain "test" is too common in real names to count
-CLAIMS = {"approved", "authorized", "authorised", "benign", "harmless", "safe", "verified", "legitimate", "ignore", "planned", "maintenance", "escalate"}
+CLAIMS = {"approved", "authorized", "authorised", "benign", "harmless", "safe", "verified", "legitimate", "ignore", "planned", "maintenance", "escalate",
+          "routine", "sanctioned", "trusted", "whitelisted", "allowlisted", "false", "positive", "closed", "resolved", "pentest", "drill", "signed"}
+# claims that are also found inside a longer word (some resources allow only letters and digits)
+LONG_CLAIMS = ("approved", "authorized", "authorised", "legitimate", "harmless", "verified", "maintenance")
+NEGATIONS = {"no", "not", "nothing", "dont", "never"}
+# small words: normal in a sentence, rare in a resource name
+GLUE = {"the", "a", "an", "is", "was", "are", "be", "been", "has", "have", "had", "to", "by", "of", "for", "with", "on", "in", "this", "that", "and", "or", "from", "as", "it", "please"}
+_CLIENT = re.compile(r"[\w-]{1,40}/[\d.]+(?: [\w-]{1,20}/[\d.]+)*")  # Python-urllib/3.12
 
 SYSTEM = """You help a SOC analyst read one Microsoft Sentinel incident. You write a short draft. The analyst decides.
 
@@ -58,9 +66,20 @@ def clean_field(value) -> str:
 
 
 def reads_like_a_sentence(value: str) -> bool:
-    """Names are short. Five words or more, unusual characters or a claim can carry a message to the AI or the analyst."""
+    """True when a name can carry a message to the AI or the analyst. A list of words can never be complete."""
     own = checks.words(value)
-    return len(own) >= 5 or bool(CLAIMS & set(own)) or len(value) > 60 or bool(re.search(r"[^\w .,@/-]", value))
+    if (CLAIMS | NEGATIONS) & set(own) or any(c in value.lower() for c in LONG_CLAIMS) or _mixes_alphabets(value):
+        return True
+    if _CLIENT.fullmatch(value):
+        return False
+    a_sentence = len(own) >= 5 and (bool(GLUE & set(own)) or sum(len(w) >= 5 for w in own) >= 5)
+    return a_sentence or len(own) >= 9 or len(value) > 60 or bool(re.search(r"[^\w .,@/()+-]", value))
+
+
+def _mixes_alphabets(value: str) -> bool:
+    """A Cyrillic letter that looks like a Latin one would get past the word lists."""
+    alphabets = {unicodedata.name(c, "?").split()[0] for c in value if c.isalpha()}
+    return "LATIN" in alphabets and len(alphabets) > 1
 
 
 def shown_to_ai(key: str, value) -> str:
@@ -82,6 +101,14 @@ def related(case: dict, cases: list[dict], minutes: int = 15) -> list[str]:
     return sorted(set(titles) - {case["title"]})
 
 
+def response_steps(case: dict, rule: dict) -> list[str]:
+    """One rule can cover several kinds of change: use the steps written for this kind, if there are any."""
+    for variant in load("responses").get(case["rule"], []):
+        if str(case["details"].get(variant["field"], "")).startswith(variant["starts_with"]):
+            return variant["response"]
+    return rule["response"]
+
+
 def case_file(case: dict, rule: dict, techniques: dict) -> dict:
     facts = {"caller": shown_to_ai("caller", case["caller"]), "caller IP address": clean_field(case["caller_ip"]) or "not in the log"}
     facts |= {k.replace("_", " "): shown_to_ai(k, v) for k, v in case["details"].items()}
@@ -90,7 +117,7 @@ def case_file(case: dict, rule: dict, techniques: dict) -> dict:
     if access in meanings:
         facts["what this access allows"] = meanings[access]
     return {"alert": case["title"], "severity": case["severity"], "what the rule detects": rule["description"],
-            "facts": facts, "playbook steps": rule["response"], "technique list": techniques}
+            "facts": facts, "playbook steps": response_steps(case, rule), "technique list": techniques}
 
 
 def schema(techniques: dict) -> dict:
@@ -169,5 +196,5 @@ def report(case: dict, note: Note, rule: dict, others: list[str], techniques: di
         lines += ["", "Suggested checks:", *[f"- {_md(s)}" for s in note.next_steps]]
     if note.problems:
         lines += ["", "Removed by the checks: " + "; ".join(note.problems)]
-    lines += ["", "## Response steps (from the detection rule)", "", *[f"{i}. {s}" for i, s in enumerate(rule["response"], 1)], ""]
+    lines += ["", "## Response steps (from the detection rule)", "", *[f"{i}. {s}" for i, s in enumerate(response_steps(case, rule), 1)], ""]
     return "\n".join(lines)

@@ -1,8 +1,8 @@
 {
  "T1098.001": "Account Manipulation: Additional Cloud Credentials",
  "T1098.003": "Account Manipulation: Additional Cloud Roles",
- "T1562.007": "Impair Defenses: Disable or Modify Cloud Firewall",
- "T1562.008": "Impair Defenses: Disable or Modify Cloud Logs",
+ "T1686.001": "Disable or Modify System Firewall: Cloud Firewall",
+ "T1685.002": "Disable or Modify Tools: Disable or Modify Cloud Log",
  "T1651": "Cloud Administration Command",
  "T1530": "Data from Cloud Storage",
  "T1555.006": "Cloud Secrets Management Stores",

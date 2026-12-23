@@ -1,0 +1,24 @@
+{
+ "D02": [
+  {
+   "field": "changed_item",
+   "starts_with": "Sentinel detection rule",
+   "response": [
+    "Restore the detection rule first: until then, this attack raises no alert.",
+    "Compare the restored rule with your saved copy, and check that it is switched on.",
+    "Ask the caller whether this was planned maintenance.",
+    "Search the logs by hand for what the rule would have found while it was gone."
+   ]
+  },
+  {
+   "field": "change",
+   "starts_with": "edited",
+   "response": [
+    "Add the missing log categories to the export again.",
+    "Check that new records of these categories really arrive in the table.",
+    "Ask the caller whether this was planned maintenance.",
+    "Review what the caller did during the gap. For storage, also check the metrics and soft-deleted files: they do not depend on the log."
+   ]
+  }
+ ]
+}

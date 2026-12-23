@@ -19,9 +19,9 @@
   "severity": "High",
   "description": "A log export (diagnostic setting), the log workspace, Sentinel or a Sentinel rule was deleted, or an export was edited so that it records less or sends the logs elsewhere. Attackers do this first to work unseen. Not visible: a Sentinel rule that is only switched off, because Azure does not log what changed in it.",
   "techniques": [
-   "T1562"
+   "T1685"
   ],
-  "precise_technique": "T1562.008",
+  "precise_technique": "T1685.002",
   "response": [
    "Turn the log export back on first: you are blind until then.",
    "Check that new records really arrive in the table.",
@@ -34,9 +34,9 @@
   "severity": "High",
   "description": "A firewall (NSG) rule now lets any internet address, or a very large public range, reach port 22 or 3389. Handles single ports, lists, ranges and '*'.",
   "techniques": [
-   "T1562"
+   "T1686"
   ],
-  "precise_technique": "T1562.007",
+  "precise_technique": "T1686.001",
   "response": [
    "Remove the firewall rule, or limit it to one known IP address.",
    "Check whether a VM behind it has a public IP address.",
@@ -64,7 +64,7 @@
   "severity": "High",
   "description": "Anonymous access, account keys, an open firewall or an old TLS version was switched on for a storage account.",
   "techniques": [
-   "T1562",
+   "T1685",
    "T1530"
   ],
   "precise_technique": "T1530",

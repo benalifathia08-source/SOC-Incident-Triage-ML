@@ -13,7 +13,7 @@ _OPENER = urllib.request.build_opener(urllib.request.ProxyHandler({}))
 
 
 def ask(system: str, user: str, schema: dict, model: str = MODEL, timeout: int = 120) -> tuple[dict | None, str, float]:
-    """Returns (answer or None, raw text or error, seconds). Same input, same answer: temperature 0 and a fixed seed."""
+    """Returns (answer or None, raw text or error, seconds). Temperature 0 and a fixed seed keep answers close, but the same input can still give other words."""
     body = {"model": model, "stream": False, "think": False, "keep_alive": "10m", "format": schema,
             "options": {"temperature": 0, "seed": 42, "num_ctx": 4096, "num_predict": 450},
             "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}]}
