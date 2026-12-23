@@ -1,4 +1,4 @@
-# INC-33: Security logging turned off or reduced
+# INC-07: Owner-level role granted on the whole subscription
 
 **Verdict:** Not decided. The analyst decides.
 
@@ -7,29 +7,27 @@
 | | |
 |---|---|
 | Severity | High |
-| Time (UTC) | 2026-12-22 15:31:38 |
+| Time (UTC) | 2026-12-22 11:32:25 |
 | Caller | admin@lab.example (203.0.113.10) |
-| Changed item | log export |
-| Item name | blob-access-to-law |
-| Change | edited, no longer records: StorageDelete |
-| Other alerts, same caller, within 15 minutes | Command run on a VM through Azure; Identity gave itself access to a Key Vault; Owner-level role granted on the subscription or a resource group; SSH or RDP opened to the internet; Storage account protection weakened |
-| ATT&CK (from the rule) | T1562.008 |
+| Role | Owner |
+| Scope | whole subscription |
+| Given to | another user |
+| Other alerts, same caller, within 15 minutes | Command run on a VM through Azure; High-risk permission granted to an app; Identity gave itself access to a Key Vault; Many Key Vault secrets read in a short time; New credential added to an app; SSH or RDP opened to the internet; Security logging turned off; Storage account protection weakened; User added to a privileged Entra role |
+| ATT&CK (from the rule) | T1098.003 |
 
 ## AI draft (checked by code, can be wrong)
 
-The caller admin@lab.example edited the log export blob-access-to-law to stop recording StorageDelete events. This change reduces visibility into storage deletions, which could allow attackers to hide activity.
+The caller admin@lab.example granted the Owner role to another user on the whole subscription. This gives full control and the ability to give roles to others.
 
-Suggested technique: T1562.008 Impair Defenses: Disable or Modify Cloud Logs
+Suggested technique: T1098.003 Account Manipulation: Additional Cloud Roles
 
 Suggested checks:
-- Turn the log export back on to restore visibility.
-- Verify that logs are now correctly recorded in the table.
-- Ask admin@lab.example if this change was intentional for maintenance.
+- Ask admin@lab.example if this was planned.
+- Review what the new owner did since the role was granted.
 
 ## Response steps (from the detection rule)
 
-1. Turn the log export back on first: you are blind until then.
-2. Check that new records really arrive in the table.
-3. Ask the caller whether this was planned maintenance.
-4. Review what the caller did just before and after. For storage, also check the metrics and soft-deleted files: they do not depend on the log.
-
+1. Confirm with the person in 'Caller', by phone or chat, that this was planned.
+2. Not planned: remove the role and block both accounts.
+3. Check in AzureActivity what the new owner did since the grant.
+4. Look for other alerts from the same caller in the last 24 hours.

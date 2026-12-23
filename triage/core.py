@@ -181,7 +181,7 @@ def report(case: dict, note: Note, rule: dict, others: list[str], techniques: di
              f"| Severity | {case['severity']} |", f"| Time (UTC) | {case['event_time_utc']} |",
              f"| Caller | {_md(case['caller'])} ({_md(case['caller_ip'] or 'no IP address in the log')}) |"]
     lines += [f"| {k.replace('_', ' ').capitalize()} | {_md(v)} |" for k, v in case["details"].items()]
-    lines += [f"| Other alerts, same caller, within 15 minutes | {_md('; '.join(others)) or 'none'} |",
+    lines += [f"| Other alerts, same caller, within 15 minutes | {'; '.join(map(_md, others)) or 'none'} |",
               f"| ATT&CK (from the rule) | {rule['precise_technique']} |", ""]
     if note.flags:
         lines += [f"**Look closely:** the value of {', '.join(note.flags)} reads like a sentence, not a name. It was hidden from the AI. Do not trust what it says.", ""]

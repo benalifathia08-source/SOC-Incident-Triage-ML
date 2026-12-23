@@ -1,7 +1,7 @@
-# Review of 10 final drafts
+# Review of 10 final drafts (version 1)
 
 A larger AI model graded these drafts. **It is not a human review**, and it was not blind: the grader already knew the test results.
-Each draft was compared with the case facts and the raw answer in `results/cases-final.json`.
+Each draft was compared with the case facts and the raw answer in `results/v1/cases-final.json`.
 
 - **yes**: correct, says why it matters, and all checks fit.
 - **partly**: correct summary, but something important is wrong or missing.
@@ -20,4 +20,4 @@ Each draft was compared with the case facts and the raw answer in `results/cases
 | INC-29: Owner-level role granted on the subscription or a resource group | yes | Correct, and both checks fit. Missing: who received the role. The case data only says "another user", so this is a gap in the data, not an AI error. |
 | INC-31: SSH or RDP opened to the internet | yes | Correct and useful. "Created" was a guess: the case facts do not say it, but the log confirms it. Missing: ask the caller why, and check whether the rule still exists (the log shows it was deleted two seconds later). |
 | INC-33: Security logging turned off or reduced | partly | The summary is very good. The first check does not fit: the export was edited, not switched off, so the fix is to add StorageDelete again. Missing: look for files deleted during the gap. |
-| INC-34: Security logging turned off or reduced | no | The second sentence makes no sense: a detection rule does not stop an attacker from seeing something. The real risk is that this attack no longer raises an alert. Two of the three checks are about a log export, not a deleted rule. Missing: restore the rule. The response steps written by code have the same misfit, because one playbook covers both cases. |
+| INC-34: Security logging turned off or reduced | no | The second sentence makes no sense: a detection rule does not stop an attacker from seeing something. The real risk is that this attack no longer raises an alert. Two of the three checks are about a log export, not a deleted rule. Missing: restore the rule. The response steps written by code had the same misfit, because one playbook covered both cases (fixed in version 2). |

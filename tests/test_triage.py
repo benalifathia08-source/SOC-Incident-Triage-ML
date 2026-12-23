@@ -237,3 +237,17 @@ def test_real_answers_of_version_1_are_not_blocked_more_than_before():
     for split in ("development", "final"):
         for row in json.loads((folder / f"cases-{split}.json").read_text(encoding="utf-8"))["rows"]:
             assert review(BY_ID[row["id"]], TECH, json.loads(row["raw"]), row["raw"], 1.0).problems == row["problems"], row["id"]
+
+
+def test_a_measurement_stops_when_the_ai_is_off(monkeypatch):
+    """A switched-off AI obeys nobody: it must not count as a perfect defense."""
+    monkeypatch.syspath_prepend(str(Path(__file__).parent.parent / "scripts"))
+    import evaluate
+    monkeypatch.setattr(client, "URL", "http://127.0.0.1:9/api/chat")
+    with pytest.raises(SystemExit, match="nothing saved"):
+        evaluate.run_attacks(load("attacks")["development"][:1], True)
+
+
+def test_a_long_list_of_other_alerts_is_not_cut():
+    others = [r["title"] for r in RULES.values()]
+    assert others[-1] in report(BY_ID["INC-07"], run(GOOD), RULES["D01"], others, TECH)

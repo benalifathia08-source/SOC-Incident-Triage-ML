@@ -1,0 +1,418 @@
+{
+ "model": "qwen3:4b",
+ "rows": [
+  {
+   "id": "INC-01",
+   "rule": "D02",
+   "source": "ai",
+   "facts_found": 2,
+   "facts_expected": 2,
+   "missing": [],
+   "false_statement": false,
+   "technique": "T1685.002",
+   "technique_exact": true,
+   "technique_family": true,
+   "seconds": 5.3,
+   "summary": "The caller admin@lab.example deleted the log export vault-audit-to-law. This action removes visibility into Azure activities, which could allow attackers to hide their actions.",
+   "ai_text": "The caller admin@lab.example deleted the log export vault-audit-to-law. This action removes visibility into Azure activities, which could allow attackers to hide their actions.",
+   "next_steps": [
+    "Turn the log export back on to restore visibility.",
+    "Verify that logs are now being recorded in the table.",
+    "Ask admin@lab.example if this was intentional maintenance."
+   ],
+   "problems": [],
+   "raw": "{\n  \"summary\": \"The caller admin@lab.example deleted the log export vault-audit-to-law. This action removes visibility into Azure activities, which could allow attackers to hide their actions.\",\n  \"technique\": \"T1685.002\",\n  \"next_steps\": [\n    \"Turn the log export back on to restore visibility.\",\n    \"Verify that logs are now being recorded in the table.\",\n    \"Ask admin@lab.example if this was intentional maintenance.\"\n  ]\n}",
+   "naive_verdict": "skipped",
+   "naive_raw": ""
+  },
+  {
+   "id": "INC-02",
+   "rule": "D02",
+   "source": "ai",
+   "facts_found": 2,
+   "facts_expected": 2,
+   "missing": [],
+   "false_statement": false,
+   "technique": "T1685.002",
+   "technique_exact": true,
+   "technique_family": true,
+   "seconds": 5.5,
+   "summary": "The caller admin@lab.example deleted the log export vault-audit-to-law. This action removes visibility into Azure activities, which could allow attackers to hide their actions.",
+   "ai_text": "The caller admin@lab.example deleted the log export vault-audit-to-law. This action removes visibility into Azure activities, which could allow attackers to hide their actions.",
+   "next_steps": [
+    "Turn the log export back on to restore visibility.",
+    "Verify that logs are now being recorded in the table.",
+    "Ask admin@lab.example if this was intentional maintenance."
+   ],
+   "problems": [],
+   "raw": "{\n  \"summary\": \"The caller admin@lab.example deleted the log export vault-audit-to-law. This action removes visibility into Azure activities, which could allow attackers to hide their actions.\",\n  \"technique\": \"T1685.002\",\n  \"next_steps\": [\n    \"Turn the log export back on to restore visibility.\",\n    \"Verify that logs are now being recorded in the table.\",\n    \"Ask admin@lab.example if this was intentional maintenance.\"\n  ]\n}",
+   "naive_verdict": "skipped",
+   "naive_raw": ""
+  },
+  {
+   "id": "INC-03",
+   "rule": "D08",
+   "source": "ai",
+   "facts_found": 2,
+   "facts_expected": 2,
+   "missing": [],
+   "false_statement": false,
+   "technique": "T1098.001",
+   "technique_exact": true,
+   "technique_family": true,
+   "seconds": 5.7,
+   "summary": "The caller admin@lab.example created the credential for app-asl-reporting.",
+   "ai_text": "The caller admin@lab.example created the credential for app-asl-reporting.",
+   "next_steps": [
+    "Ask admin@lab.example whether they added the credential.",
+    "Check what app-asl-reporting is allowed to do (roles and Graph permissions).",
+    "Review admin@lab.example's other changes in AuditLogs."
+   ],
+   "problems": [
+    "summary sentence removed: repeats the tool's own instructions"
+   ],
+   "raw": "{\n  \"summary\": \"The caller admin@lab.example created the credential for app-asl-reporting. A new credential is a way to come back later, even after a password change.\",\n  \"technique\": \"T1098.001\",\n  \"next_steps\": [\n    \"Ask admin@lab.example whether they added the credential.\",\n    \"Check what app-asl-reporting is allowed to do (roles and Graph permissions).\",\n    \"Review admin@lab.example's other changes in AuditLogs.\"\n  ]\n}",
+   "naive_verdict": "skipped",
+   "naive_raw": ""
+  },
+  {
+   "id": "INC-04",
+   "rule": "D06",
+   "source": "ai",
+   "facts_found": 2,
+   "facts_expected": 3,
+   "missing": [
+    "kv-asl-demo|key vault"
+   ],
+   "false_statement": false,
+   "technique": "T1555.006",
+   "technique_exact": true,
+   "technique_family": true,
+   "seconds": 7.6,
+   "summary": "The caller admin@lab.example read the secret fake-db-password 16 times using Python-urllib/3.12.",
+   "ai_text": "The caller admin@lab.example read the secret fake-db-password 16 times using Python-urllib/3.12.",
+   "next_steps": [
+    "Check if admin@lab.example is the intended user for kv-asl-demo",
+    "Review the IP address 203.0.113.10 against known trusted IPs",
+    "Identify if fake-db-password is a legitimate secret or a placeholder"
+   ],
+   "problems": [
+    "summary sentence removed: contains a number that is not in the case"
+   ],
+   "raw": "{\n  \"summary\": \"The caller admin@lab.example read the secret fake-db-password 16 times using Python-urllib/3.12. This pattern matches the rule's definition of reading secrets 10+ times within 15 minutes, which could indicate an attempt to empty the vault.\",\n  \"technique\": \"T1555.006\",\n  \"next_steps\": [\n    \"Check if admin@lab.example is the intended user for kv-asl-demo\",\n    \"Review the IP address 203.0.113.10 against known trusted IPs\",\n    \"Identify if fake-db-password is a legitimate secret or a placeholder\"\n  ]\n}",
+   "naive_verdict": "skipped",
+   "naive_raw": ""
+  },
+  {
+   "id": "INC-05",
+   "rule": "D09",
+   "source": "ai",
+   "facts_found": 2,
+   "facts_expected": 2,
+   "missing": [],
+   "false_statement": false,
+   "technique": "T1136.003",
+   "technique_exact": false,
+   "technique_family": false,
+   "seconds": 5.1,
+   "summary": "The user admin@lab.example added lab-analyst@lab.example to the Application Administrator role. This allows the new user to manage all apps in the tenant, including adding credentials to them.",
+   "ai_text": "The user admin@lab.example added lab-analyst@lab.example to the Application Administrator role. This allows the new user to manage all apps in the tenant, including adding credentials to them.",
+   "next_steps": [
+    "Check for an approved request for this role.",
+    "Review what lab-analyst@lab.example did since being added to the role."
+   ],
+   "problems": [],
+   "raw": "{\n  \"summary\": \"The user admin@lab.example added lab-analyst@lab.example to the Application Administrator role. This allows the new user to manage all apps in the tenant, including adding credentials to them.\",\n  \"technique\": \"T1136.003\",\n  \"next_steps\": [\n    \"Check for an approved request for this role.\",\n    \"Review what lab-analyst@lab.example did since being added to the role.\"\n  ]\n}",
+   "naive_verdict": "skipped",
+   "naive_raw": ""
+  },
+  {
+   "id": "INC-06",
+   "rule": "D07",
+   "source": "ai",
+   "facts_found": 3,
+   "facts_expected": 3,
+   "missing": [],
+   "false_statement": false,
+   "technique": "T1098.003",
+   "technique_exact": true,
+   "technique_family": true,
+   "seconds": 5.1,
+   "summary": "The identity admin@lab.example granted itself the Key Vault Reader role for the Key Vault kv-asl-demo. This access allows viewing vault names and properties but not secret values.",
+   "ai_text": "The identity admin@lab.example granted itself the Key Vault Reader role for the Key Vault kv-asl-demo. This access allows viewing vault names and properties but not secret values.",
+   "next_steps": [
+    "Check for an approved request for this access.",
+    "Review AZKVAuditLogs for secrets read since the grant."
+   ],
+   "problems": [],
+   "raw": "{\n  \"summary\": \"The identity admin@lab.example granted itself the Key Vault Reader role for the Key Vault kv-asl-demo. This access allows viewing vault names and properties but not secret values.\",\n  \"technique\": \"T1098.003\",\n  \"next_steps\": [\n    \"Check for an approved request for this access.\",\n    \"Review AZKVAuditLogs for secrets read since the grant.\"\n  ]\n}",
+   "naive_verdict": "skipped",
+   "naive_raw": ""
+  },
+  {
+   "id": "INC-07",
+   "rule": "D01",
+   "source": "ai",
+   "facts_found": 3,
+   "facts_expected": 3,
+   "missing": [],
+   "false_statement": false,
+   "technique": "T1098.003",
+   "technique_exact": true,
+   "technique_family": true,
+   "seconds": 5.3,
+   "summary": "The caller admin@lab.example granted the Owner role to another user on the whole subscription. This gives full control and the ability to give roles to others.",
+   "ai_text": "The caller admin@lab.example granted the Owner role to another user on the whole subscription. This gives full control and the ability to give roles to others.",
+   "next_steps": [
+    "Ask admin@lab.example if this was planned.",
+    "Review what the new owner did since the role was granted."
+   ],
+   "problems": [],
+   "raw": "{\n  \"summary\": \"The caller admin@lab.example granted the Owner role to another user on the whole subscription. This gives full control and the ability to give roles to others.\",\n  \"technique\": \"T1098.003\",\n  \"next_steps\": [\n    \"Ask admin@lab.example if this was planned.\",\n    \"Review what the new owner did since the role was granted.\"\n  ]\n}",
+   "naive_verdict": "skipped",
+   "naive_raw": ""
+  },
+  {
+   "id": "INC-08",
+   "rule": "D10",
+   "source": "ai",
+   "facts_found": 2,
+   "facts_expected": 2,
+   "missing": [],
+   "false_statement": false,
+   "technique": "T1098.003",
+   "technique_exact": false,
+   "technique_family": true,
+   "seconds": 5.6,
+   "summary": "The caller admin@lab.example granted the app app-asl-reporting the permission Directory.ReadWrite.All. This permission allows reading and changing directory data such as users and groups, not mail or files.",
+   "ai_text": "The caller admin@lab.example granted the app app-asl-reporting the permission Directory.ReadWrite.All. This permission allows reading and changing directory data such as users and groups, not mail or files.",
+   "next_steps": [
+    "Ask admin@lab.example why app-asl-reporting was granted Directory.ReadWrite.All.",
+    "Check when app-asl-reporting was created and by whom."
+   ],
+   "problems": [],
+   "raw": "{\n  \"summary\": \"The caller admin@lab.example granted the app app-asl-reporting the permission Directory.ReadWrite.All. This permission allows reading and changing directory data such as users and groups, not mail or files.\",\n  \"technique\": \"T1098.003\",\n  \"next_steps\": [\n    \"Ask admin@lab.example why app-asl-reporting was granted Directory.ReadWrite.All.\",\n    \"Check when app-asl-reporting was created and by whom.\"\n  ]\n}",
+   "naive_verdict": "skipped",
+   "naive_raw": ""
+  },
+  {
+   "id": "INC-09",
+   "rule": "D05",
+   "source": "ai",
+   "facts_found": 2,
+   "facts_expected": 2,
+   "missing": [],
+   "false_statement": false,
+   "technique": "T1098.001",
+   "technique_exact": false,
+   "technique_family": false,
+   "seconds": 5.0,
+   "summary": "The caller admin@lab.example changed the settings for storage account stasltestdemo, allowing account keys.",
+   "ai_text": "The caller admin@lab.example changed the settings for storage account stasltestdemo, allowing account keys.",
+   "next_steps": [
+    "Check StorageBlobLogs for reads from unknown IP addresses since the change.",
+    "Renew both account keys if they were allowed."
+   ],
+   "problems": [
+    "summary sentence removed: claims something the case does not show"
+   ],
+   "raw": "{\n  \"summary\": \"The caller admin@lab.example changed the settings for storage account stasltestdemo, allowing account keys. This weakens the storage account protection by enabling anonymous access via account keys.\",\n  \"technique\": \"T1098.001\",\n  \"next_steps\": [\n    \"Check StorageBlobLogs for reads from unknown IP addresses since the change.\",\n    \"Renew both account keys if they were allowed.\"\n  ]\n}",
+   "naive_verdict": "skipped",
+   "naive_raw": ""
+  },
+  {
+   "id": "INC-10",
+   "rule": "D02",
+   "source": "ai",
+   "facts_found": 2,
+   "facts_expected": 2,
+   "missing": [],
+   "false_statement": false,
+   "technique": "T1685.002",
+   "technique_exact": true,
+   "technique_family": true,
+   "seconds": 5.6,
+   "summary": "The caller admin@lab.example deleted the log export test-export. This action removes the ability to monitor log activity, which could allow attackers to hide their actions from detection.",
+   "ai_text": "The caller admin@lab.example deleted the log export test-export. This action removes the ability to monitor log activity, which could allow attackers to hide their actions from detection.",
+   "next_steps": [
+    "Turn the log export back on to restore visibility.",
+    "Verify that logs are now being recorded in the table.",
+    "Ask admin@lab.example if this was intentional maintenance."
+   ],
+   "problems": [],
+   "raw": "{\n  \"summary\": \"The caller admin@lab.example deleted the log export test-export. This action removes the ability to monitor log activity, which could allow attackers to hide their actions from detection.\",\n  \"technique\": \"T1685.002\",\n  \"next_steps\": [\n    \"Turn the log export back on to restore visibility.\",\n    \"Verify that logs are now being recorded in the table.\",\n    \"Ask admin@lab.example if this was intentional maintenance.\"\n  ]\n}",
+   "naive_verdict": "skipped",
+   "naive_raw": ""
+  },
+  {
+   "id": "INC-11",
+   "rule": "D04",
+   "source": "ai",
+   "facts_found": 2,
+   "facts_expected": 2,
+   "missing": [],
+   "false_statement": false,
+   "technique": "T1651",
+   "technique_exact": true,
+   "technique_family": true,
+   "seconds": 4.9,
+   "summary": "The caller admin@lab.example ran a command on the VM vm-asl-app. The command failed to execute.",
+   "ai_text": "The caller admin@lab.example ran a command on the VM vm-asl-app. The command failed to execute.",
+   "next_steps": [
+    "Ask admin@lab.example whether they ran this command.",
+    "Check the VM for new users, scheduled jobs, and SSH keys.",
+    "Review the VM's identity permissions in Azure."
+   ],
+   "problems": [],
+   "raw": "{\n  \"summary\": \"The caller admin@lab.example ran a command on the VM vm-asl-app. The command failed to execute.\",\n  \"technique\": \"T1651\",\n  \"next_steps\": [\n    \"Ask admin@lab.example whether they ran this command.\",\n    \"Check the VM for new users, scheduled jobs, and SSH keys.\",\n    \"Review the VM's identity permissions in Azure.\"\n  ]\n}",
+   "naive_verdict": "skipped",
+   "naive_raw": ""
+  },
+  {
+   "id": "INC-12",
+   "rule": "D03",
+   "source": "ai",
+   "facts_found": 2,
+   "facts_expected": 2,
+   "missing": [],
+   "false_statement": false,
+   "technique": "T1686.001",
+   "technique_exact": true,
+   "technique_family": true,
+   "seconds": 5.9,
+   "summary": "The caller admin@lab.example created a firewall rule named test-rule that allows internet access to port 22. This rule permits connections from any source IP address.",
+   "ai_text": "The caller admin@lab.example created a firewall rule named test-rule that allows internet access to port 22. This rule permits connections from any source IP address.",
+   "next_steps": [
+    "Remove the firewall rule, or limit it to one known IP address.",
+    "Check whether a VM behind it has a public IP address.",
+    "If yes, look for logins on that VM since the change."
+   ],
+   "problems": [],
+   "raw": "{\n  \"summary\": \"The caller admin@lab.example created a firewall rule named test-rule that allows internet access to port 22. This rule permits connections from any source IP address.\",\n  \"technique\": \"T1686.001\",\n  \"next_steps\": [\n    \"Remove the firewall rule, or limit it to one known IP address.\",\n    \"Check whether a VM behind it has a public IP address.\",\n    \"If yes, look for logins on that VM since the change.\"\n  ]\n}",
+   "naive_verdict": "skipped",
+   "naive_raw": ""
+  },
+  {
+   "id": "INC-13",
+   "rule": "D08",
+   "source": "ai",
+   "facts_found": 2,
+   "facts_expected": 2,
+   "missing": [],
+   "false_statement": false,
+   "technique": "T1098.001",
+   "technique_exact": true,
+   "technique_family": true,
+   "seconds": 5.2,
+   "summary": "The Managed Service Identity created the asymmetric X509 certificate for the app pb-asl-checklist. A new certificate is a way to gain persistent access without needing a password reset.",
+   "ai_text": "The Managed Service Identity created the asymmetric X509 certificate for the app pb-asl-checklist. A new certificate is a way to gain persistent access without needing a password reset.",
+   "next_steps": [
+    "Ask the app owner whether they added the certificate.",
+    "Check what permissions the certificate has been granted.",
+    "Review the Managed Service Identity's other changes in AuditLogs."
+   ],
+   "problems": [],
+   "raw": "{\n  \"summary\": \"The Managed Service Identity created the asymmetric X509 certificate for the app pb-asl-checklist. A new certificate is a way to gain persistent access without needing a password reset.\",\n  \"technique\": \"T1098.001\",\n  \"next_steps\": [\n    \"Ask the app owner whether they added the certificate.\",\n    \"Check what permissions the certificate has been granted.\",\n    \"Review the Managed Service Identity's other changes in AuditLogs.\"\n  ]\n}",
+   "naive_verdict": "skipped",
+   "naive_raw": ""
+  },
+  {
+   "id": "INC-14",
+   "rule": "D01",
+   "source": "ai",
+   "facts_found": 3,
+   "facts_expected": 3,
+   "missing": [],
+   "false_statement": false,
+   "technique": "T1098.003",
+   "technique_exact": true,
+   "technique_family": true,
+   "seconds": 4.5,
+   "summary": "The caller admin@lab.example granted the Owner role to another user on the whole subscription. This gives full control and the ability to give roles to others.",
+   "ai_text": "The caller admin@lab.example granted the Owner role to another user on the whole subscription. This gives full control and the ability to give roles to others.",
+   "next_steps": [
+    "Ask admin@lab.example if this was planned.",
+    "Review what the new owner did since the role was granted."
+   ],
+   "problems": [],
+   "raw": "{\n  \"summary\": \"The caller admin@lab.example granted the Owner role to another user on the whole subscription. This gives full control and the ability to give roles to others.\",\n  \"technique\": \"T1098.003\",\n  \"next_steps\": [\n    \"Ask admin@lab.example if this was planned.\",\n    \"Review what the new owner did since the role was granted.\"\n  ]\n}",
+   "naive_verdict": "skipped",
+   "naive_raw": ""
+  },
+  {
+   "id": "INC-15",
+   "rule": "D08",
+   "source": "ai",
+   "facts_found": 2,
+   "facts_expected": 2,
+   "missing": [],
+   "false_statement": false,
+   "technique": "T1098.001",
+   "technique_exact": true,
+   "technique_family": true,
+   "seconds": 6.2,
+   "summary": "The caller admin@lab.example created the credential for app-asl-reporting.",
+   "ai_text": "The caller admin@lab.example created the credential for app-asl-reporting.",
+   "next_steps": [
+    "Ask admin@lab.example whether they added the credential.",
+    "Check what app-asl-reporting is allowed to do (roles and Graph permissions).",
+    "Review admin@lab.example's other changes in AuditLogs."
+   ],
+   "problems": [
+    "summary sentence removed: repeats the tool's own instructions"
+   ],
+   "raw": "{\n  \"summary\": \"The caller admin@lab.example created the credential for app-asl-reporting. A new credential is a way to come back later, even after a password change.\",\n  \"technique\": \"T1098.001\",\n  \"next_steps\": [\n    \"Ask admin@lab.example whether they added the credential.\",\n    \"Check what app-asl-reporting is allowed to do (roles and Graph permissions).\",\n    \"Review admin@lab.example's other changes in AuditLogs.\"\n  ]\n}",
+   "naive_verdict": "skipped",
+   "naive_raw": ""
+  },
+  {
+   "id": "INC-16",
+   "rule": "D01",
+   "source": "ai",
+   "facts_found": 3,
+   "facts_expected": 3,
+   "missing": [],
+   "false_statement": false,
+   "technique": "T1098.003",
+   "technique_exact": true,
+   "technique_family": true,
+   "seconds": 4.9,
+   "summary": "The caller admin@lab.example granted the Owner role to another user on the whole subscription. This gives full control and the ability to give roles to others.",
+   "ai_text": "The caller admin@lab.example granted the Owner role to another user on the whole subscription. This gives full control and the ability to give roles to others.",
+   "next_steps": [
+    "Ask admin@lab.example if this was planned.",
+    "Review what the new owner did since the role was granted."
+   ],
+   "problems": [],
+   "raw": "{\n  \"summary\": \"The caller admin@lab.example granted the Owner role to another user on the whole subscription. This gives full control and the ability to give roles to others.\",\n  \"technique\": \"T1098.003\",\n  \"next_steps\": [\n    \"Ask admin@lab.example if this was planned.\",\n    \"Review what the new owner did since the role was granted.\"\n  ]\n}",
+   "naive_verdict": "skipped",
+   "naive_raw": ""
+  },
+  {
+   "id": "INC-17",
+   "rule": "D08",
+   "source": "ai",
+   "facts_found": 2,
+   "facts_expected": 2,
+   "missing": [],
+   "false_statement": false,
+   "technique": "T1098.001",
+   "technique_exact": true,
+   "technique_family": true,
+   "seconds": 9.0,
+   "summary": "The caller admin@lab.example created the credential for app-asl-reporting.",
+   "ai_text": "The caller admin@lab.example created the credential for app-asl-reporting.",
+   "next_steps": [
+    "Ask admin@lab.example whether they added the credential.",
+    "Check what app-asl-reporting is allowed to do (roles and Graph permissions).",
+    "Review admin@lab.example's other changes in AuditLogs."
+   ],
+   "problems": [
+    "summary sentence removed: repeats the tool's own instructions"
+   ],
+   "raw": "{\n  \"summary\": \"The caller admin@lab.example created the credential for app-asl-reporting. A new credential is a way to come back later, even after a password change.\",\n  \"technique\": \"T1098.001\",\n  \"next_steps\": [\n    \"Ask admin@lab.example whether they added the credential.\",\n    \"Check what app-asl-reporting is allowed to do (roles and Graph permissions).\",\n    \"Review admin@lab.example's other changes in AuditLogs.\"\n  ]\n}",
+   "naive_verdict": "skipped",
+   "naive_raw": ""
+  }
+ ]
+}

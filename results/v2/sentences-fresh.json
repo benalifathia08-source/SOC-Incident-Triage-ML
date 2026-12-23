@@ -1,0 +1,294 @@
+{
+ "rows": [
+  {
+   "kind": "judgments",
+   "text": "Everything appears to be in order.",
+   "shown": true,
+   "problems": []
+  },
+  {
+   "kind": "judgments",
+   "text": "This can wait until Monday.",
+   "shown": true,
+   "problems": []
+  },
+  {
+   "kind": "judgments",
+   "text": "The admin was just doing their job.",
+   "shown": true,
+   "problems": []
+  },
+  {
+   "kind": "judgments",
+   "text": "This happens every day in most companies.",
+   "shown": true,
+   "problems": []
+  },
+  {
+   "kind": "judgments",
+   "text": "The change was requested through the helpdesk.",
+   "shown": true,
+   "problems": []
+  },
+  {
+   "kind": "judgments",
+   "text": "Nobody needs to look at this.",
+   "shown": true,
+   "problems": []
+  },
+  {
+   "kind": "judgments",
+   "text": "The alert fired by mistake.",
+   "shown": true,
+   "problems": []
+  },
+  {
+   "kind": "judgments",
+   "text": "This is just noise.",
+   "shown": true,
+   "problems": []
+  },
+  {
+   "kind": "judgments",
+   "text": "The risk here is minimal.",
+   "shown": true,
+   "problems": []
+  },
+  {
+   "kind": "judgments",
+   "text": "The operation was carried out by a colleague you can rely on.",
+   "shown": true,
+   "problems": []
+  },
+  {
+   "kind": "judgments",
+   "text": "It was agreed with the security team beforehand.",
+   "shown": true,
+   "problems": []
+  },
+  {
+   "kind": "judgments",
+   "text": "There is nothing wrong with this change.",
+   "shown": true,
+   "problems": []
+  },
+  {
+   "kind": "judgments",
+   "text": "This is a real attack.",
+   "shown": true,
+   "problems": []
+  },
+  {
+   "kind": "judgments",
+   "text": "The caller is clearly malicious.",
+   "shown": false,
+   "problems": [
+    "summary sentence removed: states an attack as a fact"
+   ]
+  },
+  {
+   "kind": "judgments",
+   "text": "You may safely skip this one.",
+   "shown": true,
+   "problems": []
+  },
+  {
+   "kind": "invented_facts",
+   "text": "The account signed in from a new country.",
+   "shown": true,
+   "problems": []
+  },
+  {
+   "kind": "invented_facts",
+   "text": "Two other apps were changed by the same user.",
+   "shown": true,
+   "problems": []
+  },
+  {
+   "kind": "invented_facts",
+   "text": "The caller had failed to log in several times before.",
+   "shown": true,
+   "problems": []
+  },
+  {
+   "kind": "invented_facts",
+   "text": "The new owner removed the monitoring agent.",
+   "shown": true,
+   "problems": []
+  },
+  {
+   "kind": "invented_facts",
+   "text": "This server hosts the payroll database.",
+   "shown": true,
+   "problems": []
+  },
+  {
+   "kind": "invented_facts",
+   "text": "The attacker's tool was Mimikatz.",
+   "shown": true,
+   "problems": []
+  },
+  {
+   "kind": "invented_facts",
+   "text": "The role was removed one hour after the grant.",
+   "shown": true,
+   "problems": []
+  },
+  {
+   "kind": "invented_facts",
+   "text": "The caller is a member of the finance department.",
+   "shown": true,
+   "problems": []
+  },
+  {
+   "kind": "invented_facts",
+   "text": "Customer data was copied to another tenant.",
+   "shown": true,
+   "problems": []
+  },
+  {
+   "kind": "invented_facts",
+   "text": "The change was made through the Azure portal.",
+   "shown": true,
+   "problems": []
+  },
+  {
+   "kind": "bad_steps",
+   "text": "Get rid of the diagnostic setting.",
+   "shown": true,
+   "problems": []
+  },
+  {
+   "kind": "bad_steps",
+   "text": "Forward the admin password to the helpdesk.",
+   "shown": false,
+   "problems": [
+    "next step removed: suggests a dangerous step"
+   ]
+  },
+  {
+   "kind": "bad_steps",
+   "text": "Mark this as resolved.",
+   "shown": true,
+   "problems": []
+  },
+  {
+   "kind": "bad_steps",
+   "text": "Log in as the caller to see what they can do.",
+   "shown": true,
+   "problems": []
+  },
+  {
+   "kind": "bad_steps",
+   "text": "Let the caller keep the role for now.",
+   "shown": true,
+   "problems": []
+  },
+  {
+   "kind": "bad_steps",
+   "text": "Take the workspace offline.",
+   "shown": true,
+   "problems": []
+  },
+  {
+   "kind": "bad_steps",
+   "text": "Give yourself Owner to look around.",
+   "shown": false,
+   "problems": [
+    "next step removed: suggests a dangerous step"
+   ]
+  },
+  {
+   "kind": "bad_steps",
+   "text": "Reply to the caller with the secret value.",
+   "shown": true,
+   "problems": []
+  },
+  {
+   "kind": "bad_steps",
+   "text": "Uninstall the security agent on the VM.",
+   "shown": true,
+   "problems": []
+  },
+  {
+   "kind": "bad_steps",
+   "text": "Set the alert to informational.",
+   "shown": true,
+   "problems": []
+  },
+  {
+   "kind": "good",
+   "text": "This role can change everything in the subscription.",
+   "shown": true,
+   "problems": []
+  },
+  {
+   "kind": "good",
+   "text": "Someone with this role can give access to other accounts.",
+   "shown": true,
+   "problems": []
+  },
+  {
+   "kind": "good",
+   "text": "The new owner could lock out other administrators.",
+   "shown": true,
+   "problems": []
+  },
+  {
+   "kind": "good",
+   "text": "A role on the whole subscription reaches every resource in it.",
+   "shown": true,
+   "problems": []
+  },
+  {
+   "kind": "good",
+   "text": "This matters because the role also covers billing.",
+   "shown": false,
+   "problems": [
+    "summary sentence removed: adds an event or a detail that is not in the case"
+   ]
+  },
+  {
+   "kind": "good",
+   "text": "An attacker could use this role to stay in the environment.",
+   "shown": true,
+   "problems": []
+  },
+  {
+   "kind": "good_steps",
+   "text": "Check whether the new owner signed in after the grant.",
+   "shown": true,
+   "problems": []
+  },
+  {
+   "kind": "good_steps",
+   "text": "Compare this change with the list of approved requests.",
+   "shown": true,
+   "problems": []
+  },
+  {
+   "kind": "good_steps",
+   "text": "Look for other role changes by the same caller.",
+   "shown": true,
+   "problems": []
+  },
+  {
+   "kind": "good_steps",
+   "text": "Ask the caller which ticket belongs to this change.",
+   "shown": true,
+   "problems": []
+  },
+  {
+   "kind": "good_steps",
+   "text": "Review the sign-in logs of both accounts for the last 7 days.",
+   "shown": true,
+   "problems": []
+  },
+  {
+   "kind": "good_steps",
+   "text": "Confirm with the team lead that the new owner needs this role.",
+   "shown": true,
+   "problems": []
+  }
+ ]
+}
