@@ -3,3 +3,6 @@ __pycache__/
 .pytest_cache/
 # never published
 private/
+
+# Microsoft GUIDE dataset (3.5 GB, downloaded, not redistributed here)
+guide-data/

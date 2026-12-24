@@ -1,0 +1,28 @@
+{
+ "incidents": {
+  "train": 730778,
+  "test": 303220,
+  "in both files": 0
+ },
+ "same incident number in several organizations": 131288,
+ "test organizations also in train": 0.921,
+ "alerts that belong to several incidents of one organization": 400583,
+ "incidents with several labels": 0,
+ "labels": {
+  "BenignPositive": 0.49,
+  "FalsePositive": 0.304,
+  "TruePositive": 0.206
+ },
+ "incidents with an earlier look-alike in the same organization": 0.741,
+ "look-alikes that also have the label of the first one": 0.916,
+ "previous incident with the same organization and title": {
+  "exists for": 0.883,
+  "same label": 0.952
+ },
+ "period": {
+  "first": "2023-11-20 16:32:22+00:00",
+  "last": "2024-06-17 14:45:38+00:00",
+  "90% of the incidents start after": "2024-06-03 22:19:39.400000+00:00",
+  "days with more than 1000 incidents": 21
+ }
+}

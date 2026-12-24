@@ -1,0 +1,53 @@
+{
+ "checked incidents": 70711,
+ "all": {
+  "share": 1.0,
+  "macro F1, model": 0.942,
+  "macro F1, simple rule": 0.917
+ },
+ "clear history (10 or more, 95% the same label)": {
+  "share": 0.687,
+  "macro F1, model": 0.995,
+  "macro F1, simple rule": 0.995
+ },
+ "mixed or short history": {
+  "share": 0.201,
+  "macro F1, model": 0.813,
+  "macro F1, simple rule": 0.8
+ },
+ "no history": {
+  "share": 0.112,
+  "macro F1, model": 0.838,
+  "macro F1, simple rule": 0.511
+ },
+ "automatic closing, model, target 0.5% attacks among closed": {
+  "closed": 0.712,
+  "attacks among closed": 0.0051,
+  "of all attacks, wrongly closed": 0.0177
+ },
+ "automatic closing, model, target 1.0% attacks among closed": {
+  "closed": 0.76,
+  "attacks among closed": 0.0088,
+  "of all attacks, wrongly closed": 0.0326
+ },
+ "automatic closing, model, target 2.0% attacks among closed": {
+  "closed": 0.792,
+  "attacks among closed": 0.0177,
+  "of all attacks, wrongly closed": 0.0682
+ },
+ "automatic closing, simple rule, target 0.5% attacks among closed": {
+  "closed": 0.587,
+  "attacks among closed": 0.004,
+  "of all attacks, wrongly closed": 0.0113
+ },
+ "automatic closing, simple rule, target 1.0% attacks among closed": {
+  "closed": 0.641,
+  "attacks among closed": 0.0069,
+  "of all attacks, wrongly closed": 0.0216
+ },
+ "automatic closing, simple rule, target 2.0% attacks among closed": {
+  "closed": 0.774,
+  "attacks among closed": 0.018,
+  "of all attacks, wrongly closed": 0.0679
+ }
+}

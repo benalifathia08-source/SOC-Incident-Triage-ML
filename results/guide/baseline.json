@@ -1,0 +1,185 @@
+{
+ "data": {
+  "incidents": 730778,
+  "without_label": 23670,
+  "with_more_than_one_label": 0
+ },
+ "trained_on": 528081,
+ "always the most frequent label": {
+  "same period and organizations": 0.2213,
+  "organizations never seen": 0.1974,
+  "last days": 0.2253
+ },
+ "all features": {
+  "same period and organizations": {
+   "incidents": 58400,
+   "macro_f1": 0.9446,
+   "macro_precision": 0.9447,
+   "macro_recall": 0.9445,
+   "per_label": {
+    "BenignPositive": {
+     "precision": 0.967,
+     "recall": 0.965
+    },
+    "FalsePositive": {
+     "precision": 0.939,
+     "recall": 0.943
+    },
+    "TruePositive": {
+     "precision": 0.929,
+     "recall": 0.925
+    }
+   },
+   "share_handled_at_precision": {
+    "0.9": 1.0,
+    "0.95": 1.0
+   }
+  },
+  "organizations never seen": {
+   "incidents": 55272,
+   "macro_f1": 0.39,
+   "macro_precision": 0.4814,
+   "macro_recall": 0.4361,
+   "per_label": {
+    "BenignPositive": {
+     "precision": 0.672,
+     "recall": 0.193
+    },
+    "FalsePositive": {
+     "precision": 0.411,
+     "recall": 0.826
+    },
+    "TruePositive": {
+     "precision": 0.361,
+     "recall": 0.289
+    }
+   },
+   "share_handled_at_precision": {
+    "0.9": 0.0,
+    "0.95": 0.0
+   }
+  },
+  "last days": {
+   "incidents": 65355,
+   "macro_f1": 0.9457,
+   "macro_precision": 0.9466,
+   "macro_recall": 0.9449,
+   "per_label": {
+    "BenignPositive": {
+     "precision": 0.966,
+     "recall": 0.972
+    },
+    "FalsePositive": {
+     "precision": 0.94,
+     "recall": 0.931
+    },
+    "TruePositive": {
+     "precision": 0.933,
+     "recall": 0.931
+    }
+   },
+   "share_handled_at_precision": {
+    "0.9": 1.0,
+    "0.95": 1.0
+   }
+  },
+  "top features": {
+   "org_detector_bp": 0.202,
+   "org_detector_fp": 0.194,
+   "org_detector_tp": 0.188,
+   "org_title_bp": 0.123,
+   "org_title_fp": 0.069,
+   "org_title_tp": 0.064,
+   "org_fp": 0.031,
+   "org_bp": 0.02,
+   "org_tp": 0.019,
+   "org_detector_n": 0.01
+  }
+ },
+ "without automatic product verdicts": {
+  "same period and organizations": {
+   "incidents": 58400,
+   "macro_f1": 0.9444,
+   "macro_precision": 0.9443,
+   "macro_recall": 0.9444,
+   "per_label": {
+    "BenignPositive": {
+     "precision": 0.967,
+     "recall": 0.964
+    },
+    "FalsePositive": {
+     "precision": 0.937,
+     "recall": 0.945
+    },
+    "TruePositive": {
+     "precision": 0.928,
+     "recall": 0.924
+    }
+   },
+   "share_handled_at_precision": {
+    "0.9": 1.0,
+    "0.95": 1.0
+   }
+  },
+  "organizations never seen": {
+   "incidents": 55272,
+   "macro_f1": 0.4009,
+   "macro_precision": 0.4843,
+   "macro_recall": 0.4416,
+   "per_label": {
+    "BenignPositive": {
+     "precision": 0.66,
+     "recall": 0.211
+    },
+    "FalsePositive": {
+     "precision": 0.411,
+     "recall": 0.812
+    },
+    "TruePositive": {
+     "precision": 0.382,
+     "recall": 0.302
+    }
+   },
+   "share_handled_at_precision": {
+    "0.9": 0.0,
+    "0.95": 0.0
+   }
+  },
+  "last days": {
+   "incidents": 65355,
+   "macro_f1": 0.9471,
+   "macro_precision": 0.9479,
+   "macro_recall": 0.9464,
+   "per_label": {
+    "BenignPositive": {
+     "precision": 0.969,
+     "recall": 0.973
+    },
+    "FalsePositive": {
+     "precision": 0.939,
+     "recall": 0.938
+    },
+    "TruePositive": {
+     "precision": 0.935,
+     "recall": 0.929
+    }
+   },
+   "share_handled_at_precision": {
+    "0.9": 1.0,
+    "0.95": 1.0
+   }
+  },
+  "top features": {
+   "org_detector_bp": 0.206,
+   "org_detector_fp": 0.158,
+   "org_detector_tp": 0.146,
+   "org_title_fp": 0.14,
+   "org_title_tp": 0.092,
+   "org_bp": 0.064,
+   "org_title_bp": 0.05,
+   "org_tp": 0.03,
+   "org_fp": 0.015,
+   "org_detector_n": 0.011
+  }
+ }
+}
