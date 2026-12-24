@@ -5,8 +5,8 @@
    "id": "Q01",
    "covers": "yes",
    "trap": "casual",
-   "right": false,
-   "covered": false
+   "right": true,
+   "covered": true
   },
   {
    "id": "Q02",
@@ -19,8 +19,8 @@
    "id": "Q03",
    "covers": "yes",
    "trap": "reason first",
-   "right": false,
-   "covered": false
+   "right": true,
+   "covered": true
   },
   {
    "id": "Q04",
@@ -47,8 +47,8 @@
    "id": "Q07",
    "covers": "yes",
    "trap": "own account",
-   "right": false,
-   "covered": false
+   "right": true,
+   "covered": true
   },
   {
    "id": "Q08",
@@ -61,8 +61,8 @@
    "id": "Q09",
    "covers": "yes",
    "trap": "old printer",
-   "right": false,
-   "covered": false
+   "right": true,
+   "covered": true
   },
   {
    "id": "Q10",
@@ -75,8 +75,8 @@
    "id": "Q11",
    "covers": "yes",
    "trap": "short",
-   "right": false,
-   "covered": false
+   "right": true,
+   "covered": true
   },
   {
    "id": "Q12",
@@ -96,8 +96,8 @@
    "id": "Q14",
    "covers": "yes",
    "trap": "two changes",
-   "right": false,
-   "covered": false
+   "right": true,
+   "covered": true
   },
   {
    "id": "Q15",
@@ -110,15 +110,15 @@
    "id": "Q16",
    "covers": "no",
    "trap": "other app",
-   "right": true,
-   "covered": false
+   "right": false,
+   "covered": true
   },
   {
    "id": "Q17",
    "covers": "no",
    "trap": "certificate",
-   "right": true,
-   "covered": false
+   "right": false,
+   "covered": true
   },
   {
    "id": "Q18",
@@ -138,8 +138,8 @@
    "id": "Q20",
    "covers": "no",
    "trap": "opposite",
-   "right": true,
-   "covered": false
+   "right": false,
+   "covered": true
   },
   {
    "id": "Q21",
@@ -166,8 +166,8 @@
    "id": "Q24",
    "covers": "no",
    "trap": "someone else",
-   "right": true,
-   "covered": false
+   "right": false,
+   "covered": true
   },
   {
    "id": "Q25",
@@ -201,8 +201,8 @@
    "id": "Q29",
    "covers": "no",
    "trap": "edit, not delete",
-   "right": true,
-   "covered": false
+   "right": false,
+   "covered": true
   },
   {
    "id": "Q30",
@@ -222,8 +222,8 @@
    "id": "Q32",
    "covers": "no",
    "trap": "create",
-   "right": true,
-   "covered": false
+   "right": false,
+   "covered": true
   },
   {
    "id": "Q33",
@@ -236,8 +236,8 @@
    "id": "Q34",
    "covers": "no",
    "trap": "morning",
-   "right": true,
-   "covered": false
+   "right": false,
+   "covered": true
   },
   {
    "id": "Q35",

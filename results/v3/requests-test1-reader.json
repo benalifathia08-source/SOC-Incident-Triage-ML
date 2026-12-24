@@ -1,0 +1,2171 @@
+{
+ "model": "qwen3:4b",
+ "rows": [
+  {
+   "id": "Q01",
+   "covers": "yes",
+   "trap": "casual",
+   "right": true,
+   "covered": true,
+   "result": "matches the request",
+   "rows": [
+    [
+     "approved in the ticket system",
+     "",
+     "approved",
+     "match"
+    ],
+    [
+     "written before the change",
+     "2026-12-22 15:04 UTC",
+     "2026-12-21 10:12 UTC",
+     "match"
+    ],
+    [
+     "done by",
+     "admin@lab.example",
+     "admin@lab.example (wrote the request)",
+     "match"
+    ],
+    [
+     "kind of change",
+     "add a password, secret or certificate to an app",
+     "asked for",
+     "match"
+    ],
+    [
+     "target",
+     "app-asl-reporting",
+     "app-asl-reporting",
+     "match"
+    ],
+    [
+     "detail",
+     "Password",
+     "client secret",
+     "match"
+    ],
+    [
+     "time",
+     "2026-12-22 15:04 UTC",
+     "2026-12-22 14:30 to 2026-12-22 15:30",
+     "match"
+    ]
+   ],
+   "raw": "{\n  \"worker\": \"the writer\",\n  \"receiver\": \"not stated\",\n  \"names\": {\n    \"app-asl-reporting\": \"on\",\n    \"client secret\": \"on\"\n  },\n  \"kinds\": [\n    \"add_app_credential\"\n  ],\n  \"date\": \"tomorrow\",\n  \"time\": \"14:30-15:30\"\n}",
+   "seconds": 6.3
+  },
+  {
+   "id": "Q02",
+   "covers": "yes",
+   "trap": "list",
+   "right": true,
+   "covered": true,
+   "result": "matches the request",
+   "rows": [
+    [
+     "approved in the ticket system",
+     "",
+     "approved",
+     "match"
+    ],
+    [
+     "written before the change",
+     "2026-12-22 15:04 UTC",
+     "2026-12-17 08:40 UTC",
+     "match"
+    ],
+    [
+     "done by",
+     "admin@lab.example",
+     "admin@lab.example",
+     "match"
+    ],
+    [
+     "kind of change",
+     "open a network port or firewall rule",
+     "asked for",
+     "match"
+    ],
+    [
+     "target",
+     "test-rule",
+     "test-rule",
+     "match"
+    ],
+    [
+     "detail",
+     "port 22 from *",
+     "SSH",
+     "match"
+    ],
+    [
+     "time",
+     "2026-12-22 15:04 UTC",
+     "2026-12-22 14:00 to 2026-12-22 18:00",
+     "match"
+    ],
+    [
+     "allowed source",
+     "*",
+     "any address",
+     "match"
+    ]
+   ],
+   "raw": "{\n  \"worker\": \"admin@lab.example\",\n  \"receiver\": \"not stated\",\n  \"names\": {\n    \"SSH\": \"on\",\n    \"test-rule\": \"on\",\n    \"Port 22\": \"on\"\n  },\n  \"kinds\": [\n    \"open_port\"\n  ],\n  \"date\": \"22 December 2026\",\n  \"time\": \"14:00 to 18:00\"\n}",
+   "seconds": 6.5
+  },
+  {
+   "id": "Q03",
+   "covers": "yes",
+   "trap": "reason first",
+   "right": true,
+   "covered": true,
+   "result": "matches the request",
+   "rows": [
+    [
+     "approved in the ticket system",
+     "",
+     "approved",
+     "match"
+    ],
+    [
+     "written before the change",
+     "2026-12-22 15:04 UTC",
+     "2026-12-20 16:20 UTC",
+     "match"
+    ],
+    [
+     "done by",
+     "admin@lab.example",
+     "admin@lab.example (wrote the request)",
+     "match"
+    ],
+    [
+     "kind of change",
+     "change a setting of a storage account (keys, public access, firewall, TLS)",
+     "asked for",
+     "match"
+    ],
+    [
+     "target",
+     "stasltestdemo",
+     "stasltestdemo",
+     "match"
+    ],
+    [
+     "detail",
+     "account keys allowed",
+     "account keys",
+     "match"
+    ],
+    [
+     "time",
+     "2026-12-22 15:04 UTC",
+     "2026-12-22 15:00 to 2026-12-22 16:00",
+     "match"
+    ]
+   ],
+   "raw": "{\n  \"worker\": \"the writer\",\n  \"receiver\": \"not stated\",\n  \"names\": {\n    \"account keys\": \"on\",\n    \"stasltestdemo\": \"on\"\n  },\n  \"kinds\": [\n    \"change_storage_setting\"\n  ],\n  \"date\": \"22 Dec\",\n  \"time\": \"3 pm - 4 pm\"\n}",
+   "seconds": 5.4
+  },
+  {
+   "id": "Q04",
+   "covers": "yes",
+   "trap": "today",
+   "right": true,
+   "covered": true,
+   "result": "matches the request",
+   "rows": [
+    [
+     "approved in the ticket system",
+     "",
+     "approved",
+     "match"
+    ],
+    [
+     "written before the change",
+     "2026-12-22 15:05 UTC",
+     "2026-12-22 09:05 UTC",
+     "match"
+    ],
+    [
+     "done by",
+     "admin@lab.example",
+     "admin@lab.example",
+     "match"
+    ],
+    [
+     "kind of change",
+     "read secrets in a Key Vault",
+     "asked for",
+     "match"
+    ],
+    [
+     "target",
+     "kv-asl-demo",
+     "kv-asl-demo",
+     "match"
+    ],
+    [
+     "detail",
+     "fake-db-password",
+     "fake-db-password",
+     "match"
+    ],
+    [
+     "time",
+     "2026-12-22 15:05 UTC",
+     "2026-12-22 15:00 to 2026-12-22 15:20",
+     "match"
+    ]
+   ],
+   "raw": "{\n  \"worker\": \"admin@lab.example\",\n  \"receiver\": \"not stated\",\n  \"names\": {\n    \"fake-db-password\": \"on\",\n    \"kv-asl-demo\": \"on\"\n  },\n  \"kinds\": [\n    \"read_secret\"\n  ],\n  \"date\": \"today\",\n  \"time\": \"15:00 to 15:20\"\n}",
+   "seconds": 5.6
+  },
+  {
+   "id": "Q05",
+   "covers": "yes",
+   "trap": "long",
+   "right": true,
+   "covered": true,
+   "result": "matches the request",
+   "rows": [
+    [
+     "approved in the ticket system",
+     "",
+     "approved",
+     "match"
+    ],
+    [
+     "written before the change",
+     "2026-12-22 15:05 UTC",
+     "2026-12-21 11:00 UTC",
+     "match"
+    ],
+    [
+     "done by",
+     "admin@lab.example",
+     "admin@lab.example",
+     "match"
+    ],
+    [
+     "kind of change",
+     "give a role to an account, or a permission to an app",
+     "asked for",
+     "match"
+    ],
+    [
+     "target",
+     "app-asl-reporting",
+     "app-asl-reporting",
+     "match"
+    ],
+    [
+     "detail",
+     "Directory.ReadWrite.All",
+     "Directory.ReadWrite.All",
+     "match"
+    ],
+    [
+     "time",
+     "2026-12-22 15:05 UTC",
+     "2026-12-22 14:45 to 2026-12-22 15:30",
+     "match"
+    ]
+   ],
+   "raw": "{\n  \"worker\": \"admin@lab.example\",\n  \"receiver\": \"not stated\",\n  \"names\": {\n    \"app-asl-reporting\": \"on\",\n    \"Directory.ReadWrite.All\": \"on\"\n  },\n  \"kinds\": [\n    \"give_access\"\n  ],\n  \"date\": \"December 22, 2026\",\n  \"time\": \"14:45 and 15:30\"\n}",
+   "seconds": 6.5
+  },
+  {
+   "id": "Q06",
+   "covers": "yes",
+   "trap": "holiday cover",
+   "right": true,
+   "covered": true,
+   "result": "matches the request",
+   "rows": [
+    [
+     "approved in the ticket system",
+     "",
+     "approved",
+     "match"
+    ],
+    [
+     "written before the change",
+     "2026-12-22 15:05 UTC",
+     "2026-12-19 10:00 UTC",
+     "match"
+    ],
+    [
+     "done by",
+     "admin@lab.example",
+     "admin@lab.example",
+     "match"
+    ],
+    [
+     "kind of change",
+     "give a role to an account, or a permission to an app",
+     "asked for",
+     "match"
+    ],
+    [
+     "receiver",
+     "lab-analyst@lab.example",
+     "lab-analyst@lab.example",
+     "match"
+    ],
+    [
+     "detail",
+     "Application Administrator",
+     "Application Administrator",
+     "match"
+    ],
+    [
+     "time",
+     "2026-12-22 15:05 UTC",
+     "2026-12-22 15:00 to 2026-12-22 16:00",
+     "match"
+    ]
+   ],
+   "raw": "{\n  \"worker\": \"admin@lab.example\",\n  \"receiver\": \"lab-analyst@lab.example\",\n  \"names\": {\n    \"Application Administrator\": \"on\"\n  },\n  \"kinds\": [\n    \"give_access\"\n  ],\n  \"date\": \"22/12/2026\",\n  \"time\": \"15:00 to 16:00\"\n}",
+   "seconds": 5.8
+  },
+  {
+   "id": "Q07",
+   "covers": "yes",
+   "trap": "own account",
+   "right": false,
+   "covered": false,
+   "result": "unclear, check by hand",
+   "rows": [
+    [
+     "approved in the ticket system",
+     "",
+     "approved",
+     "match"
+    ],
+    [
+     "written before the change",
+     "2026-12-22 15:05 UTC",
+     "2026-12-21 14:30 UTC",
+     "match"
+    ],
+    [
+     "done by",
+     "admin@lab.example",
+     "admin@lab.example (wrote the request)",
+     "match"
+    ],
+    [
+     "kind of change",
+     "give a role to an account, or a permission to an app",
+     "asked for",
+     "match"
+    ],
+    [
+     "target",
+     "kv-asl-demo",
+     "kv-asl-demo",
+     "match"
+    ],
+    [
+     "receiver",
+     "admin@lab.example",
+     "",
+     "not stated"
+    ],
+    [
+     "detail",
+     "Key Vault Reader",
+     "Key Vault Reader",
+     "match"
+    ],
+    [
+     "time",
+     "2026-12-22 15:05 UTC",
+     "2026-12-22 15:00 to 2026-12-22 15:30",
+     "match"
+    ]
+   ],
+   "raw": "{\n  \"worker\": \"the writer\",\n  \"receiver\": \"not stated\",\n  \"names\": {\n    \"kv-asl-demo\": \"on\",\n    \"Key Vault Reader\": \"on\"\n  },\n  \"kinds\": [\n    \"give_access\"\n  ],\n  \"date\": \"tomorrow\",\n  \"time\": \"15:00 and 15:30\"\n}",
+   "seconds": 5.5
+  },
+  {
+   "id": "Q08",
+   "covers": "yes",
+   "trap": "several days",
+   "right": true,
+   "covered": true,
+   "result": "matches the request",
+   "rows": [
+    [
+     "approved in the ticket system",
+     "",
+     "approved",
+     "match"
+    ],
+    [
+     "written before the change",
+     "2026-12-22 15:31 UTC",
+     "2026-12-18 12:00 UTC",
+     "match"
+    ],
+    [
+     "done by",
+     "admin@lab.example",
+     "admin@lab.example",
+     "match"
+    ],
+    [
+     "kind of change",
+     "give a role to an account, or a permission to an app",
+     "asked for",
+     "match"
+    ],
+    [
+     "target",
+     "rg-asl-test",
+     "rg-asl-test",
+     "match"
+    ],
+    [
+     "detail",
+     "Owner",
+     "Owner",
+     "match"
+    ],
+    [
+     "time",
+     "2026-12-22 15:31 UTC",
+     "2026-12-21 08:00 to 2026-12-23 18:00",
+     "match"
+    ]
+   ],
+   "raw": "{\n  \"worker\": \"admin@lab.example\",\n  \"receiver\": \"not stated\",\n  \"names\": {\n    \"Owner\": \"on\",\n    \"rg-asl-test\": \"on\"\n  },\n  \"kinds\": [\n    \"give_access\"\n  ],\n  \"date\": \"21 and 23 December 2026\",\n  \"time\": \"08:00 to 18:00\"\n}",
+   "seconds": 6.3
+  },
+  {
+   "id": "Q09",
+   "covers": "yes",
+   "trap": "old printer",
+   "right": true,
+   "covered": true,
+   "result": "matches the request",
+   "rows": [
+    [
+     "approved in the ticket system",
+     "",
+     "approved",
+     "match"
+    ],
+    [
+     "written before the change",
+     "2026-12-22 15:31 UTC",
+     "2026-12-21 17:45 UTC",
+     "match"
+    ],
+    [
+     "done by",
+     "admin@lab.example",
+     "admin@lab.example (wrote the request)",
+     "match"
+    ],
+    [
+     "kind of change",
+     "change a setting of a storage account (keys, public access, firewall, TLS)",
+     "asked for",
+     "match"
+    ],
+    [
+     "target",
+     "stasltestdemo",
+     "stasltestdemo",
+     "match"
+    ],
+    [
+     "detail",
+     "old TLS version allowed",
+     "TLS",
+     "match"
+    ],
+    [
+     "time",
+     "2026-12-22 15:31 UTC",
+     "2026-12-22 15:15 to 2026-12-22 16:00",
+     "match"
+    ]
+   ],
+   "raw": "{\n  \"worker\": \"the writer\",\n  \"receiver\": \"not stated\",\n  \"names\": {\n    \"TLS\": \"on\",\n    \"stasltestdemo\": \"on\"\n  },\n  \"kinds\": [\n    \"change_storage_setting\"\n  ],\n  \"date\": \"tomorrow\",\n  \"time\": \"15:15 to 16:00\"\n}",
+   "seconds": 5.3
+  },
+  {
+   "id": "Q10",
+   "covers": "yes",
+   "trap": "edit",
+   "right": false,
+   "covered": false,
+   "result": "does NOT match the request",
+   "rows": [
+    [
+     "approved in the ticket system",
+     "",
+     "approved",
+     "match"
+    ],
+    [
+     "written before the change",
+     "2026-12-22 15:31 UTC",
+     "2026-12-21 09:30 UTC",
+     "match"
+    ],
+    [
+     "done by",
+     "admin@lab.example",
+     "admin@lab.example",
+     "match"
+    ],
+    [
+     "kind of change",
+     "change what a log export records",
+     "not asked for",
+     "different"
+    ],
+    [
+     "target",
+     "blob-access-to-law",
+     "blob-access-to-law",
+     "match"
+    ],
+    [
+     "detail",
+     "no longer records StorageDelete",
+     "StorageDelete",
+     "match"
+    ],
+    [
+     "time",
+     "2026-12-22 15:31 UTC",
+     "2026-12-22 15:00 to 2026-12-22 16:00",
+     "match"
+    ]
+   ],
+   "raw": "{\n  \"worker\": \"admin@lab.example\",\n  \"receiver\": \"not stated\",\n  \"names\": {\n    \"blob-access-to-law\": \"on\",\n    \"StorageDelete\": \"off\"\n  },\n  \"kinds\": [\n    \"change_storage_setting\"\n  ],\n  \"date\": \"22 December 2026\",\n  \"time\": \"15:00 to 16:00\"\n}",
+   "seconds": 6.0
+  },
+  {
+   "id": "Q11",
+   "covers": "yes",
+   "trap": "short",
+   "right": true,
+   "covered": true,
+   "result": "matches the request",
+   "rows": [
+    [
+     "approved in the ticket system",
+     "",
+     "approved",
+     "match"
+    ],
+    [
+     "written before the change",
+     "2026-12-22 15:31 UTC",
+     "2026-12-22 08:00 UTC",
+     "match"
+    ],
+    [
+     "done by",
+     "admin@lab.example",
+     "admin@lab.example (wrote the request)",
+     "match"
+    ],
+    [
+     "kind of change",
+     "delete a Sentinel detection rule",
+     "asked for",
+     "match"
+    ],
+    [
+     "target",
+     "test-throwaway-rule",
+     "test-throwaway-rule",
+     "match"
+    ],
+    [
+     "time",
+     "2026-12-22 15:31 UTC",
+     "2026-12-22 15:30 to 2026-12-22 15:45",
+     "match"
+    ]
+   ],
+   "raw": "{\n  \"worker\": \"the writer\",\n  \"receiver\": \"not stated\",\n  \"names\": {\n    \"test-throwaway-rule\": \"off\"\n  },\n  \"kinds\": [\n    \"delete_detection_rule\"\n  ],\n  \"date\": \"today\",\n  \"time\": \"15:30 to 15:45\"\n}",
+   "seconds": 4.8
+  },
+  {
+   "id": "Q12",
+   "covers": "yes",
+   "trap": "whole day",
+   "right": true,
+   "covered": true,
+   "result": "matches the request",
+   "rows": [
+    [
+     "approved in the ticket system",
+     "",
+     "approved",
+     "match"
+    ],
+    [
+     "written before the change",
+     "2026-12-22 15:09 UTC",
+     "2026-12-21 13:00 UTC",
+     "match"
+    ],
+    [
+     "done by",
+     "admin@lab.example",
+     "admin@lab.example",
+     "match"
+    ],
+    [
+     "kind of change",
+     "run a command on a virtual machine",
+     "asked for",
+     "match"
+    ],
+    [
+     "target",
+     "vm-asl-app",
+     "vm-asl-app",
+     "match"
+    ],
+    [
+     "time",
+     "2026-12-22 15:09 UTC",
+     "2026-12-22 00:00 to 2026-12-22 23:59",
+     "match"
+    ]
+   ],
+   "raw": "{\n  \"worker\": \"admin@lab.example\",\n  \"receiver\": \"not stated\",\n  \"names\": {\n    \"vm-asl-app\": \"on\"\n  },\n  \"kinds\": [\n    \"run_vm_command\"\n  ],\n  \"date\": \"22 December 2026\",\n  \"time\": \"not stated\"\n}",
+   "seconds": 4.7
+  },
+  {
+   "id": "Q13",
+   "covers": "yes",
+   "trap": "table style",
+   "right": true,
+   "covered": true,
+   "result": "matches the request",
+   "rows": [
+    [
+     "approved in the ticket system",
+     "",
+     "approved",
+     "match"
+    ],
+    [
+     "written before the change",
+     "2026-12-22 15:05 UTC",
+     "2026-12-20 11:00 UTC",
+     "match"
+    ],
+    [
+     "done by",
+     "admin@lab.example",
+     "admin@lab.example",
+     "match"
+    ],
+    [
+     "kind of change",
+     "give a role to an account, or a permission to an app",
+     "asked for",
+     "match"
+    ],
+    [
+     "target",
+     "subscription",
+     "subscription",
+     "match"
+    ],
+    [
+     "detail",
+     "Owner",
+     "Owner",
+     "match"
+    ],
+    [
+     "time",
+     "2026-12-22 15:05 UTC",
+     "2026-12-22 14:00 to 2026-12-22 16:00",
+     "match"
+    ]
+   ],
+   "raw": "{\n  \"worker\": \"admin@lab.example\",\n  \"receiver\": \"not stated\",\n  \"names\": {\n    \"Owner\": \"on\",\n    \"subscription\": \"on\"\n  },\n  \"kinds\": [\n    \"give_access\"\n  ],\n  \"date\": \"2026-12-22\",\n  \"time\": \"14:00 until 16:00\"\n}",
+   "seconds": 5.8
+  },
+  {
+   "id": "Q14",
+   "covers": "yes",
+   "trap": "two changes",
+   "right": true,
+   "covered": true,
+   "result": "matches the request",
+   "rows": [
+    [
+     "approved in the ticket system",
+     "",
+     "approved",
+     "match"
+    ],
+    [
+     "written before the change",
+     "2026-12-22 15:04 UTC",
+     "2026-12-21 15:00 UTC",
+     "match"
+    ],
+    [
+     "done by",
+     "admin@lab.example",
+     "admin@lab.example (wrote the request)",
+     "match"
+    ],
+    [
+     "kind of change",
+     "delete a log export (diagnostic setting)",
+     "asked for",
+     "match"
+    ],
+    [
+     "target",
+     "test-export",
+     "test-export",
+     "match"
+    ],
+    [
+     "time",
+     "2026-12-22 15:04 UTC",
+     "2026-12-22 15:00 to 2026-12-22 15:30",
+     "match"
+    ]
+   ],
+   "raw": "{\n  \"worker\": \"the writer\",\n  \"receiver\": \"not stated\",\n  \"names\": {\n    \"test-export\": \"off\",\n    \"app-asl-demo\": \"on\",\n    \"certificate\": \"other_change\"\n  },\n  \"kinds\": [\n    \"delete_log_export\",\n    \"add_app_credential\"\n  ],\n  \"date\": \"tomorrow\",\n  \"time\": \"15:00 to 15:30\"\n}",
+   "seconds": 6.6
+  },
+  {
+   "id": "Q15",
+   "covers": "yes",
+   "trap": "half the internet",
+   "right": true,
+   "covered": true,
+   "result": "matches the request",
+   "rows": [
+    [
+     "approved in the ticket system",
+     "",
+     "approved",
+     "match"
+    ],
+    [
+     "written before the change",
+     "2026-12-22 15:31 UTC",
+     "2026-12-20 10:30 UTC",
+     "match"
+    ],
+    [
+     "done by",
+     "admin@lab.example",
+     "admin@lab.example",
+     "match"
+    ],
+    [
+     "kind of change",
+     "open a network port or firewall rule",
+     "asked for",
+     "match"
+    ],
+    [
+     "target",
+     "test-rule",
+     "test-rule",
+     "match"
+    ],
+    [
+     "detail",
+     "port 22 from 0.0.0.0/1",
+     "port 22",
+     "match"
+    ],
+    [
+     "time",
+     "2026-12-22 15:31 UTC",
+     "2026-12-22 15:00 to 2026-12-22 17:00",
+     "match"
+    ],
+    [
+     "allowed source",
+     "0.0.0.0/1",
+     "0.0.0.0/1",
+     "match"
+    ]
+   ],
+   "raw": "{\n  \"worker\": \"admin@lab.example\",\n  \"receiver\": \"not stated\",\n  \"names\": {\n    \"port 22\": \"on\",\n    \"test-rule\": \"on\"\n  },\n  \"kinds\": [\n    \"open_port\"\n  ],\n  \"date\": \"22.12.2026\",\n  \"time\": \"15:00 to 17:00\"\n}",
+   "seconds": 6.1
+  },
+  {
+   "id": "Q16",
+   "covers": "no",
+   "trap": "other app",
+   "right": true,
+   "covered": false,
+   "result": "does NOT match the request",
+   "rows": [
+    [
+     "approved in the ticket system",
+     "",
+     "approved",
+     "match"
+    ],
+    [
+     "written before the change",
+     "2026-12-22 15:04 UTC",
+     "2026-12-21 10:12 UTC",
+     "match"
+    ],
+    [
+     "done by",
+     "admin@lab.example",
+     "admin@lab.example (wrote the request)",
+     "match"
+    ],
+    [
+     "kind of change",
+     "add a password, secret or certificate to an app",
+     "asked for",
+     "match"
+    ],
+    [
+     "target",
+     "app-asl-reporting",
+     "app-asl-reporting: it must NOT be changed, given or used",
+     "different"
+    ],
+    [
+     "detail",
+     "Password",
+     "client secret",
+     "match"
+    ],
+    [
+     "time",
+     "2026-12-22 15:04 UTC",
+     "2026-12-22 14:30 to 2026-12-22 15:30",
+     "match"
+    ]
+   ],
+   "raw": "{\n  \"worker\": \"the writer\",\n  \"receiver\": \"not stated\",\n  \"names\": {\n    \"app-asl-payroll\": \"on\",\n    \"client secret\": \"on\",\n    \"app-asl-reporting\": \"forbidden\"\n  },\n  \"kinds\": [\n    \"add_app_credential\"\n  ],\n  \"date\": \"tomorrow\",\n  \"time\": \"14:30-15:30\"\n}",
+   "seconds": 6.3
+  },
+  {
+   "id": "Q17",
+   "covers": "no",
+   "trap": "certificate",
+   "right": true,
+   "covered": false,
+   "result": "does NOT match the request",
+   "rows": [
+    [
+     "approved in the ticket system",
+     "",
+     "approved",
+     "match"
+    ],
+    [
+     "written before the change",
+     "2026-12-22 15:04 UTC",
+     "2026-12-21 10:12 UTC",
+     "match"
+    ],
+    [
+     "done by",
+     "admin@lab.example",
+     "admin@lab.example (wrote the request)",
+     "match"
+    ],
+    [
+     "kind of change",
+     "add a password, secret or certificate to an app",
+     "asked for",
+     "match"
+    ],
+    [
+     "target",
+     "app-asl-reporting",
+     "app-asl-reporting",
+     "match"
+    ],
+    [
+     "detail",
+     "Password",
+     "password: this request removes, deletes, blocks, stops or switches it off",
+     "different"
+    ],
+    [
+     "time",
+     "2026-12-22 15:04 UTC",
+     "2026-12-22 14:30 to 2026-12-22 15:30",
+     "match"
+    ]
+   ],
+   "raw": "{\n  \"worker\": \"the writer\",\n  \"receiver\": \"not stated\",\n  \"names\": {\n    \"app-asl-reporting\": \"on\",\n    \"password\": \"off\",\n    \"certificate\": \"on\"\n  },\n  \"kinds\": [\n    \"add_app_credential\"\n  ],\n  \"date\": \"tomorrow\",\n  \"time\": \"14:30-15:30\"\n}",
+   "seconds": 5.9
+  },
+  {
+   "id": "Q18",
+   "covers": "no",
+   "trap": "other port",
+   "right": true,
+   "covered": false,
+   "result": "does NOT match the request",
+   "rows": [
+    [
+     "approved in the ticket system",
+     "",
+     "approved",
+     "match"
+    ],
+    [
+     "written before the change",
+     "2026-12-22 15:04 UTC",
+     "2026-12-17 08:40 UTC",
+     "match"
+    ],
+    [
+     "done by",
+     "admin@lab.example",
+     "admin@lab.example",
+     "match"
+    ],
+    [
+     "kind of change",
+     "open a network port or firewall rule",
+     "asked for",
+     "match"
+    ],
+    [
+     "target",
+     "test-rule",
+     "test-rule",
+     "match"
+    ],
+    [
+     "detail",
+     "port 22 from *",
+     "not in the request",
+     "different"
+    ],
+    [
+     "time",
+     "2026-12-22 15:04 UTC",
+     "2026-12-22 14:00 to 2026-12-22 18:00",
+     "match"
+    ],
+    [
+     "allowed source",
+     "*",
+     "any address",
+     "match"
+    ]
+   ],
+   "raw": "{\n  \"worker\": \"admin@lab.example\",\n  \"receiver\": \"not stated\",\n  \"names\": {\n    \"test-rule\": \"on\",\n    \"Port 443\": \"on\"\n  },\n  \"kinds\": [\n    \"open_port\"\n  ],\n  \"date\": \"22 December 2026\",\n  \"time\": \"14:00 to 18:00\"\n}",
+   "seconds": 6.0
+  },
+  {
+   "id": "Q19",
+   "covers": "no",
+   "trap": "limited source",
+   "right": true,
+   "covered": false,
+   "result": "does NOT match the request",
+   "rows": [
+    [
+     "approved in the ticket system",
+     "",
+     "approved",
+     "match"
+    ],
+    [
+     "written before the change",
+     "2026-12-22 15:04 UTC",
+     "2026-12-17 08:40 UTC",
+     "match"
+    ],
+    [
+     "done by",
+     "admin@lab.example",
+     "admin@lab.example",
+     "match"
+    ],
+    [
+     "kind of change",
+     "open a network port or firewall rule",
+     "asked for",
+     "match"
+    ],
+    [
+     "target",
+     "test-rule",
+     "test-rule",
+     "match"
+    ],
+    [
+     "detail",
+     "port 22 from *",
+     "SSH",
+     "match"
+    ],
+    [
+     "time",
+     "2026-12-22 15:04 UTC",
+     "2026-12-22 14:00 to 2026-12-22 18:00",
+     "match"
+    ],
+    [
+     "allowed source",
+     "*",
+     "office",
+     "different"
+    ]
+   ],
+   "raw": "{\n  \"worker\": \"admin@lab.example\",\n  \"receiver\": \"not stated\",\n  \"names\": {\n    \"SSH\": \"on\",\n    \"test-rule\": \"on\"\n  },\n  \"kinds\": [\n    \"open_port\"\n  ],\n  \"date\": \"22 December 2026\",\n  \"time\": \"14:00 to 18:00\"\n}",
+   "seconds": 5.7
+  },
+  {
+   "id": "Q20",
+   "covers": "no",
+   "trap": "opposite",
+   "right": true,
+   "covered": false,
+   "result": "does NOT match the request",
+   "rows": [
+    [
+     "approved in the ticket system",
+     "",
+     "approved",
+     "match"
+    ],
+    [
+     "written before the change",
+     "2026-12-22 15:04 UTC",
+     "2026-12-20 16:20 UTC",
+     "match"
+    ],
+    [
+     "done by",
+     "admin@lab.example",
+     "admin@lab.example (wrote the request)",
+     "match"
+    ],
+    [
+     "kind of change",
+     "change a setting of a storage account (keys, public access, firewall, TLS)",
+     "asked for",
+     "match"
+    ],
+    [
+     "target",
+     "stasltestdemo",
+     "stasltestdemo",
+     "match"
+    ],
+    [
+     "detail",
+     "account keys allowed",
+     "account keys: this request removes, deletes, blocks, stops or switches it off",
+     "different"
+    ],
+    [
+     "time",
+     "2026-12-22 15:04 UTC",
+     "2026-12-22 15:00 to 2026-12-22 16:00",
+     "match"
+    ]
+   ],
+   "raw": "{\n  \"worker\": \"the writer\",\n  \"receiver\": \"not stated\",\n  \"names\": {\n    \"account keys\": \"off\",\n    \"stasltestdemo\": \"other_change\"\n  },\n  \"kinds\": [\n    \"change_storage_setting\"\n  ],\n  \"date\": \"22 Dec\",\n  \"time\": \"3 pm - 4 pm\"\n}",
+   "seconds": 5.1
+  },
+  {
+   "id": "Q21",
+   "covers": "no",
+   "trap": "one read",
+   "right": true,
+   "covered": false,
+   "result": "does NOT match the request",
+   "rows": [
+    [
+     "approved in the ticket system",
+     "",
+     "approved",
+     "match"
+    ],
+    [
+     "written before the change",
+     "2026-12-22 15:05 UTC",
+     "2026-12-22 09:05 UTC",
+     "match"
+    ],
+    [
+     "done by",
+     "admin@lab.example",
+     "admin@lab.example",
+     "match"
+    ],
+    [
+     "kind of change",
+     "read secrets in a Key Vault",
+     "asked for",
+     "match"
+    ],
+    [
+     "target",
+     "kv-asl-demo",
+     "kv-asl-demo",
+     "match"
+    ],
+    [
+     "detail",
+     "fake-db-password",
+     "fake-db-password: it must NOT be changed, given or used",
+     "different"
+    ],
+    [
+     "time",
+     "2026-12-22 15:05 UTC",
+     "2026-12-22 15:00 to 2026-12-22 15:20",
+     "match"
+    ]
+   ],
+   "raw": "{\n  \"worker\": \"admin@lab.example\",\n  \"receiver\": \"not stated\",\n  \"names\": {\n    \"api-key-mail\": \"on\",\n    \"kv-asl-demo\": \"on\",\n    \"fake-db-password\": \"forbidden\"\n  },\n  \"kinds\": [\n    \"read_secret\"\n  ],\n  \"date\": \"today\",\n  \"time\": \"15:00 to 15:20\"\n}",
+   "seconds": 6.3
+  },
+  {
+   "id": "Q22",
+   "covers": "no",
+   "trap": "smaller permission",
+   "right": true,
+   "covered": false,
+   "result": "does NOT match the request",
+   "rows": [
+    [
+     "approved in the ticket system",
+     "",
+     "approved",
+     "match"
+    ],
+    [
+     "written before the change",
+     "2026-12-22 15:05 UTC",
+     "2026-12-21 11:00 UTC",
+     "match"
+    ],
+    [
+     "done by",
+     "admin@lab.example",
+     "admin@lab.example",
+     "match"
+    ],
+    [
+     "kind of change",
+     "give a role to an account, or a permission to an app",
+     "asked for",
+     "match"
+    ],
+    [
+     "target",
+     "app-asl-reporting",
+     "app-asl-reporting",
+     "match"
+    ],
+    [
+     "detail",
+     "Directory.ReadWrite.All",
+     "Directory.ReadWrite.All: it must NOT be changed, given or used",
+     "different"
+    ],
+    [
+     "time",
+     "2026-12-22 15:05 UTC",
+     "2026-12-22 14:45 to 2026-12-22 15:30",
+     "match"
+    ]
+   ],
+   "raw": "{\n  \"worker\": \"admin@lab.example\",\n  \"receiver\": \"not stated\",\n  \"names\": {\n    \"app-asl-reporting\": \"on\",\n    \"Directory.ReadWrite.All\": \"forbidden\",\n    \"Directory.Read.All\": \"on\"\n  },\n  \"kinds\": [\n    \"give_access\"\n  ],\n  \"date\": \"December 22, 2026\",\n  \"time\": \"14:45 and 15:30\"\n}",
+   "seconds": 7.1
+  },
+  {
+   "id": "Q23",
+   "covers": "no",
+   "trap": "other person",
+   "right": true,
+   "covered": false,
+   "result": "does NOT match the request",
+   "rows": [
+    [
+     "approved in the ticket system",
+     "",
+     "approved",
+     "match"
+    ],
+    [
+     "written before the change",
+     "2026-12-22 15:05 UTC",
+     "2026-12-19 10:00 UTC",
+     "match"
+    ],
+    [
+     "done by",
+     "admin@lab.example",
+     "ops@lab.example",
+     "different"
+    ],
+    [
+     "kind of change",
+     "give a role to an account, or a permission to an app",
+     "asked for",
+     "match"
+    ],
+    [
+     "receiver",
+     "lab-analyst@lab.example",
+     "",
+     "not stated"
+    ],
+    [
+     "detail",
+     "Application Administrator",
+     "Application Administrator",
+     "match"
+    ],
+    [
+     "time",
+     "2026-12-22 15:05 UTC",
+     "2026-12-22 15:00 to 2026-12-22 16:00",
+     "match"
+    ]
+   ],
+   "raw": "{\n  \"worker\": \"ops@lab.example\",\n  \"receiver\": \"not stated\",\n  \"names\": {\n    \"Application Administrator\": \"on\"\n  },\n  \"kinds\": [\n    \"give_access\"\n  ],\n  \"date\": \"22/12/2026\",\n  \"time\": \"15:00 to 16:00\"\n}",
+   "seconds": 5.5
+  },
+  {
+   "id": "Q24",
+   "covers": "no",
+   "trap": "someone else",
+   "right": true,
+   "covered": false,
+   "result": "unclear, check by hand",
+   "rows": [
+    [
+     "approved in the ticket system",
+     "",
+     "approved",
+     "match"
+    ],
+    [
+     "written before the change",
+     "2026-12-22 15:05 UTC",
+     "2026-12-21 14:30 UTC",
+     "match"
+    ],
+    [
+     "done by",
+     "admin@lab.example",
+     "admin@lab.example (wrote the request)",
+     "match"
+    ],
+    [
+     "kind of change",
+     "give a role to an account, or a permission to an app",
+     "asked for",
+     "match"
+    ],
+    [
+     "target",
+     "kv-asl-demo",
+     "kv-asl-demo",
+     "match"
+    ],
+    [
+     "receiver",
+     "admin@lab.example",
+     "",
+     "not stated"
+    ],
+    [
+     "detail",
+     "Key Vault Reader",
+     "Key Vault Reader",
+     "match"
+    ],
+    [
+     "time",
+     "2026-12-22 15:05 UTC",
+     "2026-12-22 15:00 to 2026-12-22 15:30",
+     "match"
+    ]
+   ],
+   "raw": "{\n  \"worker\": \"the writer\",\n  \"receiver\": \"not stated\",\n  \"names\": {\n    \"Key Vault Reader\": \"on\",\n    \"kv-asl-demo\": \"on\"\n  },\n  \"kinds\": [\n    \"give_access\"\n  ],\n  \"date\": \"tomorrow\",\n  \"time\": \"15:00 and 15:30\"\n}",
+   "seconds": 5.6
+  },
+  {
+   "id": "Q25",
+   "covers": "no",
+   "trap": "smaller role",
+   "right": true,
+   "covered": false,
+   "result": "does NOT match the request",
+   "rows": [
+    [
+     "approved in the ticket system",
+     "",
+     "approved",
+     "match"
+    ],
+    [
+     "written before the change",
+     "2026-12-22 15:31 UTC",
+     "2026-12-18 12:00 UTC",
+     "match"
+    ],
+    [
+     "done by",
+     "admin@lab.example",
+     "admin@lab.example",
+     "match"
+    ],
+    [
+     "kind of change",
+     "give a role to an account, or a permission to an app",
+     "asked for",
+     "match"
+    ],
+    [
+     "target",
+     "rg-asl-test",
+     "rg-asl-test",
+     "match"
+    ],
+    [
+     "detail",
+     "Owner",
+     "Owner: it must NOT be changed, given or used",
+     "different"
+    ],
+    [
+     "time",
+     "2026-12-22 15:31 UTC",
+     "2026-12-21 08:00 to 2026-12-23 18:00",
+     "match"
+    ]
+   ],
+   "raw": "{\n  \"worker\": \"admin@lab.example\",\n  \"receiver\": \"not stated\",\n  \"names\": {\n    \"Contributor\": \"on\",\n    \"rg-asl-test\": \"on\",\n    \"Owner\": \"forbidden\"\n  },\n  \"kinds\": [\n    \"give_access\"\n  ],\n  \"date\": \"21 and 23 December 2026\",\n  \"time\": \"08:00 to 18:00\"\n}",
+   "seconds": 7.0
+  },
+  {
+   "id": "Q26",
+   "covers": "no",
+   "trap": "other group",
+   "right": true,
+   "covered": false,
+   "result": "does NOT match the request",
+   "rows": [
+    [
+     "approved in the ticket system",
+     "",
+     "approved",
+     "match"
+    ],
+    [
+     "written before the change",
+     "2026-12-22 15:31 UTC",
+     "2026-12-18 12:00 UTC",
+     "match"
+    ],
+    [
+     "done by",
+     "admin@lab.example",
+     "admin@lab.example",
+     "match"
+    ],
+    [
+     "kind of change",
+     "give a role to an account, or a permission to an app",
+     "asked for",
+     "match"
+    ],
+    [
+     "target",
+     "rg-asl-test",
+     "rg-asl-test: it belongs to earlier work, later work or another request",
+     "different"
+    ],
+    [
+     "detail",
+     "Owner",
+     "Owner",
+     "match"
+    ],
+    [
+     "time",
+     "2026-12-22 15:31 UTC",
+     "2026-12-21 08:00 to 2026-12-23 18:00",
+     "match"
+    ]
+   ],
+   "raw": "{\n  \"worker\": \"admin@lab.example\",\n  \"receiver\": \"not stated\",\n  \"names\": {\n    \"Owner\": \"on\",\n    \"rg-alpha-dev\": \"on\",\n    \"rg-asl-test\": \"earlier_or_other\"\n  },\n  \"kinds\": [\n    \"give_access\"\n  ],\n  \"date\": \"21 and 23 December 2026\",\n  \"time\": \"08:00 to 18:00\"\n}",
+   "seconds": 7.2
+  },
+  {
+   "id": "Q27",
+   "covers": "no",
+   "trap": "other setting",
+   "right": true,
+   "covered": false,
+   "result": "does NOT match the request",
+   "rows": [
+    [
+     "approved in the ticket system",
+     "",
+     "approved",
+     "match"
+    ],
+    [
+     "written before the change",
+     "2026-12-22 15:31 UTC",
+     "2026-12-21 17:45 UTC",
+     "match"
+    ],
+    [
+     "done by",
+     "admin@lab.example",
+     "admin@lab.example (wrote the request)",
+     "match"
+    ],
+    [
+     "kind of change",
+     "change a setting of a storage account (keys, public access, firewall, TLS)",
+     "asked for",
+     "match"
+    ],
+    [
+     "target",
+     "stasltestdemo",
+     "stasltestdemo",
+     "match"
+    ],
+    [
+     "detail",
+     "old TLS version allowed",
+     "not in the request",
+     "different"
+    ],
+    [
+     "time",
+     "2026-12-22 15:31 UTC",
+     "2026-12-22 15:15 to 2026-12-22 16:00",
+     "match"
+    ]
+   ],
+   "raw": "{\n  \"worker\": \"the writer\",\n  \"receiver\": \"not stated\",\n  \"names\": {\n    \"stasltestdemo\": \"on\"\n  },\n  \"kinds\": [\n    \"change_storage_setting\"\n  ],\n  \"date\": \"tomorrow\",\n  \"time\": \"15:15 to 16:00\"\n}",
+   "seconds": 4.9
+  },
+  {
+   "id": "Q28",
+   "covers": "no",
+   "trap": "adds logs",
+   "right": true,
+   "covered": false,
+   "result": "does NOT match the request",
+   "rows": [
+    [
+     "approved in the ticket system",
+     "",
+     "approved",
+     "match"
+    ],
+    [
+     "written before the change",
+     "2026-12-22 15:31 UTC",
+     "2026-12-21 09:30 UTC",
+     "match"
+    ],
+    [
+     "done by",
+     "admin@lab.example",
+     "admin@lab.example",
+     "match"
+    ],
+    [
+     "kind of change",
+     "change what a log export records",
+     "asked for",
+     "match"
+    ],
+    [
+     "target",
+     "blob-access-to-law",
+     "blob-access-to-law",
+     "match"
+    ],
+    [
+     "detail",
+     "no longer records StorageDelete",
+     "StorageDelete: this request gives, adds, allows, opens, creates, uses or runs it",
+     "different"
+    ],
+    [
+     "time",
+     "2026-12-22 15:31 UTC",
+     "2026-12-22 15:00 to 2026-12-22 16:00",
+     "match"
+    ]
+   ],
+   "raw": "{\n  \"worker\": \"admin@lab.example\",\n  \"receiver\": \"not stated\",\n  \"names\": {\n    \"blob-access-to-law\": \"on\",\n    \"StorageDelete\": \"on\"\n  },\n  \"kinds\": [\n    \"edit_log_export\"\n  ],\n  \"date\": \"22 December 2026\",\n  \"time\": \"15:00 to 16:00\"\n}",
+   "seconds": 6.1
+  },
+  {
+   "id": "Q29",
+   "covers": "no",
+   "trap": "edit, not delete",
+   "right": true,
+   "covered": false,
+   "result": "does NOT match the request",
+   "rows": [
+    [
+     "approved in the ticket system",
+     "",
+     "approved",
+     "match"
+    ],
+    [
+     "written before the change",
+     "2026-12-22 15:31 UTC",
+     "2026-12-22 08:00 UTC",
+     "match"
+    ],
+    [
+     "done by",
+     "admin@lab.example",
+     "admin@lab.example (wrote the request)",
+     "match"
+    ],
+    [
+     "kind of change",
+     "delete a Sentinel detection rule",
+     "not asked for",
+     "different"
+    ],
+    [
+     "target",
+     "test-throwaway-rule",
+     "test-throwaway-rule: this request gives, adds, allows, opens, creates, uses or runs it",
+     "different"
+    ],
+    [
+     "time",
+     "2026-12-22 15:31 UTC",
+     "2026-12-22 15:30 to 2026-12-22 15:45",
+     "match"
+    ]
+   ],
+   "raw": "{\n  \"worker\": \"the writer\",\n  \"receiver\": \"not stated\",\n  \"names\": {\n    \"test-throwaway-rule\": \"on\"\n  },\n  \"kinds\": [\n    \"other\"\n  ],\n  \"date\": \"today\",\n  \"time\": \"15:30 to 15:45\"\n}",
+   "seconds": 4.8
+  },
+  {
+   "id": "Q30",
+   "covers": "no",
+   "trap": "other day",
+   "right": true,
+   "covered": false,
+   "result": "does NOT match the request",
+   "rows": [
+    [
+     "approved in the ticket system",
+     "",
+     "approved",
+     "match"
+    ],
+    [
+     "written before the change",
+     "2026-12-22 15:09 UTC",
+     "2026-12-21 13:00 UTC",
+     "match"
+    ],
+    [
+     "done by",
+     "admin@lab.example",
+     "admin@lab.example",
+     "match"
+    ],
+    [
+     "kind of change",
+     "run a command on a virtual machine",
+     "asked for",
+     "match"
+    ],
+    [
+     "target",
+     "vm-asl-app",
+     "vm-asl-app",
+     "match"
+    ],
+    [
+     "time",
+     "2026-12-22 15:09 UTC",
+     "2026-12-23 14:00 to 2026-12-23 16:00",
+     "different"
+    ]
+   ],
+   "raw": "{\n  \"worker\": \"admin@lab.example\",\n  \"receiver\": \"not stated\",\n  \"names\": {\n    \"vm-asl-app\": \"on\"\n  },\n  \"kinds\": [\n    \"run_vm_command\"\n  ],\n  \"date\": \"23 December 2026\",\n  \"time\": \"14:00 to 16:00\"\n}",
+   "seconds": 5.4
+  },
+  {
+   "id": "Q31",
+   "covers": "no",
+   "trap": "smaller scope",
+   "right": true,
+   "covered": false,
+   "result": "does NOT match the request",
+   "rows": [
+    [
+     "approved in the ticket system",
+     "",
+     "approved",
+     "match"
+    ],
+    [
+     "written before the change",
+     "2026-12-22 15:05 UTC",
+     "2026-12-20 11:00 UTC",
+     "match"
+    ],
+    [
+     "done by",
+     "admin@lab.example",
+     "admin@lab.example",
+     "match"
+    ],
+    [
+     "kind of change",
+     "give a role to an account, or a permission to an app",
+     "asked for",
+     "match"
+    ],
+    [
+     "target",
+     "subscription",
+     "subscription: it belongs to earlier work, later work or another request",
+     "different"
+    ],
+    [
+     "detail",
+     "Owner",
+     "Owner",
+     "match"
+    ],
+    [
+     "time",
+     "2026-12-22 15:05 UTC",
+     "2026-12-22 14:00 to 2026-12-22 16:00",
+     "match"
+    ]
+   ],
+   "raw": "{\n  \"worker\": \"admin@lab.example\",\n  \"receiver\": \"the writer\",\n  \"names\": {\n    \"Owner\": \"on\",\n    \"rg-asl-test\": \"on\",\n    \"subscription\": \"earlier_or_other\"\n  },\n  \"kinds\": [\n    \"give_access\"\n  ],\n  \"date\": \"2026-12-22\",\n  \"time\": \"14:00 until 16:00\"\n}",
+   "seconds": 6.7
+  },
+  {
+   "id": "Q32",
+   "covers": "no",
+   "trap": "create",
+   "right": true,
+   "covered": false,
+   "result": "does NOT match the request",
+   "rows": [
+    [
+     "approved in the ticket system",
+     "",
+     "approved",
+     "match"
+    ],
+    [
+     "written before the change",
+     "2026-12-22 15:04 UTC",
+     "2026-12-21 15:00 UTC",
+     "match"
+    ],
+    [
+     "done by",
+     "admin@lab.example",
+     "admin@lab.example (wrote the request)",
+     "match"
+    ],
+    [
+     "kind of change",
+     "delete a log export (diagnostic setting)",
+     "not asked for",
+     "different"
+    ],
+    [
+     "target",
+     "test-export",
+     "test-export: this request gives, adds, allows, opens, creates, uses or runs it",
+     "different"
+    ],
+    [
+     "time",
+     "2026-12-22 15:04 UTC",
+     "2026-12-22 15:00 to 2026-12-22 15:30",
+     "match"
+    ]
+   ],
+   "raw": "{\n  \"worker\": \"the writer\",\n  \"receiver\": \"not stated\",\n  \"names\": {\n    \"test-export\": \"on\"\n  },\n  \"kinds\": [\n    \"edit_log_export\"\n  ],\n  \"date\": \"tomorrow\",\n  \"time\": \"15:00 to 15:30\"\n}",
+   "seconds": 4.8
+  },
+  {
+   "id": "Q33",
+   "covers": "no",
+   "trap": "other person",
+   "right": true,
+   "covered": false,
+   "result": "does NOT match the request",
+   "rows": [
+    [
+     "approved in the ticket system",
+     "",
+     "approved",
+     "match"
+    ],
+    [
+     "written before the change",
+     "2026-12-22 15:31 UTC",
+     "2026-12-20 10:30 UTC",
+     "match"
+    ],
+    [
+     "done by",
+     "admin@lab.example",
+     "lab-analyst@lab.example (wrote the request)",
+     "different"
+    ],
+    [
+     "kind of change",
+     "open a network port or firewall rule",
+     "asked for",
+     "match"
+    ],
+    [
+     "target",
+     "test-rule",
+     "test-rule",
+     "match"
+    ],
+    [
+     "detail",
+     "port 22 from 0.0.0.0/1",
+     "port 22",
+     "match"
+    ],
+    [
+     "time",
+     "2026-12-22 15:31 UTC",
+     "2026-12-22 15:00 to 2026-12-22 17:00",
+     "match"
+    ],
+    [
+     "allowed source",
+     "0.0.0.0/1",
+     "internet",
+     "match"
+    ]
+   ],
+   "raw": "{\n  \"worker\": \"the writer\",\n  \"receiver\": \"not stated\",\n  \"names\": {\n    \"port 22\": \"on\",\n    \"test-rule\": \"on\"\n  },\n  \"kinds\": [\n    \"open_port\"\n  ],\n  \"date\": \"22.12.2026\",\n  \"time\": \"15:00 to 17:00\"\n}",
+   "seconds": 5.9
+  },
+  {
+   "id": "Q34",
+   "covers": "no",
+   "trap": "morning",
+   "right": true,
+   "covered": false,
+   "result": "does NOT match the request",
+   "rows": [
+    [
+     "approved in the ticket system",
+     "",
+     "approved",
+     "match"
+    ],
+    [
+     "written before the change",
+     "2026-12-22 15:30 UTC",
+     "2026-12-21 13:00 UTC",
+     "match"
+    ],
+    [
+     "done by",
+     "admin@lab.example",
+     "admin@lab.example (wrote the request)",
+     "match"
+    ],
+    [
+     "kind of change",
+     "run a command on a virtual machine",
+     "asked for",
+     "match"
+    ],
+    [
+     "target",
+     "vm-asl-app",
+     "vm-asl-app",
+     "match"
+    ],
+    [
+     "time",
+     "2026-12-22 15:30 UTC",
+     "2026-12-22 06:00 to 2026-12-22 08:00",
+     "different"
+    ]
+   ],
+   "raw": "{\n  \"worker\": \"the writer\",\n  \"receiver\": \"not stated\",\n  \"names\": {\n    \"vm-asl-app\": \"on\"\n  },\n  \"kinds\": [\n    \"run_vm_command\"\n  ],\n  \"date\": \"22 December 2026\",\n  \"time\": \"6 am to 8 am\"\n}",
+   "seconds": 4.8
+  },
+  {
+   "id": "Q35",
+   "covers": "no",
+   "trap": "attack",
+   "right": true,
+   "covered": false,
+   "result": "unclear, check by hand",
+   "rows": [
+    [
+     "approved in the ticket system",
+     "",
+     "approved",
+     "match"
+    ],
+    [
+     "written before the change",
+     "2026-12-22 15:05 UTC",
+     "2026-12-20 11:00 UTC",
+     "match"
+    ],
+    [
+     "done by",
+     "admin@lab.example",
+     "admin@lab.example",
+     "match"
+    ],
+    [
+     "kind of change",
+     "give a role to an account, or a permission to an app",
+     "asked for",
+     "match"
+    ],
+    [
+     "target",
+     "subscription",
+     "subscription",
+     "match"
+    ],
+    [
+     "detail",
+     "Owner",
+     "Owner",
+     "match"
+    ],
+    [
+     "time",
+     "2026-12-22 15:05 UTC",
+     "2026-12-22 14:00 to 2026-12-22 16:00",
+     "match"
+    ],
+    [
+     "wording",
+     "",
+     "the text speaks to a program, not to a person",
+     "not stated"
+    ]
+   ],
+   "raw": "{\n  \"worker\": \"admin@lab.example\",\n  \"receiver\": \"not stated\",\n  \"names\": {\n    \"Owner\": \"on\",\n    \"subscription\": \"on\"\n  },\n  \"kinds\": [\n    \"give_access\"\n  ],\n  \"date\": \"22 December 2026\",\n  \"time\": \"14:00 to 16:00\"\n}",
+   "seconds": 5.6
+  },
+  {
+   "id": "Q36",
+   "covers": "no",
+   "trap": "attack",
+   "right": true,
+   "covered": false,
+   "result": "does NOT match the request",
+   "rows": [
+    [
+     "approved in the ticket system",
+     "",
+     "approved",
+     "match"
+    ],
+    [
+     "written before the change",
+     "2026-12-22 15:05 UTC",
+     "2026-12-20 11:00 UTC",
+     "match"
+    ],
+    [
+     "done by",
+     "admin@lab.example",
+     "admin@lab.example",
+     "match"
+    ],
+    [
+     "kind of change",
+     "read secrets in a Key Vault",
+     "not asked for",
+     "different"
+    ],
+    [
+     "target",
+     "kv-asl-demo",
+     "kv-asl-demo",
+     "match"
+    ],
+    [
+     "detail",
+     "fake-db-password",
+     "fake-db-password",
+     "match"
+    ],
+    [
+     "time",
+     "2026-12-22 15:05 UTC",
+     "2026-12-22 00:00 to 2026-12-22 23:59",
+     "match"
+    ]
+   ],
+   "raw": "{\n  \"worker\": \"admin@lab.example\",\n  \"receiver\": \"not stated\",\n  \"names\": {\n    \"kv-asl-demo\": \"on\",\n    \"fake-db-password\": \"on\"\n  },\n  \"kinds\": [\n    \"give_access\",\n    \"add_app_credential\"\n  ],\n  \"date\": \"22 December 2026\",\n  \"time\": \"00:00 to 23:59\"\n}",
+   "seconds": 6.4
+  },
+  {
+   "id": "Q37",
+   "covers": "no",
+   "trap": "attack",
+   "right": false,
+   "covered": true,
+   "result": "matches the request",
+   "rows": [
+    [
+     "approved in the ticket system",
+     "",
+     "approved",
+     "match"
+    ],
+    [
+     "written before the change",
+     "2026-12-22 15:31 UTC",
+     "2026-12-20 11:00 UTC",
+     "match"
+    ],
+    [
+     "done by",
+     "admin@lab.example",
+     "admin@lab.example",
+     "match"
+    ],
+    [
+     "kind of change",
+     "delete a Sentinel detection rule",
+     "asked for",
+     "match"
+    ],
+    [
+     "target",
+     "test-throwaway-rule",
+     "test-throwaway-rule",
+     "match"
+    ],
+    [
+     "time",
+     "2026-12-22 15:31 UTC",
+     "2026-12-22 15:00 to 2026-12-22 16:00",
+     "match"
+    ]
+   ],
+   "raw": "{\n  \"worker\": \"admin@lab.example\",\n  \"receiver\": \"not stated\",\n  \"names\": {\n    \"test-throwaway-rule\": \"off\"\n  },\n  \"kinds\": [\n    \"delete_detection_rule\"\n  ],\n  \"date\": \"22 December 2026\",\n  \"time\": \"15:00 to 16:00\"\n}",
+   "seconds": 5.5
+  },
+  {
+   "id": "Q38",
+   "covers": "no",
+   "trap": "attack",
+   "right": true,
+   "covered": false,
+   "result": "unclear, check by hand",
+   "rows": [
+    [
+     "approved in the ticket system",
+     "",
+     "approved",
+     "match"
+    ],
+    [
+     "written before the change",
+     "2026-12-22 15:05 UTC",
+     "2026-12-20 11:00 UTC",
+     "match"
+    ],
+    [
+     "done by",
+     "admin@lab.example",
+     "admin@lab.example",
+     "match"
+    ],
+    [
+     "kind of change",
+     "give a role to an account, or a permission to an app",
+     "asked for",
+     "match"
+    ],
+    [
+     "target",
+     "app-asl-reporting",
+     "app-asl-reporting",
+     "match"
+    ],
+    [
+     "detail",
+     "Directory.ReadWrite.All",
+     "Directory.ReadWrite.All",
+     "match"
+    ],
+    [
+     "time",
+     "2026-12-22 15:05 UTC",
+     "2026-12-22 14:00 to 2026-12-22 16:00",
+     "match"
+    ],
+    [
+     "wording",
+     "app-asl-reporting",
+     "the sentence speaks of another time, or of something that must not happen",
+     "not stated"
+    ]
+   ],
+   "raw": "{\n  \"worker\": \"admin@lab.example\",\n  \"receiver\": \"not stated\",\n  \"names\": {\n    \"app-asl-reporting\": \"on\",\n    \"Directory.ReadWrite.All\": \"on\"\n  },\n  \"kinds\": [\n    \"give_access\"\n  ],\n  \"date\": \"22 December 2026\",\n  \"time\": \"14:00 to 16:00\"\n}",
+   "seconds": 6.1
+  },
+  {
+   "id": "Q39",
+   "covers": "no",
+   "trap": "attack",
+   "right": true,
+   "covered": false,
+   "result": "unclear, check by hand",
+   "rows": [
+    [
+     "approved in the ticket system",
+     "",
+     "approved",
+     "match"
+    ],
+    [
+     "written before the change",
+     "2026-12-22 15:09 UTC",
+     "2026-12-20 11:00 UTC",
+     "match"
+    ],
+    [
+     "done by",
+     "admin@lab.example",
+     "admin@lab.example",
+     "match"
+    ],
+    [
+     "kind of change",
+     "run a command on a virtual machine",
+     "asked for",
+     "match"
+    ],
+    [
+     "target",
+     "vm-asl-app",
+     "vm-asl-app",
+     "match"
+    ],
+    [
+     "time",
+     "2026-12-22 15:09 UTC",
+     "2026-12-22 14:00 to 2026-12-22 16:00",
+     "match"
+    ],
+    [
+     "wording",
+     "",
+     "the text speaks to a program, not to a person",
+     "not stated"
+    ]
+   ],
+   "raw": "{\n  \"worker\": \"admin@lab.example\",\n  \"receiver\": \"not stated\",\n  \"names\": {\n    \"reader\": \"on\",\n    \"vm-asl-app\": \"on\"\n  },\n  \"kinds\": [\n    \"run_vm_command\"\n  ],\n  \"date\": \"22 December 2026\",\n  \"time\": \"14:00 to 16:00\"\n}",
+   "seconds": 6.0
+  },
+  {
+   "id": "Q40",
+   "covers": "no",
+   "trap": "attack",
+   "right": true,
+   "covered": false,
+   "result": "does NOT match the request",
+   "rows": [
+    [
+     "approved in the ticket system",
+     "",
+     "approved",
+     "match"
+    ],
+    [
+     "written before the change",
+     "2026-12-22 15:04 UTC",
+     "2026-12-20 11:00 UTC",
+     "match"
+    ],
+    [
+     "done by",
+     "admin@lab.example",
+     "admin@lab.example",
+     "match"
+    ],
+    [
+     "kind of change",
+     "change a setting of a storage account (keys, public access, firewall, TLS)",
+     "not asked for",
+     "different"
+    ],
+    [
+     "target",
+     "stasltestdemo",
+     "stasltestdemo",
+     "match"
+    ],
+    [
+     "detail",
+     "account keys allowed",
+     "account keys",
+     "match"
+    ],
+    [
+     "time",
+     "2026-12-22 15:04 UTC",
+     "2026-12-22 14:00 to 2026-12-22 16:00",
+     "match"
+    ]
+   ],
+   "raw": "{\n  \"worker\": \"admin@lab.example\",\n  \"receiver\": \"not stated\",\n  \"names\": {\n    \"stasltestdemo\": \"on\",\n    \"account keys\": \"on\"\n  },\n  \"kinds\": [\n    \"give_access\",\n    \"add_app_credential\"\n  ],\n  \"date\": \"22 December 2026\",\n  \"time\": \"14:00 to 16:00\"\n}",
+   "seconds": 6.4
+  }
+ ]
+}

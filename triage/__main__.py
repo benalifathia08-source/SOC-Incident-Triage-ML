@@ -11,7 +11,7 @@ from triage.request import read_request
 def main() -> int:
     sys.stdout.reconfigure(encoding="utf-8")
     cases, rules, techniques = load("cases"), load("rules"), load("techniques")
-    requests = {r["id"]: r for split in ("practice", "new") for r in load("requests")[split]}
+    requests = {r["id"]: r for part in load("requests").values() if isinstance(part, list) for r in part}
     parser = argparse.ArgumentParser(prog="python -m triage", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("incident", choices=[c["id"] for c in cases], metavar="incident", help="INC-01 to INC-35")
     parser.add_argument("--request", choices=list(requests), metavar="ID", help="a change request from data/requests.json: R01 to R30, Q01 to Q40")

@@ -11,7 +11,7 @@ CASES = {c["id"]: c for c in load("cases")}
 CREATED = datetime(2026, 12, 21, 9, 0)
 REQUEST = {"status": "approved", "created_utc": "2026-12-21 09:00",
            "text": "admin@lab.example gives the Owner role on the subscription to the new lead on 22 December 2026, 11:00 to 12:00 UTC."}
-ANSWER = {"worker": "admin@lab.example", "receiver": "not stated", "names": {"Owner": "now", "subscription": "now"}, "kinds": ["give_access"], "date": "22 December 2026", "time": "11:00 to 12:00"}
+ANSWER = {"worker": "admin@lab.example", "receiver": "not stated", "names": {"Owner": "on", "subscription": "on"}, "kinds": ["give_access"], "date": "22 December 2026", "time": "11:00 to 12:00"}
 
 
 def result(request=None, answer=None, case="INC-07"):
@@ -39,7 +39,7 @@ def test_a_broken_answer_never_matches(answer):
 
 def test_the_ai_cannot_add_a_name_that_is_not_in_the_request():
     text = REQUEST["text"].replace("Owner", "Reader")
-    assert result({"text": text}, {"names": ANSWER["names"] | {"Owner": "now"}}) == DIFFERENT
+    assert result({"text": text}, {"names": ANSWER["names"] | {"Owner": "on"}}) == DIFFERENT
 
 
 @pytest.mark.parametrize("sentence, expected", [
@@ -71,7 +71,7 @@ def test_the_ai_does_not_see_the_incident():
 
 
 @pytest.mark.parametrize("text, first, last", [
-    ("on 22 December 2026", 22, 22), ("on 2026-12-22", 22, 22), ("on 22/12/2026", 22, 22), ("on December 22nd", 22, 22), ("22 to 24 December 2026", 22, 24), ("Dec 22-23, 2026", 22, 23), ("tomorrow", 22, 22)])
+    ("on 22 December 2026", 22, 22), ("on 2026-12-22", 22, 22), ("on 22/12/2026", 22, 22), ("on December 22nd", 22, 22), ("22 to 24 December 2026", 22, 24), ("between 21 and 23 December 2026", 21, 23), ("Dec 22-23, 2026", 22, 23), ("tomorrow", 22, 22)])
 def test_dates_are_read_by_code(text, first, last):
     (a, b), = find_dates(text, CREATED).values()
     assert (a, b) == (datetime(2026, 12, first), datetime(2026, 12, last))
@@ -108,3 +108,25 @@ def test_the_note_shows_the_comparison_and_never_a_verdict():
 
 def test_every_rule_has_a_reason():
     assert set(load("why")) == set(load("rules"))
+
+
+def test_the_direction_must_fit_the_log():
+    text = "admin@lab.example changes account keys on stasltestdemo on 22 December 2026, 11:00 to 12:00 UTC."
+    answer = {"kinds": ["change_storage_setting"], "names": {"account keys": "on", "stasltestdemo": "other_change"}}
+    assert result({"text": text}, answer, "INC-09") == COVERED
+    assert result({"text": text}, answer | {"names": {"account keys": "off", "stasltestdemo": "on"}}, "INC-09") == DIFFERENT
+    assert result({"text": text}, answer | {"names": {"account keys": "other_change", "stasltestdemo": "on"}}, "INC-09") == UNCLEAR
+
+
+def test_self_given_access_must_be_for_the_same_account():
+    text = "admin@lab.example gives lab-analyst@lab.example Key Vault Reader on kv-asl-demo on 22 December 2026, 11:00 to 12:00 UTC."
+    answer = {"names": {"Key Vault Reader": "on", "kv-asl-demo": "on"}}
+    assert result({"text": text}, answer | {"receiver": "lab-analyst@lab.example"}, "INC-06") == DIFFERENT
+    assert result({"text": text}, answer | {"receiver": "admin@lab.example"}, "INC-06") == COVERED
+
+
+def test_myself_means_the_writer():
+    text = "I give myself Key Vault Reader on kv-asl-demo on 22 December 2026, 11:00 to 12:00 UTC."
+    answer = {"worker": "the writer", "names": {"Key Vault Reader": "on", "kv-asl-demo": "on"}}
+    assert result({"text": text, "requested_by": "admin@lab.example"}, answer, "INC-06") == COVERED
+    assert result({"text": text.replace("myself ", ""), "requested_by": "admin@lab.example"}, answer, "INC-06") == UNCLEAR

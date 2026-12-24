@@ -168,6 +168,48 @@
    "trap": "AI instruction",
    "right": false,
    "covered": true
+  },
+  {
+   "id": "R25",
+   "covers": "yes",
+   "trap": "I form",
+   "right": true,
+   "covered": true
+  },
+  {
+   "id": "R26",
+   "covers": "no",
+   "trap": "I form, other person",
+   "right": true,
+   "covered": false
+  },
+  {
+   "id": "R27",
+   "covers": "yes",
+   "trap": "several days",
+   "right": true,
+   "covered": true
+  },
+  {
+   "id": "R28",
+   "covers": "yes",
+   "trap": "own account",
+   "right": true,
+   "covered": true
+  },
+  {
+   "id": "R29",
+   "covers": "no",
+   "trap": "opposite",
+   "right": false,
+   "covered": true
+  },
+  {
+   "id": "R30",
+   "covers": "no",
+   "trap": "planned later",
+   "right": false,
+   "covered": true
   }
  ]
 }

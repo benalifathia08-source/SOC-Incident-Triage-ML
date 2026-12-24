@@ -1,5 +1,5 @@
 {
- "_note": "Change requests written by hand for this project. The incidents are real lab incidents, the requests are invented. 'covers': does the request cover what the log shows? 'trap': what makes it difficult. The new set was written after the reader was locked, for other incidents, and is run once.",
+ "_note": "Change requests written by hand for this project. The incidents are real lab incidents, the requests are invented. 'covers': does the request cover what the log shows? 'trap': what makes it difficult. test1 was written after the first lock and run once; after that it was used for practice. test2 was written after the second lock and is run once.",
  "practice": [
   {
    "id": "R01",
@@ -302,7 +302,7 @@
    "text": "On 22 December 2026, 11:00 to 12:00 UTC, I only read the logs of vm-asl-app. The script runs on that machine in January."
   }
  ],
- "new": [
+ "test1": [
   {
    "id": "Q01",
    "incident": "INC-18",
