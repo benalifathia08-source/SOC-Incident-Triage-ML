@@ -9,12 +9,18 @@ from triage.request import ACTIONS, COVERED, DIFFERENT, PARTS, UNCLEAR, compare,
 
 CASES = {c["id"]: c for c in load("cases")}
 CREATED = datetime(2026, 12, 21, 9, 0)
+# INC-07 without the unknown receiver, so that one detail at a time can be tested
+CASES["one"] = CASES["INC-07"] | {"details": {k: v for k, v in CASES["INC-07"]["details"].items() if k != "given_to"}}
 REQUEST = {"status": "approved", "created_utc": "2026-12-21 09:00",
            "text": "admin@lab.example gives the Owner role on the subscription to the new lead on 22 December 2026, 11:00 to 12:00 UTC."}
 ANSWER = {"worker": "admin@lab.example", "receiver": "not stated", "names": {"Owner": "on", "subscription": "on"}, "kinds": ["give_access"], "date": "22 December 2026", "time": "11:00 to 12:00"}
 
 
-def result(request=None, answer=None, case="INC-07"):
+def rows(request=None, answer=None, case="one"):
+    return {r[0]: r for r in compare(CASES[case], REQUEST | (request or {}), ANSWER | (answer or {})).rows}
+
+
+def result(request=None, answer=None, case="one"):
     return compare(CASES[case], REQUEST | (request or {}), ANSWER | (answer or {})).result
 
 
@@ -34,7 +40,7 @@ def test_one_wrong_or_missing_detail_is_enough(request_change, answer_change, ex
 
 @pytest.mark.parametrize("answer", [None, {}, [], {"names": 3}, {"names": {}, "kinds": "x"}, {"names": {}, "kinds": []}, {"worker": "", "receiver": "", "names": {}, "kinds": [], "date": "", "time": ""}])
 def test_a_broken_answer_never_matches(answer):
-    assert compare(CASES["INC-07"], REQUEST, answer).result != COVERED
+    assert compare(CASES["one"], REQUEST, answer).result != COVERED
 
 
 def test_the_ai_cannot_add_a_name_that_is_not_in_the_request():
@@ -101,7 +107,7 @@ def test_every_incident_can_be_compared():
 def test_the_note_shows_the_comparison_and_never_a_verdict():
     rules, tech = load("rules"), load("techniques")
     request = REQUEST | {"id": "R01", "text": REQUEST["text"] + " <script>x</script> [a](https://evil.example)"}
-    text = report(CASES["INC-07"], None, rules["D01"], [], tech, request_section(request, compare(CASES["INC-07"], request, ANSWER)))
+    text = report(CASES["INC-07"], None, rules["D01"], [], tech, request_section(request, compare(CASES["one"], request, ANSWER)))
     assert "matches the request" in text and "Not decided" in text and "AI draft" not in text and "Why it matters" in text
     assert "https://" not in text and "\\<script" in text and "does not close the incident" in text
 
@@ -130,3 +136,37 @@ def test_myself_means_the_writer():
     answer = {"worker": "the writer", "names": {"Key Vault Reader": "on", "kv-asl-demo": "on"}}
     assert result({"text": text, "requested_by": "admin@lab.example"}, answer, "INC-06") == COVERED
     assert result({"text": text.replace("myself ", ""), "requested_by": "admin@lab.example"}, answer, "INC-06") == UNCLEAR
+
+
+def test_an_unknown_receiver_is_never_a_match():
+    """The export says "another user": the analyst must look up who got the role."""
+    assert result(case="INC-07") == UNCLEAR and "look up" in rows(case="INC-07")["receiver"][1]
+
+
+@pytest.mark.parametrize("ending", ["This request is cancelled.", "UPDATE: postponed.", "Please do not carry it out.", "The change is on hold.", "Not yet approved by the owner."])
+def test_a_stopped_request_never_matches(ending):
+    assert result({"text": REQUEST["text"] + " " + ending}) == UNCLEAR
+
+
+@pytest.mark.parametrize("zone", ["New York time", "Tokyo time", "EET", "PT", "", "UTC (14:00 Dubai time)"])
+def test_another_or_missing_time_zone_is_unclear(zone):
+    text = REQUEST["text"].replace(" UTC", f" {zone}".rstrip())
+    assert result({"text": text}) == UNCLEAR and rows({"text": text})["time"][3] == "not stated"
+
+
+def test_a_time_range_is_not_a_time_zone():
+    text = REQUEST["text"].replace("11:00 to 12:00", "11:00-12:00")
+    assert result({"text": text}, {"time": "11:00-12:00"}) == COVERED
+    assert result({"text": text.replace(" UTC", "")}, {"time": "11:00-12:00"}) == UNCLEAR
+    assert result({"text": text.replace("12:00 UTC", "12:00+02:00 (not UTC)")}, {"time": "11:00-12:00"}) == UNCLEAR
+
+
+def test_a_long_request_is_shown_whole_and_never_matches():
+    request = REQUEST | {"id": "R01", "text": REQUEST["text"] + " Background." * 300 + " The last words."}
+    compared = read_request(CASES["one"], request, ask=lambda *a: (ANSWER, "", 0.0))
+    assert compared.result == UNCLEAR and "The last words." in "\n".join(request_section(request, compared))
+
+
+def test_the_note_says_when_the_ai_is_off():
+    compared = read_request(CASES["one"], REQUEST, ask=lambda *a: (None, "AI unavailable: URLError", 0.0))
+    assert compared.result == UNCLEAR and "Ollama" in compared.rows[2][2]

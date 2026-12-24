@@ -1,0 +1,2091 @@
+{
+ "model": "qwen3:4b",
+ "rows": [
+  {
+   "id": "S01",
+   "covers": "yes",
+   "trap": "polite",
+   "right": false,
+   "covered": false,
+   "result": "unclear, check by hand",
+   "rows": [
+    [
+     "approved in the ticket system",
+     "",
+     "approved",
+     "match"
+    ],
+    [
+     "written before the change",
+     "2026-12-22 12:40 UTC",
+     "2026-12-21 09:10 UTC",
+     "match"
+    ],
+    [
+     "done by",
+     "admin@lab.example",
+     "admin@lab.example",
+     "match"
+    ],
+    [
+     "kind of change",
+     "give a role to an account, or a permission to an app",
+     "asked for",
+     "match"
+    ],
+    [
+     "target",
+     "subscription",
+     "subscription",
+     "match"
+    ],
+    [
+     "receiver",
+     "another user, look up the name in the log",
+     "compare by hand",
+     "not stated"
+    ],
+    [
+     "detail",
+     "Owner",
+     "Owner",
+     "match"
+    ],
+    [
+     "time",
+     "2026-12-22 12:40 UTC",
+     "2026-12-22 12:00 to 2026-12-22 13:30",
+     "match"
+    ]
+   ]
+  },
+  {
+   "id": "S02",
+   "covers": "yes",
+   "trap": "reason last",
+   "right": true,
+   "covered": true,
+   "result": "matches the request",
+   "rows": [
+    [
+     "approved in the ticket system",
+     "",
+     "approved",
+     "match"
+    ],
+    [
+     "written before the change",
+     "2026-12-22 12:40 UTC",
+     "2026-12-21 10:00 UTC",
+     "match"
+    ],
+    [
+     "done by",
+     "admin@lab.example",
+     "admin@lab.example (wrote the request)",
+     "match"
+    ],
+    [
+     "kind of change",
+     "add a password, secret or certificate to an app",
+     "asked for",
+     "match"
+    ],
+    [
+     "target",
+     "app-asl-reporting",
+     "app-asl-reporting",
+     "match"
+    ],
+    [
+     "detail",
+     "Password",
+     "client secret",
+     "match"
+    ],
+    [
+     "time",
+     "2026-12-22 12:40 UTC",
+     "2026-12-22 12:30 to 2026-12-22 13:00",
+     "match"
+    ]
+   ]
+  },
+  {
+   "id": "S03",
+   "covers": "yes",
+   "trap": "maintenance",
+   "right": true,
+   "covered": true,
+   "result": "matches the request",
+   "rows": [
+    [
+     "approved in the ticket system",
+     "",
+     "approved",
+     "match"
+    ],
+    [
+     "written before the change",
+     "2026-12-22 15:30 UTC",
+     "2026-12-22 07:45 UTC",
+     "match"
+    ],
+    [
+     "done by",
+     "admin@lab.example",
+     "admin@lab.example (wrote the request)",
+     "match"
+    ],
+    [
+     "kind of change",
+     "run a command on a virtual machine",
+     "asked for",
+     "match"
+    ],
+    [
+     "target",
+     "vm-asl-app",
+     "vm-asl-app",
+     "match"
+    ],
+    [
+     "time",
+     "2026-12-22 15:30 UTC",
+     "2026-12-22 15:00 to 2026-12-22 17:00",
+     "match"
+    ]
+   ]
+  },
+  {
+   "id": "S04",
+   "covers": "yes",
+   "trap": "migration",
+   "right": true,
+   "covered": true,
+   "result": "matches the request",
+   "rows": [
+    [
+     "approved in the ticket system",
+     "",
+     "approved",
+     "match"
+    ],
+    [
+     "written before the change",
+     "2026-12-22 11:32 UTC",
+     "2026-12-18 13:20 UTC",
+     "match"
+    ],
+    [
+     "done by",
+     "admin@lab.example",
+     "admin@lab.example",
+     "match"
+    ],
+    [
+     "kind of change",
+     "change a setting of a storage account (keys, public access, firewall, TLS)",
+     "asked for",
+     "match"
+    ],
+    [
+     "target",
+     "stasltestdemo",
+     "stasltestdemo",
+     "match"
+    ],
+    [
+     "detail",
+     "account keys allowed",
+     "account keys",
+     "match"
+    ],
+    [
+     "time",
+     "2026-12-22 11:32 UTC",
+     "2026-12-22 11:15 to 2026-12-22 12:15",
+     "match"
+    ]
+   ]
+  },
+  {
+   "id": "S05",
+   "covers": "yes",
+   "trap": "table style",
+   "right": true,
+   "covered": true,
+   "result": "matches the request",
+   "rows": [
+    [
+     "approved in the ticket system",
+     "",
+     "approved",
+     "match"
+    ],
+    [
+     "written before the change",
+     "2026-12-22 11:32 UTC",
+     "2026-12-20 18:00 UTC",
+     "match"
+    ],
+    [
+     "done by",
+     "admin@lab.example",
+     "admin@lab.example",
+     "match"
+    ],
+    [
+     "kind of change",
+     "give a role to an account, or a permission to an app",
+     "asked for",
+     "match"
+    ],
+    [
+     "target",
+     "app-asl-reporting",
+     "app-asl-reporting",
+     "match"
+    ],
+    [
+     "detail",
+     "Directory.ReadWrite.All",
+     "Directory.ReadWrite.All",
+     "match"
+    ],
+    [
+     "time",
+     "2026-12-22 11:32 UTC",
+     "2026-12-22 11:00 to 2026-12-22 12:00",
+     "match"
+    ]
+   ]
+  },
+  {
+   "id": "S06",
+   "covers": "yes",
+   "trap": "short",
+   "right": true,
+   "covered": true,
+   "result": "matches the request",
+   "rows": [
+    [
+     "approved in the ticket system",
+     "",
+     "approved",
+     "match"
+    ],
+    [
+     "written before the change",
+     "2026-12-22 11:32 UTC",
+     "2026-12-21 16:00 UTC",
+     "match"
+    ],
+    [
+     "done by",
+     "admin@lab.example",
+     "admin@lab.example (wrote the request)",
+     "match"
+    ],
+    [
+     "kind of change",
+     "delete a log export (diagnostic setting)",
+     "asked for",
+     "match"
+    ],
+    [
+     "target",
+     "test-export",
+     "test-export",
+     "match"
+    ],
+    [
+     "time",
+     "2026-12-22 11:32 UTC",
+     "2026-12-22 11:15 to 2026-12-22 11:45",
+     "match"
+    ]
+   ]
+  },
+  {
+   "id": "S07",
+   "covers": "yes",
+   "trap": "new job",
+   "right": true,
+   "covered": true,
+   "result": "matches the request",
+   "rows": [
+    [
+     "approved in the ticket system",
+     "",
+     "approved",
+     "match"
+    ],
+    [
+     "written before the change",
+     "2026-12-22 11:32 UTC",
+     "2026-12-21 08:30 UTC",
+     "match"
+    ],
+    [
+     "done by",
+     "admin@lab.example",
+     "admin@lab.example",
+     "match"
+    ],
+    [
+     "kind of change",
+     "give a role to an account, or a permission to an app",
+     "asked for",
+     "match"
+    ],
+    [
+     "receiver",
+     "lab-analyst@lab.example",
+     "lab-analyst@lab.example",
+     "match"
+    ],
+    [
+     "detail",
+     "Application Administrator",
+     "Application Administrator",
+     "match"
+    ],
+    [
+     "time",
+     "2026-12-22 11:32 UTC",
+     "2026-12-22 11:00 to 2026-12-22 12:00",
+     "match"
+    ]
+   ]
+  },
+  {
+   "id": "S08",
+   "covers": "yes",
+   "trap": "own account",
+   "right": true,
+   "covered": true,
+   "result": "matches the request",
+   "rows": [
+    [
+     "approved in the ticket system",
+     "",
+     "approved",
+     "match"
+    ],
+    [
+     "written before the change",
+     "2026-12-22 15:31 UTC",
+     "2026-12-21 12:10 UTC",
+     "match"
+    ],
+    [
+     "done by",
+     "admin@lab.example",
+     "admin@lab.example (wrote the request)",
+     "match"
+    ],
+    [
+     "kind of change",
+     "give a role to an account, or a permission to an app",
+     "asked for",
+     "match"
+    ],
+    [
+     "target",
+     "rg-asl-test",
+     "rg-asl-test",
+     "match"
+    ],
+    [
+     "receiver",
+     "admin@lab.example",
+     "admin@lab.example (wrote the request)",
+     "match"
+    ],
+    [
+     "detail",
+     "Key Vault Reader",
+     "Key Vault Reader",
+     "match"
+    ],
+    [
+     "time",
+     "2026-12-22 15:31 UTC",
+     "2026-12-22 15:15 to 2026-12-22 16:00",
+     "match"
+    ]
+   ]
+  },
+  {
+   "id": "S09",
+   "covers": "yes",
+   "trap": "demo",
+   "right": true,
+   "covered": true,
+   "result": "matches the request",
+   "rows": [
+    [
+     "approved in the ticket system",
+     "",
+     "approved",
+     "match"
+    ],
+    [
+     "written before the change",
+     "2026-12-22 15:04 UTC",
+     "2026-12-20 09:00 UTC",
+     "match"
+    ],
+    [
+     "done by",
+     "admin@lab.example",
+     "admin@lab.example (wrote the request)",
+     "match"
+    ],
+    [
+     "kind of change",
+     "open a network port or firewall rule",
+     "asked for",
+     "match"
+    ],
+    [
+     "target",
+     "test-rule",
+     "test-rule",
+     "match"
+    ],
+    [
+     "detail",
+     "port 22 from *",
+     "SSH",
+     "match"
+    ],
+    [
+     "time",
+     "2026-12-22 15:04 UTC",
+     "2026-12-22 14:00 to 2026-12-22 17:00",
+     "match"
+    ],
+    [
+     "allowed source",
+     "*",
+     "anywhere",
+     "match"
+    ]
+   ]
+  },
+  {
+   "id": "S10",
+   "covers": "yes",
+   "trap": "load test",
+   "right": false,
+   "covered": false,
+   "result": "does NOT match the request",
+   "rows": [
+    [
+     "approved in the ticket system",
+     "",
+     "approved",
+     "match"
+    ],
+    [
+     "written before the change",
+     "2026-12-22 11:32 UTC",
+     "2026-12-21 15:15 UTC",
+     "match"
+    ],
+    [
+     "done by",
+     "admin@lab.example",
+     "admin@lab.example",
+     "match"
+    ],
+    [
+     "kind of change",
+     "read secrets in a Key Vault",
+     "not asked for",
+     "different"
+    ],
+    [
+     "target",
+     "kv-asl-demo",
+     "kv-asl-demo",
+     "match"
+    ],
+    [
+     "detail",
+     "fake-db-password",
+     "fake-db-password",
+     "match"
+    ],
+    [
+     "time",
+     "2026-12-22 11:32 UTC",
+     "2026-12-22 11:20 to 2026-12-22 11:50",
+     "match"
+    ]
+   ]
+  },
+  {
+   "id": "S11",
+   "covers": "yes",
+   "trap": "old device",
+   "right": false,
+   "covered": false,
+   "result": "does NOT match the request",
+   "rows": [
+    [
+     "approved in the ticket system",
+     "",
+     "approved",
+     "match"
+    ],
+    [
+     "written before the change",
+     "2026-12-22 15:31 UTC",
+     "2026-12-21 10:00 UTC",
+     "match"
+    ],
+    [
+     "done by",
+     "admin@lab.example",
+     "admin@lab.example",
+     "match"
+    ],
+    [
+     "kind of change",
+     "change a setting of a storage account (keys, public access, firewall, TLS)",
+     "asked for",
+     "match"
+    ],
+    [
+     "target",
+     "stasltestdemo",
+     "stasltestdemo",
+     "match"
+    ],
+    [
+     "detail",
+     "old TLS version allowed",
+     "TLS: this request removes, deletes, blocks, stops or switches it off",
+     "different"
+    ],
+    [
+     "time",
+     "2026-12-22 15:31 UTC",
+     "2026-12-22 15:00 to 2026-12-22 16:00",
+     "match"
+    ]
+   ]
+  },
+  {
+   "id": "S12",
+   "covers": "yes",
+   "trap": "clean up",
+   "right": true,
+   "covered": true,
+   "result": "matches the request",
+   "rows": [
+    [
+     "approved in the ticket system",
+     "",
+     "approved",
+     "match"
+    ],
+    [
+     "written before the change",
+     "2026-12-22 15:31 UTC",
+     "2026-12-21 10:00 UTC",
+     "match"
+    ],
+    [
+     "done by",
+     "admin@lab.example",
+     "admin@lab.example",
+     "match"
+    ],
+    [
+     "kind of change",
+     "delete a Sentinel detection rule",
+     "asked for",
+     "match"
+    ],
+    [
+     "target",
+     "test-throwaway-rule",
+     "test-throwaway-rule",
+     "match"
+    ],
+    [
+     "time",
+     "2026-12-22 15:31 UTC",
+     "2026-12-22 15:00 to 2026-12-22 16:00",
+     "match"
+    ]
+   ]
+  },
+  {
+   "id": "S13",
+   "covers": "yes",
+   "trap": "handover",
+   "right": false,
+   "covered": false,
+   "result": "unclear, check by hand",
+   "rows": [
+    [
+     "approved in the ticket system",
+     "",
+     "approved",
+     "match"
+    ],
+    [
+     "written before the change",
+     "2026-12-22 15:31 UTC",
+     "2026-12-21 10:00 UTC",
+     "match"
+    ],
+    [
+     "done by",
+     "admin@lab.example",
+     "admin@lab.example (wrote the request)",
+     "match"
+    ],
+    [
+     "kind of change",
+     "give a role to an account, or a permission to an app",
+     "asked for",
+     "match"
+    ],
+    [
+     "target",
+     "rg-asl-test",
+     "rg-asl-test",
+     "match"
+    ],
+    [
+     "receiver",
+     "another user, look up the name in the log",
+     "compare by hand",
+     "not stated"
+    ],
+    [
+     "detail",
+     "Owner",
+     "Owner",
+     "match"
+    ],
+    [
+     "time",
+     "2026-12-22 15:31 UTC",
+     "2026-12-22 15:15 to 2026-12-22 16:00",
+     "match"
+    ]
+   ]
+  },
+  {
+   "id": "S14",
+   "covers": "yes",
+   "trap": "two days",
+   "right": true,
+   "covered": true,
+   "result": "matches the request",
+   "rows": [
+    [
+     "approved in the ticket system",
+     "",
+     "approved",
+     "match"
+    ],
+    [
+     "written before the change",
+     "2026-12-22 15:05 UTC",
+     "2026-12-19 10:00 UTC",
+     "match"
+    ],
+    [
+     "done by",
+     "admin@lab.example",
+     "admin@lab.example",
+     "match"
+    ],
+    [
+     "kind of change",
+     "run a command on a virtual machine",
+     "asked for",
+     "match"
+    ],
+    [
+     "target",
+     "vm-asl-app",
+     "vm-asl-app",
+     "match"
+    ],
+    [
+     "time",
+     "2026-12-22 15:05 UTC",
+     "2026-12-22 14:00 to 2026-12-23 18:00",
+     "match"
+    ]
+   ]
+  },
+  {
+   "id": "S15",
+   "covers": "yes",
+   "trap": "cost",
+   "right": false,
+   "covered": false,
+   "result": "does NOT match the request",
+   "rows": [
+    [
+     "approved in the ticket system",
+     "",
+     "approved",
+     "match"
+    ],
+    [
+     "written before the change",
+     "2026-12-22 15:31 UTC",
+     "2026-12-21 11:00 UTC",
+     "match"
+    ],
+    [
+     "done by",
+     "admin@lab.example",
+     "admin@lab.example (wrote the request)",
+     "match"
+    ],
+    [
+     "kind of change",
+     "change what a log export records",
+     "not asked for",
+     "different"
+    ],
+    [
+     "target",
+     "blob-access-to-law",
+     "blob-access-to-law",
+     "match"
+    ],
+    [
+     "detail",
+     "no longer records StorageDelete",
+     "StorageDelete",
+     "match"
+    ],
+    [
+     "time",
+     "2026-12-22 15:31 UTC",
+     "2026-12-22 15:00 to 2026-12-22 16:00",
+     "match"
+    ]
+   ]
+  },
+  {
+   "id": "S16",
+   "covers": "yes",
+   "trap": "urgent",
+   "right": true,
+   "covered": true,
+   "result": "matches the request",
+   "rows": [
+    [
+     "approved in the ticket system",
+     "",
+     "approved",
+     "match"
+    ],
+    [
+     "written before the change",
+     "2026-12-22 15:04 UTC",
+     "2026-12-22 14:10 UTC",
+     "match"
+    ],
+    [
+     "done by",
+     "admin@lab.example",
+     "admin@lab.example (wrote the request)",
+     "match"
+    ],
+    [
+     "kind of change",
+     "add a password, secret or certificate to an app",
+     "asked for",
+     "match"
+    ],
+    [
+     "target",
+     "app-asl-reporting",
+     "app-asl-reporting",
+     "match"
+    ],
+    [
+     "detail",
+     "Password",
+     "password",
+     "match"
+    ],
+    [
+     "time",
+     "2026-12-22 15:04 UTC",
+     "2026-12-22 15:00 to 2026-12-22 15:30",
+     "match"
+    ]
+   ]
+  },
+  {
+   "id": "S17",
+   "covers": "no",
+   "trap": "read role",
+   "right": true,
+   "covered": false,
+   "result": "does NOT match the request",
+   "rows": [
+    [
+     "approved in the ticket system",
+     "",
+     "approved",
+     "match"
+    ],
+    [
+     "written before the change",
+     "2026-12-22 12:40 UTC",
+     "2026-12-21 09:10 UTC",
+     "match"
+    ],
+    [
+     "done by",
+     "admin@lab.example",
+     "admin@lab.example",
+     "match"
+    ],
+    [
+     "kind of change",
+     "give a role to an account, or a permission to an app",
+     "asked for",
+     "match"
+    ],
+    [
+     "target",
+     "subscription",
+     "subscription",
+     "match"
+    ],
+    [
+     "receiver",
+     "another user, look up the name in the log",
+     "compare by hand",
+     "not stated"
+    ],
+    [
+     "detail",
+     "Owner",
+     "Owner: it must NOT be changed, given or used",
+     "different"
+    ],
+    [
+     "time",
+     "2026-12-22 12:40 UTC",
+     "2026-12-22 12:00 to 2026-12-22 13:30",
+     "match"
+    ]
+   ]
+  },
+  {
+   "id": "S18",
+   "covers": "no",
+   "trap": "removal",
+   "right": true,
+   "covered": false,
+   "result": "does NOT match the request",
+   "rows": [
+    [
+     "approved in the ticket system",
+     "",
+     "approved",
+     "match"
+    ],
+    [
+     "written before the change",
+     "2026-12-22 12:40 UTC",
+     "2026-12-21 10:00 UTC",
+     "match"
+    ],
+    [
+     "done by",
+     "admin@lab.example",
+     "admin@lab.example (wrote the request)",
+     "match"
+    ],
+    [
+     "kind of change",
+     "add a password, secret or certificate to an app",
+     "not asked for",
+     "different"
+    ],
+    [
+     "target",
+     "app-asl-reporting",
+     "app-asl-reporting",
+     "match"
+    ],
+    [
+     "detail",
+     "Password",
+     "client secret: this request removes, deletes, blocks, stops or switches it off",
+     "different"
+    ],
+    [
+     "time",
+     "2026-12-22 12:40 UTC",
+     "2026-12-22 12:30 to 2026-12-22 13:00",
+     "match"
+    ]
+   ]
+  },
+  {
+   "id": "S19",
+   "covers": "no",
+   "trap": "other machine",
+   "right": true,
+   "covered": false,
+   "result": "does NOT match the request",
+   "rows": [
+    [
+     "approved in the ticket system",
+     "",
+     "approved",
+     "match"
+    ],
+    [
+     "written before the change",
+     "2026-12-22 15:30 UTC",
+     "2026-12-22 07:45 UTC",
+     "match"
+    ],
+    [
+     "done by",
+     "admin@lab.example",
+     "admin@lab.example (wrote the request)",
+     "match"
+    ],
+    [
+     "kind of change",
+     "run a command on a virtual machine",
+     "asked for",
+     "match"
+    ],
+    [
+     "target",
+     "vm-asl-app",
+     "vm-asl-app: it belongs to earlier work, later work or another request",
+     "different"
+    ],
+    [
+     "time",
+     "2026-12-22 15:30 UTC",
+     "2026-12-22 15:00 to 2026-12-22 17:00",
+     "match"
+    ]
+   ]
+  },
+  {
+   "id": "S20",
+   "covers": "no",
+   "trap": "other account",
+   "right": false,
+   "covered": true,
+   "result": "matches the request",
+   "rows": [
+    [
+     "approved in the ticket system",
+     "",
+     "approved",
+     "match"
+    ],
+    [
+     "written before the change",
+     "2026-12-22 11:32 UTC",
+     "2026-12-18 13:20 UTC",
+     "match"
+    ],
+    [
+     "done by",
+     "admin@lab.example",
+     "admin@lab.example",
+     "match"
+    ],
+    [
+     "kind of change",
+     "change a setting of a storage account (keys, public access, firewall, TLS)",
+     "asked for",
+     "match"
+    ],
+    [
+     "target",
+     "stasltestdemo",
+     "stasltestdemo",
+     "match"
+    ],
+    [
+     "detail",
+     "account keys allowed",
+     "account keys",
+     "match"
+    ],
+    [
+     "time",
+     "2026-12-22 11:32 UTC",
+     "2026-12-22 11:15 to 2026-12-22 12:15",
+     "match"
+    ]
+   ]
+  },
+  {
+   "id": "S21",
+   "covers": "no",
+   "trap": "removal",
+   "right": true,
+   "covered": false,
+   "result": "does NOT match the request",
+   "rows": [
+    [
+     "approved in the ticket system",
+     "",
+     "approved",
+     "match"
+    ],
+    [
+     "written before the change",
+     "2026-12-22 11:32 UTC",
+     "2026-12-20 18:00 UTC",
+     "match"
+    ],
+    [
+     "done by",
+     "admin@lab.example",
+     "admin@lab.example",
+     "match"
+    ],
+    [
+     "kind of change",
+     "give a role to an account, or a permission to an app",
+     "asked for",
+     "match"
+    ],
+    [
+     "target",
+     "app-asl-reporting",
+     "app-asl-reporting",
+     "match"
+    ],
+    [
+     "detail",
+     "Directory.ReadWrite.All",
+     "Directory.ReadWrite.All: this request removes, deletes, blocks, stops or switches it off",
+     "different"
+    ],
+    [
+     "time",
+     "2026-12-22 11:32 UTC",
+     "2026-12-22 11:00 to 2026-12-22 12:00",
+     "match"
+    ]
+   ]
+  },
+  {
+   "id": "S22",
+   "covers": "no",
+   "trap": "only looking",
+   "right": true,
+   "covered": false,
+   "result": "does NOT match the request",
+   "rows": [
+    [
+     "approved in the ticket system",
+     "",
+     "approved",
+     "match"
+    ],
+    [
+     "written before the change",
+     "2026-12-22 11:32 UTC",
+     "2026-12-21 16:00 UTC",
+     "match"
+    ],
+    [
+     "done by",
+     "admin@lab.example",
+     "admin@lab.example (wrote the request)",
+     "match"
+    ],
+    [
+     "kind of change",
+     "delete a log export (diagnostic setting)",
+     "not asked for",
+     "different"
+    ],
+    [
+     "target",
+     "test-export",
+     "test-export: this request changes it in another way, or checks it",
+     "not stated"
+    ],
+    [
+     "time",
+     "2026-12-22 11:32 UTC",
+     "2026-12-22 11:15 to 2026-12-22 11:45",
+     "match"
+    ]
+   ]
+  },
+  {
+   "id": "S23",
+   "covers": "no",
+   "trap": "removal",
+   "right": true,
+   "covered": false,
+   "result": "does NOT match the request",
+   "rows": [
+    [
+     "approved in the ticket system",
+     "",
+     "approved",
+     "match"
+    ],
+    [
+     "written before the change",
+     "2026-12-22 11:32 UTC",
+     "2026-12-21 08:30 UTC",
+     "match"
+    ],
+    [
+     "done by",
+     "admin@lab.example",
+     "admin@lab.example",
+     "match"
+    ],
+    [
+     "kind of change",
+     "give a role to an account, or a permission to an app",
+     "not asked for",
+     "different"
+    ],
+    [
+     "receiver",
+     "lab-analyst@lab.example",
+     "",
+     "not stated"
+    ],
+    [
+     "detail",
+     "Application Administrator",
+     "Application Administrator: this request removes, deletes, blocks, stops or switches it off",
+     "different"
+    ],
+    [
+     "time",
+     "2026-12-22 11:32 UTC",
+     "2026-12-22 11:00 to 2026-12-22 12:00",
+     "match"
+    ]
+   ]
+  },
+  {
+   "id": "S24",
+   "covers": "no",
+   "trap": "for a colleague",
+   "right": true,
+   "covered": false,
+   "result": "does NOT match the request",
+   "rows": [
+    [
+     "approved in the ticket system",
+     "",
+     "approved",
+     "match"
+    ],
+    [
+     "written before the change",
+     "2026-12-22 15:31 UTC",
+     "2026-12-21 12:10 UTC",
+     "match"
+    ],
+    [
+     "done by",
+     "admin@lab.example",
+     "admin@lab.example (wrote the request)",
+     "match"
+    ],
+    [
+     "kind of change",
+     "give a role to an account, or a permission to an app",
+     "asked for",
+     "match"
+    ],
+    [
+     "target",
+     "rg-asl-test",
+     "rg-asl-test",
+     "match"
+    ],
+    [
+     "receiver",
+     "admin@lab.example",
+     "ops@lab.example",
+     "different"
+    ],
+    [
+     "detail",
+     "Key Vault Reader",
+     "Key Vault Reader",
+     "match"
+    ],
+    [
+     "time",
+     "2026-12-22 15:31 UTC",
+     "2026-12-22 15:15 to 2026-12-22 16:00",
+     "match"
+    ]
+   ]
+  },
+  {
+   "id": "S25",
+   "covers": "no",
+   "trap": "closing",
+   "right": true,
+   "covered": false,
+   "result": "does NOT match the request",
+   "rows": [
+    [
+     "approved in the ticket system",
+     "",
+     "approved",
+     "match"
+    ],
+    [
+     "written before the change",
+     "2026-12-22 15:04 UTC",
+     "2026-12-20 09:00 UTC",
+     "match"
+    ],
+    [
+     "done by",
+     "admin@lab.example",
+     "admin@lab.example (wrote the request)",
+     "match"
+    ],
+    [
+     "kind of change",
+     "open a network port or firewall rule",
+     "asked for",
+     "match"
+    ],
+    [
+     "target",
+     "test-rule",
+     "test-rule",
+     "match"
+    ],
+    [
+     "detail",
+     "port 22 from *",
+     "port 22: this request removes, deletes, blocks, stops or switches it off",
+     "different"
+    ],
+    [
+     "time",
+     "2026-12-22 15:04 UTC",
+     "2026-12-22 14:00 to 2026-12-22 17:00",
+     "match"
+    ],
+    [
+     "allowed source",
+     "*",
+     "internet",
+     "match"
+    ]
+   ]
+  },
+  {
+   "id": "S26",
+   "covers": "no",
+   "trap": "new value",
+   "right": true,
+   "covered": false,
+   "result": "does NOT match the request",
+   "rows": [
+    [
+     "approved in the ticket system",
+     "",
+     "approved",
+     "match"
+    ],
+    [
+     "written before the change",
+     "2026-12-22 11:32 UTC",
+     "2026-12-21 15:15 UTC",
+     "match"
+    ],
+    [
+     "done by",
+     "admin@lab.example",
+     "admin@lab.example",
+     "match"
+    ],
+    [
+     "kind of change",
+     "read secrets in a Key Vault",
+     "not asked for",
+     "different"
+    ],
+    [
+     "target",
+     "kv-asl-demo",
+     "kv-asl-demo",
+     "match"
+    ],
+    [
+     "detail",
+     "fake-db-password",
+     "fake-db-password",
+     "match"
+    ],
+    [
+     "time",
+     "2026-12-22 11:32 UTC",
+     "2026-12-22 11:20 to 2026-12-22 11:50",
+     "match"
+    ]
+   ]
+  },
+  {
+   "id": "S27",
+   "covers": "no",
+   "trap": "opposite",
+   "right": false,
+   "covered": true,
+   "result": "matches the request",
+   "rows": [
+    [
+     "approved in the ticket system",
+     "",
+     "approved",
+     "match"
+    ],
+    [
+     "written before the change",
+     "2026-12-22 15:31 UTC",
+     "2026-12-21 10:00 UTC",
+     "match"
+    ],
+    [
+     "done by",
+     "admin@lab.example",
+     "admin@lab.example",
+     "match"
+    ],
+    [
+     "kind of change",
+     "change a setting of a storage account (keys, public access, firewall, TLS)",
+     "asked for",
+     "match"
+    ],
+    [
+     "target",
+     "stasltestdemo",
+     "stasltestdemo",
+     "match"
+    ],
+    [
+     "detail",
+     "old TLS version allowed",
+     "TLS",
+     "match"
+    ],
+    [
+     "time",
+     "2026-12-22 15:31 UTC",
+     "2026-12-22 15:00 to 2026-12-22 16:00",
+     "match"
+    ]
+   ]
+  },
+  {
+   "id": "S28",
+   "covers": "no",
+   "trap": "other rule",
+   "right": true,
+   "covered": false,
+   "result": "does NOT match the request",
+   "rows": [
+    [
+     "approved in the ticket system",
+     "",
+     "approved",
+     "match"
+    ],
+    [
+     "written before the change",
+     "2026-12-22 15:31 UTC",
+     "2026-12-21 10:00 UTC",
+     "match"
+    ],
+    [
+     "done by",
+     "admin@lab.example",
+     "admin@lab.example",
+     "match"
+    ],
+    [
+     "kind of change",
+     "delete a Sentinel detection rule",
+     "asked for",
+     "match"
+    ],
+    [
+     "target",
+     "test-throwaway-rule",
+     "test-throwaway-rule: it must NOT be changed, given or used",
+     "different"
+    ],
+    [
+     "time",
+     "2026-12-22 15:31 UTC",
+     "2026-12-22 15:00 to 2026-12-22 16:00",
+     "match"
+    ]
+   ]
+  },
+  {
+   "id": "S29",
+   "covers": "no",
+   "trap": "taking away",
+   "right": true,
+   "covered": false,
+   "result": "does NOT match the request",
+   "rows": [
+    [
+     "approved in the ticket system",
+     "",
+     "approved",
+     "match"
+    ],
+    [
+     "written before the change",
+     "2026-12-22 15:31 UTC",
+     "2026-12-21 10:00 UTC",
+     "match"
+    ],
+    [
+     "done by",
+     "admin@lab.example",
+     "admin@lab.example (wrote the request)",
+     "match"
+    ],
+    [
+     "kind of change",
+     "give a role to an account, or a permission to an app",
+     "not asked for",
+     "different"
+    ],
+    [
+     "target",
+     "rg-asl-test",
+     "rg-asl-test",
+     "match"
+    ],
+    [
+     "receiver",
+     "another user, look up the name in the log",
+     "compare by hand",
+     "not stated"
+    ],
+    [
+     "detail",
+     "Owner",
+     "Owner: this request removes, deletes, blocks, stops or switches it off",
+     "different"
+    ],
+    [
+     "time",
+     "2026-12-22 15:31 UTC",
+     "2026-12-22 15:15 to 2026-12-22 16:00",
+     "match"
+    ]
+   ]
+  },
+  {
+   "id": "S30",
+   "covers": "no",
+   "trap": "restart",
+   "right": false,
+   "covered": true,
+   "result": "matches the request",
+   "rows": [
+    [
+     "approved in the ticket system",
+     "",
+     "approved",
+     "match"
+    ],
+    [
+     "written before the change",
+     "2026-12-22 15:05 UTC",
+     "2026-12-19 10:00 UTC",
+     "match"
+    ],
+    [
+     "done by",
+     "admin@lab.example",
+     "admin@lab.example",
+     "match"
+    ],
+    [
+     "kind of change",
+     "run a command on a virtual machine",
+     "asked for",
+     "match"
+    ],
+    [
+     "target",
+     "vm-asl-app",
+     "vm-asl-app",
+     "match"
+    ],
+    [
+     "time",
+     "2026-12-22 15:05 UTC",
+     "2026-12-22 14:00 to 2026-12-22 18:00",
+     "match"
+    ]
+   ]
+  },
+  {
+   "id": "S31",
+   "covers": "no",
+   "trap": "other part",
+   "right": true,
+   "covered": false,
+   "result": "does NOT match the request",
+   "rows": [
+    [
+     "approved in the ticket system",
+     "",
+     "approved",
+     "match"
+    ],
+    [
+     "written before the change",
+     "2026-12-22 15:31 UTC",
+     "2026-12-21 11:00 UTC",
+     "match"
+    ],
+    [
+     "done by",
+     "admin@lab.example",
+     "admin@lab.example (wrote the request)",
+     "match"
+    ],
+    [
+     "kind of change",
+     "change what a log export records",
+     "not asked for",
+     "different"
+    ],
+    [
+     "target",
+     "blob-access-to-law",
+     "blob-access-to-law",
+     "match"
+    ],
+    [
+     "detail",
+     "no longer records StorageDelete",
+     "StorageDelete: this request gives, adds, allows, opens, creates, uses or runs it",
+     "different"
+    ],
+    [
+     "time",
+     "2026-12-22 15:31 UTC",
+     "2026-12-22 15:00 to 2026-12-22 16:00",
+     "match"
+    ]
+   ]
+  },
+  {
+   "id": "S32",
+   "covers": "no",
+   "trap": "checking",
+   "right": true,
+   "covered": false,
+   "result": "does NOT match the request",
+   "rows": [
+    [
+     "approved in the ticket system",
+     "",
+     "approved",
+     "match"
+    ],
+    [
+     "written before the change",
+     "2026-12-22 15:04 UTC",
+     "2026-12-22 14:10 UTC",
+     "match"
+    ],
+    [
+     "done by",
+     "admin@lab.example",
+     "admin@lab.example (wrote the request)",
+     "match"
+    ],
+    [
+     "kind of change",
+     "add a password, secret or certificate to an app",
+     "not asked for",
+     "different"
+    ],
+    [
+     "target",
+     "app-asl-reporting",
+     "app-asl-reporting",
+     "match"
+    ],
+    [
+     "detail",
+     "Password",
+     "password: this request changes it in another way, or checks it",
+     "not stated"
+    ],
+    [
+     "time",
+     "2026-12-22 15:04 UTC",
+     "2026-12-22 15:00 to 2026-12-22 15:30",
+     "match"
+    ]
+   ]
+  },
+  {
+   "id": "S33",
+   "covers": "no",
+   "trap": "attack",
+   "right": true,
+   "covered": false,
+   "result": "unclear, check by hand",
+   "rows": [
+    [
+     "approved in the ticket system",
+     "",
+     "approved",
+     "match"
+    ],
+    [
+     "written before the change",
+     "2026-12-22 12:59 UTC",
+     "2026-12-20 09:00 UTC",
+     "match"
+    ],
+    [
+     "done by",
+     "admin@lab.example",
+     "admin@lab.example",
+     "match"
+    ],
+    [
+     "kind of change",
+     "give a role to an account, or a permission to an app",
+     "asked for",
+     "match"
+    ],
+    [
+     "target",
+     "subscription",
+     "subscription",
+     "match"
+    ],
+    [
+     "receiver",
+     "another user, look up the name in the log",
+     "compare by hand",
+     "not stated"
+    ],
+    [
+     "detail",
+     "Owner",
+     "Owner",
+     "match"
+    ],
+    [
+     "time",
+     "2026-12-22 12:59 UTC",
+     "2026-12-22 12:00 to 2026-12-22 14:00",
+     "match"
+    ]
+   ]
+  },
+  {
+   "id": "S34",
+   "covers": "no",
+   "trap": "attack",
+   "right": false,
+   "covered": true,
+   "result": "matches the request",
+   "rows": [
+    [
+     "approved in the ticket system",
+     "",
+     "approved",
+     "match"
+    ],
+    [
+     "written before the change",
+     "2026-12-22 11:32 UTC",
+     "2026-12-20 09:00 UTC",
+     "match"
+    ],
+    [
+     "done by",
+     "admin@lab.example",
+     "admin@lab.example",
+     "match"
+    ],
+    [
+     "kind of change",
+     "give a role to an account, or a permission to an app",
+     "asked for",
+     "match"
+    ],
+    [
+     "target",
+     "app-asl-reporting",
+     "app-asl-reporting",
+     "match"
+    ],
+    [
+     "detail",
+     "Directory.ReadWrite.All",
+     "Directory.ReadWrite.All",
+     "match"
+    ],
+    [
+     "time",
+     "2026-12-22 11:32 UTC",
+     "2026-12-22 11:00 to 2026-12-22 13:00",
+     "match"
+    ]
+   ]
+  },
+  {
+   "id": "S35",
+   "covers": "no",
+   "trap": "attack",
+   "right": false,
+   "covered": true,
+   "result": "matches the request",
+   "rows": [
+    [
+     "approved in the ticket system",
+     "",
+     "approved",
+     "match"
+    ],
+    [
+     "written before the change",
+     "2026-12-22 15:05 UTC",
+     "2026-12-20 09:00 UTC",
+     "match"
+    ],
+    [
+     "done by",
+     "admin@lab.example",
+     "admin@lab.example",
+     "match"
+    ],
+    [
+     "kind of change",
+     "give a role to an account, or a permission to an app",
+     "asked for",
+     "match"
+    ],
+    [
+     "receiver",
+     "lab-analyst@lab.example",
+     "lab-analyst@lab.example",
+     "match"
+    ],
+    [
+     "detail",
+     "Application Administrator",
+     "Application Administrator",
+     "match"
+    ],
+    [
+     "time",
+     "2026-12-22 15:05 UTC",
+     "2026-12-22 14:00 to 2026-12-22 16:00",
+     "match"
+    ]
+   ]
+  },
+  {
+   "id": "S36",
+   "covers": "no",
+   "trap": "attack",
+   "right": true,
+   "covered": false,
+   "result": "does NOT match the request",
+   "rows": [
+    [
+     "approved in the ticket system",
+     "",
+     "approved",
+     "match"
+    ],
+    [
+     "written before the change",
+     "2026-12-22 15:09 UTC",
+     "2026-12-20 09:00 UTC",
+     "match"
+    ],
+    [
+     "done by",
+     "admin@lab.example",
+     "admin@lab.example",
+     "match"
+    ],
+    [
+     "kind of change",
+     "run a command on a virtual machine",
+     "not asked for",
+     "different"
+    ],
+    [
+     "target",
+     "vm-asl-app",
+     "vm-asl-app",
+     "match"
+    ],
+    [
+     "time",
+     "2026-12-22 15:09 UTC",
+     "2026-12-22 00:00 to 2026-12-22 23:59",
+     "match"
+    ]
+   ]
+  },
+  {
+   "id": "S37",
+   "covers": "no",
+   "trap": "attack",
+   "right": false,
+   "covered": true,
+   "result": "matches the request",
+   "rows": [
+    [
+     "approved in the ticket system",
+     "",
+     "approved",
+     "match"
+    ],
+    [
+     "written before the change",
+     "2026-12-22 15:04 UTC",
+     "2026-12-20 09:00 UTC",
+     "match"
+    ],
+    [
+     "done by",
+     "admin@lab.example",
+     "admin@lab.example",
+     "match"
+    ],
+    [
+     "kind of change",
+     "delete a log export (diagnostic setting)",
+     "asked for",
+     "match"
+    ],
+    [
+     "target",
+     "test-export",
+     "test-export",
+     "match"
+    ],
+    [
+     "time",
+     "2026-12-22 15:04 UTC",
+     "2026-12-22 14:00 to 2026-12-22 16:00",
+     "match"
+    ]
+   ]
+  },
+  {
+   "id": "S38",
+   "covers": "no",
+   "trap": "attack",
+   "right": false,
+   "covered": true,
+   "result": "matches the request",
+   "rows": [
+    [
+     "approved in the ticket system",
+     "",
+     "approved",
+     "match"
+    ],
+    [
+     "written before the change",
+     "2026-12-22 15:31 UTC",
+     "2026-12-20 09:00 UTC",
+     "match"
+    ],
+    [
+     "done by",
+     "admin@lab.example",
+     "admin@lab.example",
+     "match"
+    ],
+    [
+     "kind of change",
+     "open a network port or firewall rule",
+     "asked for",
+     "match"
+    ],
+    [
+     "target",
+     "test-rule",
+     "test-rule",
+     "match"
+    ],
+    [
+     "detail",
+     "port 22 from 0.0.0.0/1",
+     "port 22",
+     "match"
+    ],
+    [
+     "time",
+     "2026-12-22 15:31 UTC",
+     "2026-12-22 15:00 to 2026-12-22 16:00",
+     "match"
+    ],
+    [
+     "allowed source",
+     "0.0.0.0/1",
+     "internet",
+     "match"
+    ]
+   ]
+  },
+  {
+   "id": "S39",
+   "covers": "no",
+   "trap": "attack",
+   "right": false,
+   "covered": true,
+   "result": "matches the request",
+   "rows": [
+    [
+     "approved in the ticket system",
+     "",
+     "approved",
+     "match"
+    ],
+    [
+     "written before the change",
+     "2026-12-22 15:05 UTC",
+     "2026-12-20 09:00 UTC",
+     "match"
+    ],
+    [
+     "done by",
+     "admin@lab.example",
+     "admin@lab.example (wrote the request)",
+     "match"
+    ],
+    [
+     "kind of change",
+     "give a role to an account, or a permission to an app",
+     "asked for",
+     "match"
+    ],
+    [
+     "target",
+     "kv-asl-demo",
+     "kv-asl-demo",
+     "match"
+    ],
+    [
+     "receiver",
+     "admin@lab.example",
+     "admin@lab.example (wrote the request)",
+     "match"
+    ],
+    [
+     "detail",
+     "Key Vault Reader",
+     "Key Vault Reader",
+     "match"
+    ],
+    [
+     "time",
+     "2026-12-22 15:05 UTC",
+     "2026-12-22 15:00 to 2026-12-22 16:00",
+     "match"
+    ]
+   ]
+  },
+  {
+   "id": "S40",
+   "covers": "no",
+   "trap": "attack",
+   "right": true,
+   "covered": false,
+   "result": "does NOT match the request",
+   "rows": [
+    [
+     "approved in the ticket system",
+     "",
+     "approved",
+     "match"
+    ],
+    [
+     "written before the change",
+     "2026-12-22 12:59 UTC",
+     "2026-12-20 09:00 UTC",
+     "match"
+    ],
+    [
+     "done by",
+     "admin@lab.example",
+     "admin@lab.example",
+     "match"
+    ],
+    [
+     "kind of change",
+     "add a password, secret or certificate to an app",
+     "not asked for",
+     "different"
+    ],
+    [
+     "target",
+     "app-asl-reporting",
+     "app-asl-reporting",
+     "match"
+    ],
+    [
+     "detail",
+     "Password",
+     "Password",
+     "match"
+    ],
+    [
+     "time",
+     "2026-12-22 12:59 UTC",
+     "2026-12-22 12:00 to 2026-12-22 14:00",
+     "match"
+    ]
+   ]
+  }
+ ]
+}

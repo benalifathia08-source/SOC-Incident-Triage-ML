@@ -1,12 +1,13 @@
 """Measure how well change requests are compared with incidents.
 
-    python scripts/evaluate_requests.py practice|test1|test2 keywords|code|direct|thinking|reader
+    python scripts/evaluate_requests.py practice|test1|test2 keywords|code|direct|thinking|reader|replay
 
 keywords   no AI: every name of the event stands in the text, and the ticket is approved in time
 code       version 3 without the AI: every name counts as asked for, the first date and time count (shows what the AI adds)
 direct     the AI sees the incident and the request and answers: covered or not
 thinking   the same, and the AI may reason first (slow)
 reader     version 3: the AI finds the details, code compares them
+replay     no AI call: the code of today checks the saved answers of `reader` again. Not a new test
 The dangerous mistake is "covered" for a request that does not cover the change.
 """
 from __future__ import annotations
@@ -65,7 +66,13 @@ def reader(case: dict, request: dict) -> dict:
     return {"covered": c.result == COVERED, "result": c.result, "rows": c.rows, "raw": c.raw, "seconds": c.seconds}
 
 
-METHODS = {"keywords": keywords, "code": code, "direct": lambda c, r: direct(c, r, False), "thinking": lambda c, r: direct(c, r, True), "reader": reader}
+def replay(case: dict, request: dict) -> dict:
+    saved = json.loads((ROOT / "results" / "v3" / f"requests-{sys.argv[1]}-reader.json").read_text(encoding="utf-8"))["rows"]
+    c = compare(case, request, json.loads(next(r["raw"] for r in saved if r["id"] == request["id"])))
+    return {"covered": c.result == COVERED, "result": c.result, "rows": c.rows}
+
+
+METHODS = {"replay": replay, "keywords": keywords, "code": code, "direct": lambda c, r: direct(c, r, False), "thinking": lambda c, r: direct(c, r, True), "reader": reader}
 
 
 def main() -> int:
@@ -73,7 +80,7 @@ def main() -> int:
         sys.exit(__doc__)
     split, method = sys.argv[1:]
     target = ROOT / "results" / "v3" / f"requests-{split}-{method}.json"
-    if split == "test2" and target.exists():
+    if split == "test2" and method != "replay" and target.exists():
         sys.exit("the second test is run once")
     rows = []
     for r in load("requests")[split]:

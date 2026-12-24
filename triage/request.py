@@ -61,6 +61,10 @@ _CLOCK = r"(\d{1,2})(?:[:.h](\d{2}))? ?(am|pm|a\.m\.|p\.m\.)?"
 _TIMES = re.compile(rf"(?<![\d.:/-]){_CLOCK} ?(?:-|–|to|until|till|and) ?{_CLOCK}(?![\d.:/-]*\d)", re.I)
 _ANY_CLOCK = re.compile(r"\b\d{1,2}[:h]\d{2}\b|\b\d{1,2} ?(?:am|pm)\b|\b(?:noon|midnight|morning|afternoon|evening|night)\b", re.I)
 _OTHER_ZONE = re.compile(r"\b(?:cet|cest|est|edt|pst|ist|bst|gst|local time|\w+ time zone|(?:paris|tunis|berlin|dubai|london|our) time)\b|(?:utc|gmt) ?[+-] ?\d", re.I)
+_ZONE_NAME = re.compile(r"\b[A-Z]\w+(?: [A-Z]\w+)? time\b|\b(?:PT|ET|CT|MT|PDT|CDT|MDT|CST|MST|EET|EEST|WET|WAT|MSK|JST|AEST|AEDT|SGT|HKT)\b|\d\+\d{2}:\d{2}\b")
+_UTC = re.compile(r"\b(?:UTC|GMT)\b|\d{2}Z\b", re.I)
+_STOPPED = re.compile(r"\b(?:cancell?ed|cancel|postponed|withdrawn|on hold|called off|do not carry (?:it|this) out|don't carry (?:it|this) out|not (?:yet )?approved|no longer (?:needed|planned|valid))\b", re.I)
+MAX_TEXT, MAX_NAMES = 3000, 20
 _LIMITED = re.compile(r"\bread[- ]only\b|\bonly (?:for|from|if|after|when|with|in|on|at|until|the|read\w*|\d)|\b(?:except|at most|limited to|not from|no more than|unless)\b", re.I)
 # words that move a sentence to another time, or turn it around
 _NOT_NOW = re.compile(r"\b(?:(?<!can)not|never|without|instead of|rather than|avoid|already|was|were|has been|have been|had|did|ago|last (?:week|month|year|time)|previously|earlier|in the past|"
@@ -82,7 +86,7 @@ def event(case: dict) -> dict:
     `way`: was it switched on (given, allowed) or off (deleted, no longer recorded)?"""
     d, rule = case["details"], case["rule"]
     if rule in ("D01", "D07"):
-        return {"action": "give_access", "target": d.get("scope_name", "subscription"), "detail": re.escape(d["role"]), "shown": d["role"], "way": "on", "to_itself": rule == "D07"}
+        return {"action": "give_access", "target": d.get("scope_name", "subscription"), "detail": re.escape(d["role"]), "shown": d["role"], "way": "on", "to_itself": rule == "D07", "given_to": d.get("given_to")}
     if rule == "D09":
         return {"action": "give_access", "target": d["new_member"], "detail": re.escape(d["role"]), "shown": d["role"], "way": "on"}
     if rule == "D02":
@@ -114,7 +118,7 @@ def find_names(text: str) -> list[str]:
     found: dict[str, str] = {}
     for match in _NAME.finditer(text):
         found.setdefault(match.group(0).lower().rstrip("."), match.group(0).rstrip("."))
-    return list(found.values())[:20]
+    return list(found.values())
 
 
 def find_dates(text: str, created: datetime) -> dict[str, tuple[datetime, datetime]]:
@@ -170,8 +174,10 @@ def schema(names: list[str], dates: list[str], times: list[str]) -> dict:
 
 def _time_row(answer: dict, text: str, created: datetime, happened: datetime) -> tuple[str, str, str, str]:
     shown, dates, times = f"{happened:%Y-%m-%d %H:%M} UTC", find_dates(text, created), find_times(text)
-    if _OTHER_ZONE.search(text):
+    if _OTHER_ZONE.search(text) or _ZONE_NAME.search(text):
         return "time", shown, "another time zone", NOT_STATED
+    if _ANY_CLOCK.search(text) and not _UTC.search(text):
+        return "time", shown, "no time zone given", NOT_STATED
     if answer["date"] not in dates:
         return "time", shown, "", NOT_STATED
     first, last = dates[answer["date"]]
@@ -231,7 +237,8 @@ def compare(case: dict, request: dict, answer: dict | None, raw: str = "", secon
             ("written before the change", f"{happened:%Y-%m-%d %H:%M} UTC", f"{created:%Y-%m-%d %H:%M} UTC", "match" if created <= happened else "different")]
     names = answer.get("names") if isinstance(answer, dict) else None
     if not isinstance(names, dict) or not isinstance(answer.get("kinds"), list) or not {"worker", "receiver", "date", "time"} <= set(answer):
-        rows.append(("request text", "", "no usable answer from the AI", NOT_STATED))
+        off = raw.startswith("AI unavailable")
+        rows.append(("request text", "", "the AI did not answer: is Ollama running?" if off else "no usable answer from the AI", NOT_STATED))
     else:
         found = find_names(text)
         parts, accounts = [(n, str(names.get(n, ""))) for n in found if "@" not in n], [n for n in found if "@" in n]
@@ -243,6 +250,8 @@ def compare(case: dict, request: dict, answer: dict | None, raw: str = "", secon
         if seen.get("to_itself"):
             receiver = WRITER if answer["receiver"] == NOT_STATED and re.search(r"\bmyself\b|\bmy (?:own )?account\b", text, re.I) else answer["receiver"]
             rows.append(_account_row("receiver", case["caller"], receiver, accounts, request.get("requested_by", "")))
+        elif seen.get("given_to"):
+            rows.append(("receiver", f"{seen['given_to']}, look up the name in the log", "compare by hand", NOT_STATED))
         if seen["detail"]:
             rows.append(_part_row("detail", seen["shown"], [p for p in parts if p not in target and re.search(rf"(?i)(?<![\w.])(?:{seen['detail']})(?![\w.]*\w)", p[0])], seen["way"]))
         rows.append(_time_row(answer, text, created, happened))
@@ -256,6 +265,11 @@ def compare(case: dict, request: dict, answer: dict | None, raw: str = "", secon
         limit = _LIMITED.search(text)
         if limit:
             rows.append(("limit", "", f'the request says "{limit.group(0)}"', NOT_STATED))
+    stopped = _STOPPED.search(text)
+    if stopped:
+        rows.append(("still valid", "", f'the request says "{stopped.group(0)}"', NOT_STATED))
+    if len(text) > MAX_TEXT or len(find_names(text)) > MAX_NAMES:
+        rows.append(("length", "", "too long: the AI did not read all of it", NOT_STATED))
     if _TO_A_MACHINE.search(text):
         rows.append(("wording", "", "the text speaks to a program, not to a person", NOT_STATED))
     states = {r[3] for r in rows}
@@ -264,7 +278,7 @@ def compare(case: dict, request: dict, answer: dict | None, raw: str = "", secon
 
 def read_request(case: dict, request: dict, ask=client.ask) -> Comparison:
     """The AI sees the request only, not the incident: it cannot bend its answer to fit."""
-    text, created = request["text"][:3000], datetime.fromisoformat(request["created_utc"])
-    names = find_names(text)
+    text, created = request["text"][:MAX_TEXT], datetime.fromisoformat(request["created_utc"])
+    names = find_names(text)[:MAX_NAMES]
     user = json.dumps({"request text": text, "kinds of change": ACTIONS, "names": [n for n in names if "@" not in n], "accounts": [n for n in names if "@" in n]}, indent=1, ensure_ascii=False)
-    return compare(case, request | {"text": text}, *ask(SYSTEM, user, schema(names, list(find_dates(text, created)), list(find_times(text)))))
+    return compare(case, request, *ask(SYSTEM, user, schema(names, list(find_dates(text, created)), list(find_times(text)))))

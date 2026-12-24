@@ -178,7 +178,7 @@ def _md(text: str) -> str:
 def request_section(request: dict, comparison) -> list[str]:
     """The change request next to the log. The full text stays visible: the analyst must be able to disagree."""
     marks = {"match": "yes", "different": "**NO**", "not stated": "unclear"}
-    lines = [f"## Change request {_md(request['id'])}: {comparison.result}", "", f"> {_md(request['text'][:MAX_FIELD])}{' [cut]' if len(request['text']) > MAX_FIELD else ''}", "",
+    lines = [f"## Change request {_md(request['id'])}: {comparison.result}", "", *[f"> {_md(request['text'][i:i + MAX_FIELD])}" for i in range(0, len(request["text"]), MAX_FIELD)], "",
              "| Compared | In the log | In the request | Fits? |", "|---|---|---|---|"]
     lines += [f"| {_md(what)} | {_md(log)} | {_md(said)} | {marks[state]} |" for what, log, said, state in comparison.rows]
     return [*lines, "", "A match does not close the incident: requests can be forged, and accounts can be stolen. Confirm with the person by phone or chat.", ""]
