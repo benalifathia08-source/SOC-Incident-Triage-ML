@@ -14,6 +14,6 @@ jobs:
           persist-credentials: false
       - run: |
           python3 -m venv .venv
-          .venv/bin/pip install --only-binary=:all: -r requirements.txt
+          .venv/bin/pip install --only-binary=:all: -r requirements-guide.txt
       - run: .venv/bin/python -m pytest -q
       - run: .venv/bin/python scripts/evaluate.py baseline

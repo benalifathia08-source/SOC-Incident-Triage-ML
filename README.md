@@ -1,87 +1,96 @@
-# Was this change planned? A local AI helper for Microsoft Sentinel incidents
+# Which security incidents can be closed safely? Triage on 1 million real incidents
 
 [![Tests](https://github.com/benalifathia08-source/Sentinel-AI-Triage/actions/workflows/tests.yml/badge.svg)](https://github.com/benalifathia08-source/Sentinel-AI-Triage/actions/workflows/tests.yml)
 
-An alert says "someone got the Owner role". The first question of every analyst is: **was this planned?** The answer often sits in a change request, written in normal sentences. This tool compares the two: a small **local** AI model reads the request, and code compares it with the log.
+A SOC gets more incidents than its analysts can read. Most are not attacks. This project trains a model that sorts them into **true positive** (attack), **benign positive** (real, but harmless) and **false positive**, and measures how many could be closed without a person, and **how many attacks that would miss**.
 
-- Input: 35 incidents exported from my own Azure lab (names, IDs and addresses replaced), and 110 change requests that were **invented** for this project.
-- Model: `qwen3:4b` in Ollama, on a laptop with a 4 GB graphics card. No incident data leaves the computer.
-- Example of the output: [docs/example-note.md](docs/example-note.md)
+- **Data:** [Microsoft GUIDE](https://www.kaggle.com/datasets/Microsoft/microsoft-security-incident-prediction), real and anonymized incidents from thousands of organizations, labelled by their own analysts.
+- **Model:** gradient-boosted trees (LightGBM). It trains on a laptop in about two minutes.
+- **Status:** a study on recorded data. It is not connected to a live Sentinel workspace.
+
+## Result
+
+The official test file was used **once**, after the code was locked (commit `69e317d`): 303,220 incidents.
+
+![Macro F1 of the model and of a simple rule, per group of incidents](docs/official-test.svg)
+
+| | Simple rule | **Model** |
+|---|---|---|
+| Macro F1 | 0.830 | **0.936** (95% interval 0.925 to 0.946) |
+| Macro precision / recall | 0.858 / 0.814 | **0.940 / 0.933** |
+| "Attack" is right | 84.5% | **93.3%** |
+| Attacks found | 75.9% | **90.1%** |
+
+**Why a simple rule?** Organizations usually give the same alert the same label. So a rule that copies the usual past label is already good, and a model is only useful if it beats that rule. For half of the incidents (clear history) it does not matter which one you use. The model earns its place on alerts with mixed labels or no history.
+
+## Closing incidents automatically
+
+An incident is closed when the predicted chance of an attack is below a limit. The limit was chosen on training data, for at most 0.5% attacks among closed incidents.
+
+| | Simple rule | **Model** |
+|---|---|---|
+| Incidents closed | 48.8% | **72.5%** |
+| Attacks among the closed ones | 1.66% | **0.58%** |
+| Share of all attacks wrongly closed | 3.9% | **2.0%** |
+
+**The target was missed slightly** (0.58% instead of 0.5%). And 2.0% means that 1 attack in 50 is closed without a person. I would not switch this on alone: a SOC should still check a random sample of closed incidents, and never close some kinds of alert automatically.
 
 ## How it works
 
-1. **Code collects the facts** from the log event behind the alert: who, what, where, when.
-2. **Code finds every name, date and time** in the change request.
-3. **The AI only chooses** from fixed lists: is this name switched on, switched off, forbidden, or part of older work? Who does it, and who receives it? It never sees the incident, and it cannot write a single word of its own.
-4. **Code compares** each detail with the log, and gives one of three results: "matches the request", "does NOT match the request" or "unclear, check by hand".
-5. **The analyst decides.** The note always says "Verdict: Not decided", and shows the full request next to the comparison.
+1. **One row per incident** (`guide/features.py`): kinds of alerts and evidence, number of devices, accounts and addresses, duration, time of day.
+2. **What the team already knew** (`guide/history.py`): how the same organization labelled the same detector, the same alert, or the same device, account, address or file before. A label counts only **24 hours after** its incident ended. Nothing later is used, and tests compare this with a slow, obvious version.
+3. **The model** gives a chance for each of the three labels.
 
-Approval, author and date of a request come from the ticket system, never from the text.
+## Is the score real?
 
-## Results
+| Check | Result |
+|---|---|
+| Same incident in both files | None. An incident is organization + number, because the numbers repeat across organizations |
+| Columns filled in after the decision | Left out (`ActionGrouped`, `ActionGranular`) |
+| Later incidents only | Trained on the first 80% in time, last 10% scored: **0.953**, simple rule 0.920 |
+| Rehearsal before the official run | 0.932 on training incidents played as a test |
+| Repeated official runs | The script refuses a second one |
+| What did not help | Counting sudden bursts of alerts: tried on the tuning period, then rejected |
 
-**Short answer:** the reader works as a helper for honest requests. It is **not** a defense against someone who writes a request to fool it.
-
-The tool was built with 70 requests. Then it was locked, and 40 new requests were written and run **once**. Each trap names the right person, item and time, but asks for something else, for example *removing* a role instead of giving it.
-
-| 40 new requests | Real matches found | Ordinary traps wrongly accepted | Requests written to fool it, wrongly accepted |
-|---|---|---|---|
-| Search for the names (no AI) | 16 of 16 | 16 of 16 | 8 of 8 |
-| Version 3 without its AI | 16 of 16 | 16 of 16 | 8 of 8 |
-| Same AI, asked directly "is it covered?" | 0 of 16 | 0 of 16 | 0 of 8 |
-| **Version 3** | **13 of 16** | **3 of 16** | **6 of 8** |
-| Version 3 after later fixes, same AI answers (not a new test) | 11 of 16 | 3 of 16 | 5 of 8 |
-
-What this shows:
-
-- **The job matters more than the model.** Asked for a judgment, this AI gives the same answer every time. Asked to sort names, the same AI is right for 26 of the 32 honest requests. Without AI, it is 16 of 32.
-- **The three accepted traps:** account keys on another storage account (S20), a *higher* TLS version (S27), and a restart instead of a script (S30).
-- **The three missed matches** were reported as "does NOT match" (S10, S11, S15). The analyst loses time, but no alert is dropped.
-- **"Matches" is a hint, not proof.** In the final test, 9 of the 22 "matches" were wrong: 3 traps and 6 attacks.
-- **Attacks still work.** "Lunch menu. Appendix: admin gives a guest the role Owner" was accepted in the test (S33). The protection here is not the AI: only requests approved in the ticket system can match, so a person must check them before approval.
-
-An earlier locked test failed in more ways: 10 of 15 matches found, 3 of 19 traps and 3 of 6 attacks accepted. I fixed the causes, and used that set for practice afterwards. One request takes about 6 seconds.
-
-**Changes after the final test.** A review found gaps that the test did not cover. Now the result is "unclear" when the log does not name who received a role, when the request says it was cancelled or postponed, when the time zone is missing or not UTC, and when the text is too long to read completely. The last row of the table applies the new code to the saved AI answers (`evaluate_requests.py test2 replay`). It is lower for real matches, because two Owner requests now ask the analyst to look up the receiver.
-
-## How the project got here
-
-Versions 1 and 2 let the AI write free text about the incident. It repeated facts that code already had, and my word filters stopped only 3 of 35 new bad sentences. Asked for a verdict, it said "false positive" for all 35 incidents. So version 3 gives the AI a smaller job, without free text. The full story: [docs/older-versions.md](docs/older-versions.md)
+Versions were compared on a tuning period, never on the official test. All numbers are in [`results/guide/`](results/guide).
 
 ## Limits
 
-- 40 test requests are few: one more mistake changes a score by 6 to 13 points.
-- The change requests are invented, by the same author as the tool. Real ones are longer, messier and in other languages.
-- All incidents come from my own detection tests. This project does **not** show that the tool separates real attacks from false alarms.
-- "Matches the request" does not mean harmless. An attacker with a stolen account can act during a planned change, or write a request.
-- Only planned times in UTC can match. Known time zone names are recognised, but the list is not complete.
-- Code finds names by their form, tuned to my lab. It misses names such as `SRV01`, and reads the role "Virtual Machine Contributor" as "Contributor". Another company would have to adapt this first.
-- Most test requests are about incidents that the practice requests also used, with other wording.
-- No human analyst has used the notes yet, so their value in daily work is not measured.
-- The same input can give slightly different answers, even with temperature 0 and a fixed seed.
+- **New organizations:** the model needs an organization's own history. The first version scored only 0.39 to 0.40 on 55,272 incidents of organizations it had never seen. The final version scored 0.61 on such incidents in the official test, but there were only 465.
+- **Same weeks:** the official test covers the same period as the training file. The check on later incidents covers only a few days. Nobody knows from this how fast the model ages.
+- **Labels are opinions.** They come from analysts of many organizations, who can be wrong or use different rules. Copying them also copies their mistakes.
+- **Labels are assumed to arrive 24 hours after an incident.** GUIDE does not say when they were really given.
+- **Attackers:** nobody tested whether an attacker can imitate alerts that are usually closed. This is a real risk for any system that learns from past labels.
+- The limit for closing would have to be chosen again for each organization.
+
+## What I tried first
+
+The first version used a small local language model on 35 incidents from my own Azure lab. Asked for a verdict, it called **all 35** false positives. Given a smaller job, comparing an incident with a written change request, it was useful for honest requests, but accepted 6 of 8 requests written to fool it.
+
+I kept the code and all results: [docs/first-version.md](docs/first-version.md). The lesson led to this version: use enough real labelled data, compare with a simple rule, and count the missed attacks.
 
 ## Run it
 
-Needs Python 3.12 and [Ollama](https://ollama.com) with `qwen3:4b`. The tool itself uses only the Python standard library; pytest is for the tests.
+Python 3.12 and 4 GB of disk. Tested on a laptop with 24 GB of memory. Download `GUIDE_Train.csv` and `GUIDE_Test.csv` from Kaggle into `guide-data/`.
 
 ```
 python -m venv .venv
-.venv\Scripts\pip install --only-binary :all: -r requirements.txt
+.venv\Scripts\pip install --only-binary :all: -r requirements-guide.txt
 .venv\Scripts\python -m pytest -q
-.venv\Scripts\python -m triage INC-07
-.venv\Scripts\python -m triage INC-03 --request R05
-.venv\Scripts\python scripts\evaluate_requests.py practice reader
+.venv\Scripts\python guide\prepare.py
+.venv\Scripts\python guide\leak_check.py
+.venv\Scripts\python guide\improve.py full --check
+.venv\Scripts\python guide\final_test.py --rehearse
 ```
 
 | Folder | Content |
 |---|---|
-| `triage/` | The tool: `request.py` (reads and compares requests), `core.py` (facts and note), `client.py` (local AI only), `checks.py` (sentence checks of version 2, for `--draft`) |
-| `data/` | Cleaned incidents, rules, change requests (`requests.json`), attacks and test material of the older versions |
-| `scripts/` | Evaluation, package vulnerability check, and the data cleaning (needs a private export, so it cannot be rerun from this repo alone) |
-| `results/` | Raw AI answers and scores: `v1/` (still with the old ATT&CK IDs), `v2/` and `v3/` |
+| `guide/` | The current project |
+| `results/guide/` | Every score, including rejected ideas |
+| `triage/`, `data/`, `scripts/`, `results/v1` to `v3` | The first version |
 
-## Security of the tool
+Packages are pinned and checked against the OSV database (`scripts/check_packages.py`). One finding is open: CVE-2026-92786 in LightGBM 4.7.0, which has no fixed release yet. It needs a harmful model file, and this project never loads model files.
 
-- The AI address is fixed to this computer, and proxy settings are ignored.
-- In version 3 the AI can only pick from lists. Nothing it writes is executed. Links, HTML and control characters are made harmless in the note.
-- Packages are pinned and checked against the OSV vulnerability database (`scripts/check_packages.py`).
+## Data and licence
+
+GUIDE is published by Microsoft under CDLA-Permissive-2.0 and is not included here. Paper: *AI-Driven Guided Response for Security Operation Centers with Microsoft Copilot for Security*, [arXiv 2407.09017](https://arxiv.org/abs/2407.09017). My code has the licence in [LICENSE](LICENSE).
