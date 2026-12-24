@@ -1,0 +1,12 @@
+{
+ "D01": "An owner controls everything in this scope and can give access to others.",
+ "D02": "Without this log or rule, later actions can go unseen.",
+ "D03": "Anyone on the internet can now try to log in through this port.",
+ "D04": "The command runs with full rights on the machine and does not pass the network firewall.",
+ "D05": "A weaker setting makes it easier to reach or intercept the stored data.",
+ "D06": "Many reads in a short time are typical for a script that collects secrets.",
+ "D07": "Nobody else approved this access: the account gave it to itself.",
+ "D08": "A new credential is a second way in that still works after a user password is changed.",
+ "D09": "This role can be used to take over other accounts or apps.",
+ "D10": "The app can use this permission without a person signing in."
+}

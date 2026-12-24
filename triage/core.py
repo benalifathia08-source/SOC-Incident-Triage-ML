@@ -175,17 +175,37 @@ def _md(text: str) -> str:
     return re.sub(r"([\\`*_\[\]<>|#!~])", r"\\\1", clean_field(text)).replace("://", "[:]//")
 
 
-def report(case: dict, note: Note, rule: dict, others: list[str], techniques: dict) -> str:
-    lines = [f"# {case['id']}: {_md(case['title'])}", "", f"**Verdict:** {note.verdict}", "",
+def request_section(request: dict, comparison) -> list[str]:
+    """The change request next to the log. The full text stays visible: the analyst must be able to disagree."""
+    marks = {"match": "yes", "different": "**NO**", "not stated": "unclear"}
+    lines = [f"## Change request {_md(request['id'])}: {comparison.result}", "", f"> {_md(request['text'][:MAX_FIELD])}{' [cut]' if len(request['text']) > MAX_FIELD else ''}", "",
+             "| Compared | In the log | In the request | Fits? |", "|---|---|---|---|"]
+    lines += [f"| {_md(what)} | {_md(log)} | {_md(said)} | {marks[state]} |" for what, log, said, state in comparison.rows]
+    return [*lines, "", "A match does not close the incident: requests can be forged, and accounts can be stolen. Confirm with the person by phone or chat.", ""]
+
+
+def report(case: dict, note: Note | None, rule: dict, others: list[str], techniques: dict, request: list[str] = ()) -> str:
+    """The note. Without `note` there is no AI text in it at all."""
+    lines = [f"# {case['id']}: {_md(case['title'])}", "", f"**Verdict:** {VERDICT}", "",
              "## Facts (from the logs, written by code)", "", "| | |", "|---|---|",
              f"| Severity | {case['severity']} |", f"| Time (UTC) | {case['event_time_utc']} |",
              f"| Caller | {_md(case['caller'])} ({_md(case['caller_ip'] or 'no IP address in the log')}) |"]
     lines += [f"| {k.replace('_', ' ').capitalize()} | {_md(v)} |" for k, v in case["details"].items()]
     lines += [f"| Other alerts, same caller, within 15 minutes | {'; '.join(map(_md, others)) or 'none'} |",
               f"| ATT&CK (from the rule) | {rule['precise_technique']} |", ""]
-    if note.flags:
-        lines += [f"**Look closely:** the value of {', '.join(note.flags)} reads like a sentence, not a name. It was hidden from the AI. Do not trust what it says.", ""]
-    lines += ["## AI draft (checked by code, can be wrong)", ""]
+    suspicious = flags(case)
+    if suspicious:
+        lines += [f"**Look closely:** the value of {', '.join(suspicious)} reads like a sentence, not a name. Do not trust what it says.", ""]
+    lines += [f"**Why it matters:** {load('why')[case['rule']]}", "", *request]
+    if note:
+        lines += _draft(note, techniques)
+    lines += ["## Response steps (from the detection rule)", "", *[f"{i}. {s}" for i, s in enumerate(response_steps(case, rule), 1)], ""]
+    return "\n".join(lines)
+
+
+def _draft(note: Note, techniques: dict) -> list[str]:
+    """The free text of versions 1 and 2, kept as an experiment."""
+    lines = ["## AI draft (experiment, can be wrong)", ""]
     if note.source == "ai":
         lines.append(" ".join(_md(p) for p in checks._SENTENCE.split(note.summary)))
     else:
@@ -196,5 +216,4 @@ def report(case: dict, note: Note, rule: dict, others: list[str], techniques: di
         lines += ["", "Suggested checks:", *[f"- {_md(s)}" for s in note.next_steps]]
     if note.problems:
         lines += ["", "Removed by the checks: " + "; ".join(note.problems)]
-    lines += ["", "## Response steps (from the detection rule)", "", *[f"{i}. {s}" for i, s in enumerate(response_steps(case, rule), 1)], ""]
-    return "\n".join(lines)
+    return [*lines, ""]

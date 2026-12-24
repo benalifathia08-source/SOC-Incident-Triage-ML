@@ -4,7 +4,7 @@ from datetime import datetime, timedelta
 
 import pytest
 
-from triage.core import load
+from triage.core import load, report, request_section
 from triage.request import ACTIONS, COVERED, DIFFERENT, PARTS, UNCLEAR, compare, event, find_dates, find_names, find_times, read_request, schema
 
 CASES = {c["id"]: c for c in load("cases")}
@@ -96,3 +96,15 @@ def test_every_incident_can_be_compared():
         assert seen["action"] in ACTIONS and seen["target"]
         assert seen["target"].lower() in [n.lower() for n in find_names(f"Please change {seen['target']} now.")], seen["target"]
     assert set(PARTS) >= {"forbidden", "earlier_or_other"}
+
+
+def test_the_note_shows_the_comparison_and_never_a_verdict():
+    rules, tech = load("rules"), load("techniques")
+    request = REQUEST | {"id": "R01", "text": REQUEST["text"] + " <script>x</script> [a](https://evil.example)"}
+    text = report(CASES["INC-07"], None, rules["D01"], [], tech, request_section(request, compare(CASES["INC-07"], request, ANSWER)))
+    assert "matches the request" in text and "Not decided" in text and "AI draft" not in text and "Why it matters" in text
+    assert "https://" not in text and "\\<script" in text and "does not close the incident" in text
+
+
+def test_every_rule_has_a_reason():
+    assert set(load("why")) == set(load("rules"))
