@@ -51,19 +51,24 @@ def hashed(frame, columns):
     return pd.util.hash_pandas_object(frame[columns].astype("int64"), index=False).to_numpy()
 
 
-def kinds_of_alerts(path, data):
+def read(paths, columns):
+    """Columns of one or more Parquet files, one after the other."""
+    return pd.concat([pq.read_table(p, columns=columns).to_pandas() for p in paths], ignore_index=True)
+
+
+def kinds_of_alerts(paths, data):
     """One number per incident for its full set of (detector, title), not only the first one."""
-    rows = pq.read_table(path, columns=[*KEY, "DetectorId", "AlertTitle"]).to_pandas().drop_duplicates()
+    rows = read(paths, [*KEY, "DetectorId", "AlertTitle"]).drop_duplicates()
     rows["h"] = hashed(rows, ["DetectorId", "AlertTitle"]) >> np.uint64(12)   # room for the sum, which ignores the order
     total = rows.groupby(KEY).h.sum()
     return total.reindex(pd.MultiIndex.from_frame(data[KEY])).to_numpy("uint64").astype("int64")
 
 
-def history(path, data, label):
+def history(paths, data, label):
     """data: incident table; label: 0, 1, 2 or -1, in the same order. Returns the history features."""
     known_at, start = ns(data.end) + DELAY.value, ns(data.start)
     work = data[["OrgId", "first_DetectorId", "first_AlertTitle"]].copy()
-    work["set"] = kinds_of_alerts(path, data)
+    work["set"] = kinds_of_alerts(paths, data)
     work["category"] = pd.factorize(data["first_Category"])[0]
     keys = {"org": ["OrgId"], "detector": ["first_DetectorId"], "title": ["first_AlertTitle"], "set": ["set"],
             "org_category": ["OrgId", "category"], "org_detector": ["OrgId", "first_DetectorId"],
@@ -81,11 +86,11 @@ def history(path, data, label):
 
     # Earlier incidents of the same organization with the same device, account, address, file, ...
     number = pd.Series(np.arange(len(data)), index=pd.MultiIndex.from_frame(data[KEY]))
-    ids = pq.read_table(path, columns=KEY).to_pandas()
+    ids = read(paths, KEY)
     row = number.reindex(pd.MultiIndex.from_frame(ids)).to_numpy("int64")
     org = data.OrgId.to_numpy("int64")
     for c in ENTITIES:
-        value = pq.read_table(path, columns=[c])[c].to_numpy().astype("int64")
+        value = read(paths, [c])[c].to_numpy("int64")
         real = value != value.max()                       # the highest number stands for "empty"
         pair = np.unique(row[real] << 32 | value[real])
         i, v = pair >> 32, pair & 0xFFFFFFFF

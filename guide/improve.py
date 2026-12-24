@@ -26,7 +26,7 @@ SEED, TP = 7, LABELS.index("TruePositive")
 def prepare(name="GUIDE_Train"):
     data = incidents(G, name).sort_values("start", kind="stable").reset_index(drop=True)
     y = data.grade.astype("object").map({n: i for i, n in enumerate(LABELS)}).fillna(-1).to_numpy("int64")
-    past, raw = history(G / f"{name}.parquet", data, y)
+    past, raw = history([G / f"{name}.parquet"], data, y)
     return data, y, past, raw
 
 
