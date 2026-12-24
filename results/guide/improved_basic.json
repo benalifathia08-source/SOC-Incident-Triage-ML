@@ -1,0 +1,119 @@
+{
+ "version": "basic",
+ "rounds": 686,
+ "tuning": {
+  "model": {
+   "all": {
+    "share": 1.0,
+    "macro_f1": 0.9342
+   },
+   "clear history": {
+    "share": 0.64,
+    "macro_f1": 0.9845
+   },
+   "mixed or short history": {
+    "share": 0.234,
+    "macro_f1": 0.852
+   },
+   "no history": {
+    "share": 0.126,
+    "macro_f1": 0.8275
+   }
+  },
+  "simple rule": {
+   "all": {
+    "share": 1.0,
+    "macro_f1": 0.8798
+   },
+   "clear history": {
+    "share": 0.64,
+    "macro_f1": 0.9831
+   },
+   "mixed or short history": {
+    "share": 0.234,
+    "macro_f1": 0.7972
+   },
+   "no history": {
+    "share": 0.126,
+    "macro_f1": 0.3935
+   }
+  }
+ },
+ "last period": {
+  "incidents": 71952,
+  "model": {
+   "all": {
+    "share": 1.0,
+    "macro_f1": 0.9483
+   },
+   "clear history": {
+    "share": 0.695,
+    "macro_f1": 0.995
+   },
+   "mixed or short history": {
+    "share": 0.204,
+    "macro_f1": 0.8312
+   },
+   "no history": {
+    "share": 0.101,
+    "macro_f1": 0.854
+   }
+  },
+  "simple rule": {
+   "all": {
+    "share": 1.0,
+    "macro_f1": 0.9202
+   },
+   "clear history": {
+    "share": 0.695,
+    "macro_f1": 0.9951
+   },
+   "mixed or short history": {
+    "share": 0.204,
+    "macro_f1": 0.8077
+   },
+   "no history": {
+    "share": 0.101,
+    "macro_f1": 0.5028
+   }
+  },
+  "closing, model": {
+   "target 0.5%": {
+    "closed": 0.718,
+    "attacks among closed": 0.0036,
+    "of all attacks, wrongly closed": 0.0125
+   },
+   "target 1.0%": {
+    "closed": 0.768,
+    "attacks among closed": 0.008,
+    "of all attacks, wrongly closed": 0.0298
+   }
+  },
+  "closing, simple rule": {
+   "target 0.5%": {
+    "closed": 0.513,
+    "attacks among closed": 0.004,
+    "of all attacks, wrongly closed": 0.0101
+   },
+   "target 1.0%": {
+    "closed": 0.667,
+    "attacks among closed": 0.0067,
+    "of all attacks, wrongly closed": 0.0217
+   }
+  }
+ },
+ "top features": {
+  "org_detector_bp": 0.14,
+  "org_category_fp": 0.122,
+  "org_detector_fp": 0.121,
+  "org_detector_tp": 0.102,
+  "org_category_bp": 0.089,
+  "org_bp": 0.061,
+  "org_title_tp": 0.055,
+  "org_category_tp": 0.04,
+  "org_title_bp": 0.028,
+  "org_title_fp": 0.025,
+  "org_fp": 0.018,
+  "org_tp": 0.017
+ }
+}

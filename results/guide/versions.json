@@ -1,0 +1,13 @@
+{
+ "note": "Macro F1 on the tuning period (the 10% before the last 10%). Training file only. Used to choose the version.",
+ "slower training (rate 0.06, up to 700 rounds)": {
+  "simple rule": 0.8798,
+  "basic history": 0.9342,
+  "basic + last 3 days and newest label": 0.9323,
+  "full: also devices, accounts, addresses, files and the whole set of alerts (chosen)": 0.938
+ },
+ "faster training (rate 0.12, up to 400 rounds)": {
+  "full": 0.9348,
+  "full + burst counts (rejected)": 0.933
+ }
+}
