@@ -212,7 +212,7 @@ def read_rules(folder: Path) -> dict:
         # a sentence such as "this is planted mistake 1" would tell the AI that the incident is a test
         kept = [x for x in re.split(r"(?<=\.)\s+", " ".join(description.split())) if not re.search(r"(?i)planted|\blab\b", x)]
         precise = RENAMED.get(note.group(2), note.group(2))
-        family = precise.split(".")[0] if note.group(2) in RENAMED else RENAMED["T1562"]
+        family = precise.split(".")[0] if precise in RENAMED.values() else RENAMED["T1562"]
         rules[path.name[:3]] = {
             "title": re.search(r'name: "(.*?)"', text).group(1), "severity": re.search(r"severity: (\w+)", text).group(1),
             "description": " ".join(kept), "techniques": [family if t == "T1562" else t for t in re.findall(r"T\d+", note.group(1))], "precise_technique": precise,
