@@ -1,0 +1,144 @@
+{
+ "run": "rehearsal",
+ "commit": "69e317d596cffd2bbcfbb699d131959d61c7eafa",
+ "trained on": 444492,
+ "scored": 212225,
+ "without label, not scored": 7097,
+ "model": {
+  "macro_f1": 0.9322,
+  "95% interval": [
+   0.9208,
+   0.9412
+  ],
+  "macro_precision": 0.9361,
+  "macro_recall": 0.9285,
+  "per_label": {
+   "BenignPositive": {
+    "precision": 0.9443,
+    "recall": 0.9642,
+    "incidents": 104072
+   },
+   "FalsePositive": {
+    "precision": 0.936,
+    "recall": 0.9271,
+    "incidents": 64764
+   },
+   "TruePositive": {
+    "precision": 0.9281,
+    "recall": 0.8943,
+    "incidents": 43389
+   }
+  },
+  "confusion (rows = truth, columns = answer)": [
+   [
+    100350,
+    2173,
+    1549
+   ],
+   [
+    3266,
+    60040,
+    1458
+   ],
+   [
+    2652,
+    1935,
+    38802
+   ]
+  ]
+ },
+ "simple rule": {
+  "macro_f1": 0.8239,
+  "95% interval": [
+   0.7967,
+   0.8412
+  ],
+  "macro_precision": 0.8533,
+  "macro_recall": 0.8073,
+  "per_label": {
+   "BenignPositive": {
+    "precision": 0.8139,
+    "recall": 0.9562,
+    "incidents": 104072
+   },
+   "FalsePositive": {
+    "precision": 0.9057,
+    "recall": 0.7184,
+    "incidents": 64764
+   },
+   "TruePositive": {
+    "precision": 0.8405,
+    "recall": 0.7473,
+    "incidents": 43389
+   }
+  },
+  "confusion (rows = truth, columns = answer)": [
+   [
+    99517,
+    2247,
+    2308
+   ],
+   [
+    14394,
+    46525,
+    3845
+   ],
+   [
+    8367,
+    2599,
+    32423
+   ]
+  ]
+ },
+ "groups": {
+  "clear history": {
+   "incidents": 105819,
+   "share": 0.499,
+   "model": 0.9926,
+   "simple rule": 0.9892
+  },
+  "mixed or short history": {
+   "incidents": 52828,
+   "share": 0.249,
+   "model": 0.9028,
+   "simple rule": 0.8312
+  },
+  "no history": {
+   "incidents": 53578,
+   "share": 0.252,
+   "model": 0.838,
+   "simple rule": 0.3837
+  },
+  "organization not in the training data": {
+   "incidents": 492,
+   "share": 0.002,
+   "model": 0.5782,
+   "simple rule": 0.4839
+  }
+ },
+ "closing, model": {
+  "target 0.5%": {
+   "closed": 0.715,
+   "attacks among closed": 0.0054,
+   "of all attacks, wrongly closed": 0.0189
+  },
+  "target 1.0%": {
+   "closed": 0.772,
+   "attacks among closed": 0.0146,
+   "of all attacks, wrongly closed": 0.0552
+  }
+ },
+ "closing, simple rule": {
+  "target 0.5%": {
+   "closed": 0.488,
+   "attacks among closed": 0.0183,
+   "of all attacks, wrongly closed": 0.0437
+  },
+  "target 1.0%": {
+   "closed": 0.778,
+   "attacks among closed": 0.0509,
+   "of all attacks, wrongly closed": 0.1939
+  }
+ },
+ "seconds": 96
+}
