@@ -15,15 +15,23 @@
 | Other alerts, same caller, within 15 minutes | Command run on a VM through Azure; High-risk permission granted to an app; Identity gave itself access to a Key Vault; Many Key Vault secrets read in a short time; New credential added to an app; SSH or RDP opened to the internet; Security logging turned off; Storage account protection weakened; User added to a privileged Entra role |
 | ATT&CK (from the rule) | T1098.003 |
 
-## AI draft (checked by code, can be wrong)
+**Why it matters:** An owner controls everything in this scope and can give access to others.
 
-The caller admin@lab.example granted the Owner role to another user on the whole subscription. This gives full control and the ability to give roles to others.
+## Change request R01: matches the request
 
-Suggested technique: T1098.003 Account Manipulation: Additional Cloud Roles
+> admin@lab.example will give the Owner role on the subscription to the new platform lead. Planned for 22 December 2026, 11:00 to 12:00 UTC.
 
-Suggested checks:
-- Ask admin@lab.example if this was planned.
-- Review what the new owner did since the role was granted.
+| Compared | In the log | In the request | Fits? |
+|---|---|---|---|
+| approved in the ticket system |  | approved | yes |
+| written before the change | 2026-12-22 11:32 UTC | 2026-12-21 09:00 UTC | yes |
+| done by | admin@lab.example | admin@lab.example | yes |
+| kind of change | give a role to an account, or a permission to an app | asked for | yes |
+| target | subscription | subscription | yes |
+| detail | Owner | Owner | yes |
+| time | 2026-12-22 11:32 UTC | 2026-12-22 11:00 to 2026-12-22 12:00 | yes |
+
+A match does not close the incident: requests can be forged, and accounts can be stolen. Confirm with the person by phone or chat.
 
 ## Response steps (from the detection rule)
 
@@ -31,3 +39,4 @@ Suggested checks:
 2. Not planned: remove the role and block both accounts.
 3. Check in AzureActivity what the new owner did since the grant.
 4. Look for other alerts from the same caller in the last 24 hours.
+
