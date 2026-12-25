@@ -1,6 +1,6 @@
 # Which security incidents can be closed safely? Triage on 1 million real incidents
 
-[![Tests](https://github.com/benalifathia08-source/Sentinel-AI-Triage/actions/workflows/tests.yml/badge.svg)](https://github.com/benalifathia08-source/Sentinel-AI-Triage/actions/workflows/tests.yml)
+[![Tests](https://github.com/benalifathia08-source/SOC-Incident-Triage-ML/actions/workflows/tests.yml/badge.svg)](https://github.com/benalifathia08-source/SOC-Incident-Triage-ML/actions/workflows/tests.yml)
 
 A SOC gets more incidents than its analysts can read. Most are not attacks. This project trains a model that sorts them into **true positive** (attack), **benign positive** (real, but harmless) and **false positive**, and measures how many could be closed without a person, and **how many attacks that would miss**.
 
@@ -94,3 +94,6 @@ Packages are pinned and checked against the OSV database (`scripts/check_package
 ## Data and licence
 
 GUIDE is published by Microsoft under CDLA-Permissive-2.0 and is not included here. Paper: *AI-Driven Guided Response for Security Operation Centers with Microsoft Copilot for Security*, [arXiv 2407.09017](https://arxiv.org/abs/2407.09017). My code has the licence in [LICENSE](LICENSE).
+
+---
+**Author:** Fathia Ben Ali · [LinkedIn](https://www.linkedin.com/in/fathia-ben-ali) · [All projects](https://github.com/benalifathia08-source)
